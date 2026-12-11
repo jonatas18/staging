@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<script>try{var _u=(navigator.userAgent||"").toLowerCase();if(_u.indexOf("bot")<0&&_u.indexOf("crawl")<0&&_u.indexOf("spider")<0){var _l=(navigator.language||"").toLowerCase();if(_l&&_l.indexOf("pt")!==0)location.replace("/en/");}}catch(e){}</script>
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Teste de Velocidade">
+<meta name="theme-color" content="#080d14">
+<link rel="apple-touch-icon" href="https://jonatasnapivosk.com.br/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://jonatasnapivosk.com.br/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-0778FcrJ3yOn3qT0v8001Ck89HfUhqx0sQ88nzpRgmI=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c=' 'sha256-bJUCvIL6K/BV1oW6gOntuqFiWUkLmNYSHeq9DzqEErY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<title>Teste de Velocidade de Internet</title>
+<meta name="description" content="Teste de velocidade da internet gratuito. Meça ping, download e upload e veja a qualidade da sua conexão em segundos.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Teste de Velocidade">
+<meta property="og:title" content="Teste de Velocidade de Internet">
+<meta property="og:description" content="Teste de velocidade da internet gratuito. Meça ping, download e upload e veja a qualidade da sua conexão em segundos.">
+<meta property="og:url" content="https://staging.jonatasnapivosk.com.br/">
+<meta property="og:image" content="https://jonatasnapivosk.com.br/icon-512.png">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://staging.jonatasnapivosk.com.br/">
+<link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/">
+<link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Teste de Velocidade de Internet","url":"https://staging.jonatasnapivosk.com.br/","applicationCategory":"UtilitiesApplication","operatingSystem":"Qualquer","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"description":"Teste de velocidade da internet gratuito. Meça ping, download e upload e veja a qualidade da sua conexão em segundos."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://staging.jonatasnapivosk.com.br/#website","name":"Teste de Velocidade","url":"https://staging.jonatasnapivosk.com.br/","inLanguage":"pt-BR","description":"Teste de velocidade da internet gratuito. Meça ping, download e upload e veja a qualidade da sua conexão em segundos.","logo":"https://jonatasnapivosk.com.br/icon-512.png","publisher":{"@id":"https://staging.jonatasnapivosk.com.br/#pessoa"}},{"@type":"WebPage","@id":"https://staging.jonatasnapivosk.com.br/#pagina","name":"Teste de Velocidade de Internet","url":"https://staging.jonatasnapivosk.com.br/","inLanguage":"pt-BR","isPartOf":{"@id":"https://staging.jonatasnapivosk.com.br/#website"}},{"@type":"Person","@id":"https://staging.jonatasnapivosk.com.br/#pessoa","name":"Jonatas Napivosk"}]}
+</script>
+<meta name="claude:search" content="Teste de velocidade da internet em tema escuro. Mede ping, latência, jitter, download e upload em Mbps, com medidor de ponteiro, gráfico ao vivo, barras de latência e histórico dos testes.">
+<link rel="stylesheet" href="/loading.css">
+<script src="/loading.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+main{width:100%;max-width:520px;display:flex;flex-direction:column;gap:12px}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.gauge svg{max-width:420px;margin:0 auto}
+@media (min-width:760px){
+  body{padding-top:calc(28px + env(safe-area-inset-top,0px));padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+  main{max-width:1120px;display:grid;grid-template-columns:minmax(300px,5fr) 6fr;gap:14px 18px;align-items:start}
+  header,.steps,.note{grid-column:1/-1}
+  h1{font-size:1.5rem}
+  .left{position:sticky;top:20px}
+  .num{font-size:4rem}
+  .readout{margin-top:-21px}
+  .phase{margin-top:10px}
+  #chart{height:140px!important}
+  .bars{height:90px}
+}
+@media (min-width:1040px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .stat b{font-size:1.35rem}
+}
+@media (max-height:520px) and (orientation:landscape){
+  body{padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px}
+  h1{font-size:1.05rem}
+  main{gap:8px 14px}
+  .left{position:static}
+  .gauge{padding:10px 8px 8px}
+  .gauge svg{max-width:220px}
+  .num{font-size:2.3rem}
+  .readout{margin-top:-44px}
+  .phase{margin-top:12px}
+  button{padding:10px}
+  .step{padding:6px 4px}
+  .stat b{font-size:1.2rem}
+}
+body{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+html{-webkit-text-size-adjust:100%;font-size:clamp(14px,.5vw + 12px,17px)}
+body{min-height:100dvh}
+button{min-height:44px}
+@media (max-width:480px){header{flex-wrap:wrap}body .srv{text-align:left;width:100%;order:3}.brand p{font-size:.72rem}}
+@media (max-width:360px){.num{font-size:2.8rem}.step{font-size:.72rem;padding:7px 2px}.stat{padding:10px}.stat b{font-size:1.3rem}.consent .acts{width:100%}.consent .acts button{flex:1}}
+@media (max-width:599px){.hist .h{display:none}.hist li[data-i]{grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}.hist li span{display:block}.hist li span::before{content:attr(data-label);display:block;color:var(--muted);font-size:.75rem}}
+@media (min-width:600px) and (max-width:759px){main{max-width:640px}.grid{grid-template-columns:repeat(4,1fr)}.stat b{font-size:1.25rem}.gauge svg{max-width:380px}}
+@media (min-width:760px){.left{max-height:calc(100dvh - 40px);overflow:auto}#chart{height:clamp(120px,20vh,200px)!important}}
+@media (min-width:1400px){main{max-width:1320px;grid-template-columns:4fr 7fr;gap:16px 22px}.gauge svg{max-width:460px}.num{font-size:4.6rem}.readout{margin-top:-23px}.phase{margin-top:12px}.stat b{font-size:1.5rem}h1{font-size:1.8rem}}
+@media (min-width:760px) and (max-height:520px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-height:520px) and (orientation:landscape){.gauge svg{max-width:min(240px,58vh)}.readout{margin-top:calc(-.2 * min(240px,58vh))}.num{font-size:2.2rem}#chart{height:70px!important}.bars{height:50px}.consent{width:min(520px,calc(100% - 28px));padding:10px}.consent p{font-size:.74rem}.left{max-height:none;overflow:visible}}
+@media (max-height:520px) and (orientation:landscape){main{display:flex;flex-direction:column;max-width:900px;gap:12px}.gauge{padding:14px 10px}.gauge svg{max-width:min(420px,88vh)}.readout{margin-top:calc(-.18 * min(420px,88vh))}.num{font-size:3.6rem}.phase{margin-top:22px}.grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-height:520px) and (orientation:landscape){body{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}main{max-width:none;gap:8px;align-items:stretch}.consent p{display:none}.consent{padding:8px 12px}.brand p,.srv{display:none}.logo{width:32px;height:32px}h1{font-size:1rem}#loc{display:none}.left .gauge{min-height:0;padding:8px;--gw:58vh}.gauge svg{max-width:var(--gw)}.readout{margin-top:calc(-.05 * var(--gw))}.num{font-size:clamp(2.6rem,14vh,5rem)}.phase{margin-top:1vh;min-height:0}body .consent{top:calc(4px + env(safe-area-inset-top,0px));bottom:auto;left:auto;right:64px;transform:none;width:min(480px,calc(100% - 140px));padding:5px 10px;flex-wrap:nowrap}body .consent .pin{width:24px;height:24px}body .consent button{min-height:34px;padding:5px 12px}.stat b{font-size:1.4rem}}
+@media (orientation:landscape) and (max-height:700px){body{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}main{display:flex;flex-direction:column;max-width:none;gap:8px;align-items:stretch}.left{position:static;max-height:none;overflow:visible}.brand p,.srv,#loc{display:none}.logo{width:32px;height:32px}h1{font-size:1rem}.left .gauge{min-height:0;padding:8px;--gw:min(52vh,54vw)}.gauge svg{max-width:var(--gw)}.readout{margin-top:calc(-.01 * var(--gw))}.num{font-size:clamp(2rem,10vh,3.8rem)}.phase{margin-top:1vh;min-height:0;font-size:.85rem}.grid{grid-template-columns:repeat(4,1fr)}.stat b{font-size:1.2rem}#chart{height:80px!important}.bars{height:56px}body .consent{top:calc(4px + env(safe-area-inset-top,0px));bottom:auto;left:auto;right:64px;transform:none;width:min(480px,calc(100% - 140px));padding:5px 10px;flex-wrap:nowrap}.consent p{display:none}body .consent button{min-height:34px;padding:5px 12px;white-space:nowrap;font-size:.85rem}body .consent .pin{width:24px;height:24px}body .consent b{font-size:.85rem}html{font-size:12.5px}.step{padding:5px 4px;font-size:.78rem}main > .col button#go,#go{min-height:38px;padding:8px;font-size:.95rem}.panel{padding:10px}.stat{padding:8px 10px}.logo{width:28px;height:28px}h1{font-size:.95rem}.left .gauge{--gw:min(44vh,48vw)}.readout{margin-top:calc(.05 * var(--gw))}body .consent{width:min(420px,calc(100% - 250px))}}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;flex:none}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
+h1{font-size:1.25rem;margin:0;letter-spacing:-.01em}
+.srv{color:var(--muted);font-size:.78rem;text-align:right;line-height:1.35}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.steps{display:flex;gap:6px}
+.step{flex:1;padding:8px 6px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font-size:.8rem;text-align:center;transition:.2s}
+.step.on{color:var(--ink);border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.step.done{color:var(--ink)}
+.step.done::after{content:" ✓";color:var(--ok)}
+svg{display:block;width:100%;height:auto}
+.gauge{padding:16px 10px 12px;text-align:center}
+.readout{margin-top:-17px;position:relative}
+.num{font-size:3.3rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.unit{color:var(--muted);font-size:.85rem}
+.phase{color:var(--muted);font-size:.9rem;margin-top:8px;min-height:1.3em}
+.minibar{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:15;width:min(480px,calc(100% - 20px));display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#111c29e6,#0b131de6) padding-box,linear-gradient(160deg,#38bdf866,#1c2b3d 45%,#6366f166) border-box;border:1px solid transparent;border-radius:18px;padding:10px 14px 13px;box-shadow:0 16px 40px -12px #000e,0 0 0 1px #ffffff08 inset;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:opacity .6s ease,transform .6s ease;animation:mb-in .6s ease-out}
+.minibar.mb-out{opacity:0;transform:translate(-50%,-8px)}
+@keyframes mb-in{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes card-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sum-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.minibar{animation:none;transition:none}.sum,.sum.animar,.sumwrap,.consent,.tip,.err{animation:none}}
+.minibar[hidden]{display:none}
+.minibar .mb-phase{color:var(--muted);font-size:.8rem;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.minibar .mb-num{font-weight:700;font-size:1.15rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.minibar .mb-num b{background:linear-gradient(90deg,#fff,#9fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.minibar .mb-num small{font-size:.7rem;color:var(--muted);font-weight:400;margin-left:2px}
+.minibar .mb-ping{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.minibar .mb-ping b{color:var(--ink);font-weight:600}
+.minibar .mb-prog{position:absolute;left:12px;right:12px;bottom:5px;height:3px;border-radius:99px;background:#1a2736;overflow:hidden}
+.minibar .mb-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0ea5e9,#6366f1)}
+.minibar .mb-go{display:none;align-items:center;gap:8px;font-weight:600;font-size:.95rem}
+.minibar .mb-go svg{width:22px;height:22px;flex:none;filter:drop-shadow(0 0 6px #38bdf866)}
+.minibar.mb-idle{justify-content:center}
+.minibar.mb-idle .mb-go{display:inline-flex}
+.minibar.mb-idle .mb-phase,.minibar.mb-idle .mb-num,.minibar.mb-idle .mb-ping,.minibar.mb-idle .mb-prog{display:none}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,#0369a1,#4338ca);color:#fff;font:inherit;font-weight:600;font-size:1.05rem;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;border-left:3px solid var(--c)}
+.stat span{color:var(--muted);font-size:.78rem}
+.stat b{display:block;font-size:1.55rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-weight:400;font-size:.85rem}
+.stat i{display:block;font-style:normal;color:var(--muted);font-size:.75rem;margin-top:2px}
+.title{font-size:.85rem;color:var(--muted);margin:0 0 8px;display:flex;justify-content:space-between}
+.livetitle{display:inline-flex;align-items:center;gap:7px}
+.livedot{width:9px;height:9px;border-radius:50%;background:#ef4444;flex:0 0 auto;position:relative}
+.livedot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ef4444;opacity:.6;animation:livepulse 1.6s ease-out infinite}
+@keyframes livepulse{0%{transform:scale(.6);opacity:.7}70%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.livedot::after{animation:none;opacity:0}}
+body.medindo .livedot::after{animation-play-state:paused;opacity:.35}
+.bars{display:flex;align-items:flex-end;gap:4px;height:64px}
+.bars div{flex:1;background:var(--png);border-radius:3px 3px 0 0;min-height:2px;opacity:.9;transition:height .2s}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:.78rem;color:var(--muted)}
+.mini b{display:block;color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums}
+.hist{list-style:none;margin:0;padding:0;font-size:.95rem}
+.hist li{display:grid;grid-template-columns:1.1fr .8fr .8fr .7fr .5fr .9fr .7fr .8fr;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hist li:first-child{border-top:0}
+.hist .h{color:var(--muted);font-size:.8rem}
+.empty{color:var(--muted);font-size:.95rem}
+.err{display:none;color:#fca5a5;font-size:.88rem;animation:fade-in .5s ease}
+.note{color:var(--muted);font-size:.75rem;line-height:1.4;margin:0}
+.consent{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 28px));background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;box-shadow:0 12px 32px #000a;z-index:10;animation:fade-in .5s ease}
+.consent[hidden]{display:none}
+.consent .pin{width:34px;height:34px;flex:none}
+.consent .txt{flex:1 1 200px;min-width:0}
+.consent b{font-size:.95rem}
+.consent p{margin:2px 0 0;color:var(--muted);font-size:.8rem;line-height:1.35}
+.consent .acts{display:flex;gap:8px;margin-left:auto}
+.consent button{width:auto;margin:0;padding:9px 16px;font-size:.9rem}
+.consent .ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.prog{height:6px;border-radius:99px;background:#1a2736;overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;width:0;background:var(--png);border-radius:99px;transition:width .2s linear}
+.pmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;margin-top:6px;font-variant-numeric:tabular-nums}
+button.cancel{background:transparent;border:1px solid #f87171;color:#fca5a5}
+.qhead{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.badge{font-size:1.7rem;font-weight:700;line-height:1;min-width:6.2rem}
+.qdesc{flex:1 1 180px;color:var(--muted);font-size:.85rem;line-height:1.4}
+@keyframes q-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.qpop{animation:q-in .7s ease-out}
+#qscore{display:inline-block}
+@media (prefers-reduced-motion:reduce){.qpop{animation:none}}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.qgrid .stat b{font-size:1.35rem}
+.uses{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:.78rem;padding:5px 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);color:var(--muted)}
+.chip.t2{color:var(--ink);border-color:var(--ok)}
+.chip.t1{color:var(--ink);border-color:#fbbf24}
+.chip.t0{color:#fca5a5;border-color:#f87171}
+.sumwrap{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));z-index:20;animation:fade-in .4s ease}
+.sumwrap[hidden]{display:none}
+.sum{width:min(480px,100%);max-height:100%;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 16px 40px #000c}
+.sum.animar{animation:sum-in .6s cubic-bezier(.22,1,.36,1)}
+.sum h2{margin:0 0 10px;font-size:1.05rem}
+.sumclass{display:flex;align-items:baseline;gap:10px}
+.sumclass b{font-size:1.8rem;line-height:1.1}
+.sumclass span{color:var(--muted);font-size:.9rem}
+.sum .qdesc{margin:4px 0 12px}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sumgrid div{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:8px 10px;min-width:0}
+.sumgrid span{display:block;color:var(--muted);font-size:.74rem}
+.sumgrid b{display:block;font-size:1.1rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.sumacts{display:flex;gap:8px;margin-top:14px}
+.sumacts button{width:auto;flex:1;padding:11px}
+.sumacts .ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button.lnk{width:auto;min-height:0;padding:0;background:none;border:0;color:var(--dl);font-size:.85rem;font-weight:500;text-decoration:underline}
+button.lnk[hidden]{display:none}
+.locrow{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:-4px 0 0}
+.areatitle{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:1.05rem;margin:14px 0 0}
+.areatitle::before{content:"";width:3px;height:1.05em;border-radius:2px;background:var(--dl);flex:none}
+main>section.panel,main>details.panel{grid-column:1/-1}
+.locrow .note{margin:0}
+.locrow .lnk{min-height:32px}
+
+/* ---------- acabamento visual: bordas, brilho e profundidade ---------- */
+:root{--edge:#1c2a3a;--edge2:#142030;--glow:#38bdf822}
+body{background:transparent}
+header{padding:12px 14px;border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,#121d2b,#0d1520);box-shadow:0 1px 0 #ffffff0d inset,0 10px 30px -12px #000c}
+.logo{border-radius:12px;box-shadow:0 0 0 1px var(--edge)}
+h1{background:linear-gradient(90deg,#fff,#9fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{border:1px solid transparent;border-radius:18px;background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
+.gauge{background:linear-gradient(180deg,#111c29,#0b131d) padding-box,linear-gradient(160deg,#38bdf84d,#1c2b3d 45%,#6366f14d) border-box;box-shadow:0 0 36px -16px var(--glow),0 14px 32px -16px #000d}
+.gauge svg path#arc{filter:drop-shadow(0 0 5px #38bdf866)}
+.num{text-shadow:0 0 28px #38bdf833;font-weight:600;letter-spacing:-.02em}
+.unit{text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;margin-top:4px}
+.gauge svg path#arc{filter:drop-shadow(0 0 6px #38bdf855)}
+@media (prefers-reduced-motion:reduce){#needle,#arc{transition:none!important}}
+/* textos auxiliares do medidor ocultos visualmente (continuam disponíveis para leitores de tela) */
+.gauge .unit,.gauge .phase,.gauge .pmeta{position:absolute!important;width:1px;height:1px;margin:0!important;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;min-height:0!important}
+.gauge .prog{margin-top:14px}
+.steps{padding:5px;border:1px solid var(--edge);border-radius:14px;background:#0b121b;gap:5px}
+.step{border-radius:10px;border:1px solid transparent;background:transparent;font-weight:500}
+.step.on{background:#ffffff08;border-color:#ffffff22;box-shadow:0 -2px 0 var(--c) inset}
+.stat{border:1px solid var(--edge2);border-left:2px solid var(--c);border-radius:14px;background:linear-gradient(180deg,#121d2b,#0e1722);box-shadow:0 1px 0 #ffffff0a inset,0 8px 20px -14px #000}
+.stat span{letter-spacing:.04em;text-transform:uppercase;font-size:.68rem}
+button#go,#go{border:1px solid #ffffff14;border-radius:14px;box-shadow:0 1px 0 #ffffff26 inset,0 10px 26px -12px #6366f199;letter-spacing:.01em;transition:transform .12s,box-shadow .2s}
+#go:hover:not(:disabled){box-shadow:0 1px 0 #ffffff40 inset,0 12px 32px -8px #38bdf8cc;transform:translateY(-1px)}
+#go:active:not(:disabled){transform:translateY(0)}
+button.cancel{border:1px solid #f8717199!important;background:#f8717114!important;box-shadow:none!important}
+.bars div{border-radius:4px 4px 0 0;background:linear-gradient(180deg,#c4b5fd,var(--png))}
+.prog{border:1px solid var(--edge2);background:#0b121b;height:8px}
+.chip{border-radius:99px;background:#0e1722}
+.hist li{border-top:1px solid var(--edge2)}
+.err{padding:10px 12px;border:1px solid #f8717133;border-radius:12px;background:#f871711a}
+.consent,.sum{border:1px solid var(--edge);border-radius:18px;box-shadow:0 20px 50px -12px #000e,0 0 0 1px #ffffff08 inset}
+.sumgrid div{border:1px solid var(--edge2);border-left:3px solid var(--c);border-radius:12px}
+#chart{border:1px solid var(--edge2);border-radius:10px;background:#0b121b}
+.note{padding:0 4px}
+.foot{grid-column:1/-1;margin-top:6px;padding-top:14px;border-top:1px solid var(--edge2)}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.foot .copy{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.72rem}
+.foot a{color:var(--muted);font-size:.78rem;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.foot a:hover{color:var(--ink);border-bottom-color:#38bdf866}
+.foot a:focus-visible{outline:2px solid var(--dl);outline-offset:3px;border-radius:4px}
+
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+.help{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-height:0;padding:0;margin-left:2px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);font-size:.85rem;font-weight:600;line-height:1;cursor:pointer;vertical-align:1px;text-transform:none;letter-spacing:0}
+.help:hover,.help:focus-visible{color:var(--ink);border-color:var(--dl)}
+.help[aria-expanded="true"]{color:var(--ink);border-color:var(--dl);background:#38bdf81a}
+.tip{margin-top:8px;padding:9px 11px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:.8rem;font-weight:400;line-height:1.5;text-transform:none;letter-spacing:0;white-space:normal;animation:fade-in .3s ease}
+.srvinfo{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:0}
+.srvinfo div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.srvinfo dt{color:var(--muted);font-size:.68rem;text-transform:uppercase;letter-spacing:.05em}
+.srvinfo dd{margin:0;color:var(--ink);font-size:.9rem;overflow-wrap:break-word}
+.how summary{cursor:pointer;font-size:.9rem;font-weight:600;color:var(--ink);padding:2px 0;list-style:none}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:" +";color:var(--dl)}
+.how[open ] summary::after{content:" −"}
+.how summary:focus-visible{outline:2px solid var(--dl);outline-offset:3px;border-radius:6px}
+.howbody h3{margin:16px 0 4px;font-size:.88rem;color:var(--ink)}
+.howbody p{margin:0 0 8px;color:var(--muted);font-size:.86rem;line-height:1.55}
+.hist li[data-i]{cursor:pointer}
+.hist li[data-i]:hover{background:#ffffff06}
+.hist li[data-i]:focus-visible{outline:2px solid var(--dl);outline-offset:-2px}
+@media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
+/* barra de rolagem: ver /loading.css (compartilhado) */
+.foot nav{align-items:flex-start}
+.fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
+.fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
+@media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:6px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
+
+html{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
+.hist li.skrow span{display:block}
+.hist li.skrow span::before{display:none}
+@media (max-width:599px){.hist li.skrow{grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}}
+/* tablet (768–1024px): o histórico vira cartões (como no celular), porque a grade de 8 colunas fica apertada na coluna estreita do layout de 2 colunas */
+@media (min-width:760px) and (max-width:1024px){.hist .h{display:none}.hist li[data-i],.hist li.skrow{grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}.hist li span{display:block}.hist li span::before{content:attr(data-label);display:block;color:var(--muted);font-size:.75rem}}
+</style>
+<link rel="stylesheet" href="/staging.css">
+</head>
+<body>
+<div class="staging-banner" role="note">AMBIENTE DE TESTE (staging)</div>
+<button class="minibar" id="minibar" type="button" hidden aria-label="Voltar ao medidor de velocidade">
+  <span class="mb-phase" id="mb-phase">Preparando…</span>
+  <span class="mb-num"><b id="mb-num">0</b><small>Mbps</small></span>
+  <span class="mb-ping">Ping <b id="mb-ping">–</b> ms</span>
+  <span class="mb-prog"><i id="mb-pbar"></i></span>
+  <span class="mb-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14a8 8 0 0 1 16 0" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/><path d="M12 14 16 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="12" cy="14" r="2" fill="#fff"/></svg>Iniciar teste</span>
+</button>
+<main>
+  <header>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1722" stroke="#1f2d3d"/><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><path d="M32 42 42 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>
+      <div><h1>Teste de velocidade</h1><p>Ping, latência, download e upload</p></div>
+    </div>
+    <div class="srv" id="srv">Servidor: –<br>Provedor: –</div>
+  </header>
+  <h2 class="areatitle" id="t-medicao">Medição</h2>
+  <div class="locrow"><p class="note" id="loc">Localização opcional: mostra a distância até o servidor de teste.</p><button class="lnk" id="locbtn" hidden>Usar localização</button></div>
+
+  <p class="note" id="srvstatus">Verificando status dos servidores…</p>
+
+  <p class="note" id="provnote" hidden>O Measurement Lab (M-Lab) usa o protocolo NDT7 com um único fluxo, então o download pode ficar abaixo do real em conexões muito rápidas. Atenção: o M-Lab publica de forma aberta os resultados dos testes, incluindo o endereço IP.</p>
+
+  <div class="steps" aria-label="Etapas">
+    <div class="step" id="s0" style="--c:var(--png)">Ping</div>
+    <div class="step" id="s1" style="--c:var(--dl)">Download</div>
+    <div class="step" id="s2" style="--c:var(--ul)">Upload</div>
+  </div>
+
+  <div class="col left">
+  <section class="panel gauge" aria-live="polite">
+    <svg viewBox="0 0 300 175" role="img" aria-label="Medidor de velocidade">
+      <defs>
+        <radialGradient id="dial" cx="150" cy="150" r="96" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stop-color="#1a2b40" stop-opacity=".75"/>
+          <stop offset=".7" stop-color="#0f1a28" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#0b131d" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="ndl" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#8fa3b8"/><stop offset="1" stop-color="#ffffff"/>
+        </linearGradient>
+        <radialGradient id="hub" cx=".35" cy=".3" r=".9">
+          <stop offset="0" stop-color="#3a4d66"/><stop offset="1" stop-color="#0f1722"/>
+        </radialGradient>
+      </defs>
+      <path d="M52 150 A98 98 0 0 1 248 150 Z" fill="url(#dial)"/>
+      <path d="M30 150 A120 120 0 0 1 270 150" fill="none" stroke="#17222f" stroke-width="10" stroke-linecap="round"/>
+      <path id="arc" d="M30 150 A120 120 0 0 1 270 150" pathLength="100" fill="none" stroke="var(--dl)" stroke-width="10" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" style="transition:stroke-dashoffset .45s cubic-bezier(.22,1,.36,1)"/>
+      <g id="ticks"></g>
+      <g id="needle" style="transform-origin:150px 150px;transform:rotate(-90deg);transition:transform .45s cubic-bezier(.25,1.15,.5,1);filter:drop-shadow(0 2px 3px #000a)">
+        <path d="M147.2 156 L150 62 L152.8 156 Z" fill="url(#ndl)"/>
+        <path d="M148.6 156 L150 62 L151.4 156 Z" fill="#fff" opacity=".55"/>
+      </g>
+      <circle cx="150" cy="150" r="11" fill="url(#hub)" stroke="#2b3d54" stroke-width="1.5"/>
+      <circle id="hubdot" cx="150" cy="150" r="3.6" fill="var(--dl)"/>
+    </svg>
+    <div class="readout"><div class="num" id="num">0</div><div class="unit" id="unit">Mbps</div></div>
+    <div class="phase" id="phase">Pronto para começar</div>
+    <div class="note" id="srvuse" hidden></div>
+    <div class="prog" id="prog" role="progressbar" aria-label="Progresso do teste" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pbar"></i></div>
+    <div class="pmeta"><span id="pct">0%</span><span id="clock" aria-label="Tempo decorrido">00:00.0</span></div>
+  </section>
+
+  <button id="go">Iniciar teste</button>
+  <div class="err" id="err" role="alert"></div>
+  </div>
+
+  <div class="col right">
+  <div class="grid">
+    <div class="stat" style="--c:var(--png)"><span>Ping <button class="help" type="button" data-target="tip-ping" aria-label="? O que é ping?">?</button></span><b id="ping">–<small> ms</small></b><i>menor tempo</i><div class="tip" id="tip-ping" hidden>Tempo de ida e volta de um sinal até o servidor, em milissegundos (ms). Quanto menor, mais rápida a resposta. Abaixo de 50 ms é bom para jogos e chamadas de vídeo.</div></div>
+    <div class="stat" style="--c:var(--png)"><span>Latência <button class="help" type="button" data-target="tip-lat" aria-label="? O que é latência?">?</button></span><b id="lat">–<small> ms</small></b><i><span id="jit">jitter –</span> <button class="help" type="button" data-target="tip-jit" aria-label="? O que é jitter?">?</button></i><div class="tip" id="tip-lat" hidden>Tempo de resposta da conexão. Aqui mostramos a mediana, o valor do meio entre todas as medições. Quanto menor, melhor.</div><div class="tip" id="tip-jit" hidden>Variação da latência entre as medições. Quanto menor, mais estável a conexão. Acima de 30 ms pode atrapalhar chamadas e jogos.</div></div>
+    <div class="stat" style="--c:var(--dl)"><span>Download <button class="help" type="button" data-target="tip-dl" aria-label="? O que é download?">?</button></span><b id="down">–<small> Mbps</small></b><i id="dpk">pico –</i><div class="tip" id="tip-dl" hidden>Velocidade para baixar dados, ou seja, receber informações. Quanto maior, mais rápido abrem vídeos, páginas e arquivos. Medida em Mbps (megabits por segundo).</div></div>
+    <div class="stat" style="--c:var(--ul)"><span>Upload <button class="help" type="button" data-target="tip-ul" aria-label="? O que é upload?">?</button></span><b id="up">–<small> Mbps</small></b><i id="upk">pico –</i><div class="tip" id="tip-ul" hidden>Velocidade para enviar dados. Importante para videochamadas, transmissões ao vivo e enviar arquivos. Medida em Mbps.</div></div>
+  </div>
+
+  <section class="panel" id="quality">
+    <p class="title"><span>Qualidade da conexão</span><span><span id="qscore"></span> <button class="lnk" id="sopen" hidden>Ver resumo</button></span></p>
+    <div class="qhead"><div class="badge" id="qclass">–</div><div class="qdesc" id="qdesc">Faça um teste para classificar sua conexão.</div></div>
+    <div class="qgrid">
+      <div class="stat" style="--c:var(--line)"><span>Perda de pacotes <button class="help" type="button" data-target="tip-loss" aria-label="? O que é perda de pacotes?">?</button></span><b id="loss">–</b><i id="losst">estimada</i><div class="tip" id="tip-loss" hidden>Porcentagem de dados que não chegam ao destino. No Cloudflare é uma estimativa; no Measurement Lab é medida de verdade, pelas retransmissões. Acima de 2% já prejudica chamadas e jogos.</div></div>
+      <div class="stat" style="--c:var(--line)"><span>Bufferbloat <button class="help" type="button" data-target="tip-bloat" aria-label="? O que é bufferbloat?">?</button></span><b id="bloat">–</b><i id="bloatt">latência sob carga</i><div class="tip" id="tip-bloat" hidden>Aumento da latência quando a conexão está carregada, baixando ou enviando muito ao mesmo tempo. A nota vai de A+ (ótimo) a F (ruim). Afeta chamadas e jogos durante downloads.</div></div>
+      <div class="stat" style="--c:var(--line)"><span>Estabilidade <button class="help" type="button" data-target="tip-stab" aria-label="? O que é estabilidade?">?</button></span><b id="stab">–</b><i id="stabt">variação da conexão</i><div class="tip" id="tip-stab" hidden>Nota de 0 a 100% que resume a variação da velocidade, do jitter e da perda de pacotes durante o teste. Quanto maior, mais estável a conexão.</div></div>
+    </div>
+    <div class="uses" id="uses"></div>
+  </section>
+
+  <section class="panel" id="srvinfo">
+    <p class="title"><span>Servidor do teste</span></p>
+    <dl class="srvinfo">
+      <div><dt>Servidor</dt><dd id="si-name">–</dd></div>
+      <div><dt>Empresa</dt><dd id="si-company">–</dd></div>
+      <div><dt>Localização</dt><dd id="si-loc">–</dd></div>
+      <div><dt>Tecnologia</dt><dd id="si-tech">–</dd></div>
+      <div><dt>Provedor</dt><dd id="si-isp">–</dd></div>
+      <div><dt>Distância</dt><dd id="si-dist">–</dd></div>
+    </dl>
+    <p class="note">O servidor é escolhido automaticamente pelo melhor desempenho. A distância só aparece quando você permite a localização e o servidor informa sua posição.</p>
+  </section>
+
+  <section class="panel">
+    <p class="title"><span>Velocidade ao longo do teste</span><span id="legend"></span></p>
+    <svg viewBox="0 0 300 90" id="chart" preserveAspectRatio="none" style="height:90px">
+      <g stroke="#1f2d3d" stroke-width="1"><line x1="0" y1="22" x2="300" y2="22"/><line x1="0" y1="45" x2="300" y2="45"/><line x1="0" y1="68" x2="300" y2="68"/></g>
+      <polyline id="ldl" fill="none" stroke="var(--dl)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+      <polyline id="lul" fill="none" stroke="var(--ul)" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>
+  </section>
+
+  <section class="panel">
+    <p class="title"><span>Latência por medição (ms)</span></p>
+    <div class="bars" id="bars"></div>
+    <div class="mini">
+      <div>Mínima<b id="lmin">–</b></div><div>Mediana<b id="lavg">–</b></div><div>Máxima<b id="lmax">–</b></div>
+    </div>
+  </section>
+
+  </div>
+
+  <h2 class="areatitle" id="t-pesquisa">Pesquisa</h2>
+  <section class="panel">
+    <p class="title"><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Ao Vivo</span><span id="data"></span></p>
+    <ul class="hist" id="hist"></ul>
+    <p class="note" id="allhist" style="display:none;margin-top:10px"><a href="/medicoes/" style="color:var(--dl);text-decoration:none">Ver todos os testes →</a></p>
+    <p class="note">Toque em um teste para ver os detalhes. Os resultados são de todos os visitantes, sem nome nem endereço IP.</p>
+    <p class="note"><a href="/estatisticas/" style="color:var(--dl);text-decoration:none">Ver estatísticas</a> · <a href="/sobre/#metodologia" style="color:var(--dl);text-decoration:none">Ler a metodologia</a></p>
+  </section>
+
+  <h2 class="areatitle" id="t-infra">Infraestrutura</h2>
+  <details class="panel how">
+    <summary>Como funciona o teste</summary>
+    <div class="howbody">
+      <h3>Etapas do teste</h3>
+      <p>O teste dura cerca de 20 segundos e tem três etapas: primeiro mede o ping, depois o download e por último o upload. Cada fase de velocidade — download e upload — dura 8 segundos. Antes de começar, ele escolhe automaticamente o servidor com a menor latência.</p>
+      <h3>Como a velocidade é calculada</h3>
+      <p>Download e upload são a média das medições feitas em janelas de meio segundo, depois da aceleração inicial. O pico é a maior velocidade atingida em uma janela. Por isso o valor médio pode ser menor que o pico.</p>
+      <h3>Como a latência é medida</h3>
+      <p>São feitas 20 medições de ping. As duas primeiras são descartadas, porque incluem o tempo de abrir a conexão. O ping mostrado é o menor tempo; a latência é a mediana, o valor do meio. O jitter é a variação média entre as medições.</p>
+      <h3>Diferença entre os servidores</h3>
+      <p>O Cloudflare usa vários fluxos em paralelo por HTTPS. O Measurement Lab usa um único fluxo pelo protocolo NDT7 (WebSocket), então o download pode ficar abaixo do real em conexões muito rápidas. O Measurement Lab publica os resultados dos testes de forma aberta, incluindo o endereço IP.</p>
+      <h3>Por que os resultados variam</h3>
+      <p>A velocidade muda com o Wi-Fi ou cabo, outros aparelhos usando a rede, o horário, a carga do servidor e o aparelho usado. Cada teste é uma foto do momento, por isso vale repetir em horários diferentes.</p>
+      <h3>Limitações</h3>
+      <p>O teste mede a velocidade até o seu aparelho, não só a internet contratada. O Wi-Fi pode limitar o resultado, principalmente em conexões rápidas. Os valores são uma estimativa e podem variar a cada teste.</p>
+      <h3>Motor de cálculo</h3>
+      <p id="wasmnote">Motor de cálculo: Rust (WebAssembly) — carregando…</p>
+    </div>
+  </details>
+
+  <footer class="foot">
+    <nav aria-label="Navegação do site">
+      <div class="fgroup"><span>Principal</span><a href="/">Teste de velocidade</a><a href="/provedores/">Provedores</a><a href="/medicoes/">Medições</a></div>
+      <div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/servidores/">Servidores</a></div>
+      <div class="fgroup"><span>Institucional</span><a href="/sobre/">Sobre</a><a href="/suporte/">Suporte</a><a href="/avaliacao/">Avalie o site</a><a href="/termos-de-uso/">Termos de Uso</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="/politica-de-cookies/">Política de Cookies</a></div>
+    </nav>
+    <p class="copy">© 2026 • Todos os direitos reservados.</p>
+  </footer>
+</main>
+
+<div class="sumwrap" id="sumwrap" hidden>
+  <div class="sum" role="dialog" aria-modal="true" aria-labelledby="sumtitle">
+    <h2 id="sumtitle">Resumo do teste</h2>
+    <div class="sumclass"><b id="sclass">–</b><span id="sscore"></span></div>
+    <p class="qdesc" id="sdesc"></p>
+    <div class="sumgrid">
+      <div style="--c:var(--dl)"><span>Download</span><b id="sdl">–</b></div>
+      <div style="--c:var(--ul)"><span>Upload</span><b id="sul">–</b></div>
+      <div style="--c:var(--png)"><span>Ping</span><b id="sping">–</b></div>
+      <div style="--c:var(--png)"><span>Jitter</span><b id="sjit">–</b></div>
+      <div style="--c:var(--line)"><span>Perda de pacotes</span><b id="sloss">–</b></div>
+      <div style="--c:var(--line)"><span>Bufferbloat</span><b id="sbloat">–</b></div>
+      <div style="--c:var(--line)"><span>Estabilidade</span><b id="sstab">–</b></div>
+      <div style="--c:var(--line)"><span>Duração</span><b id="sdur">–</b></div>
+    </div>
+    <div class="uses" id="suses"></div>
+    <p class="note" id="smeta"></p>
+    <div class="sumacts"><button class="ghost" id="scopy">Copiar resumo</button><button id="sclose">Fechar</button></div>
+  </div>
+</div>
+<div class="sumwrap" id="hwrap" hidden>
+  <div class="sum" role="dialog" aria-modal="true" aria-labelledby="htitle">
+    <h2 id="htitle">Detalhes do teste</h2>
+    <div class="sumgrid" id="hgrid"></div>
+    <div class="sumacts"><button class="ghost" id="hclose">Fechar</button></div>
+  </div>
+</div>
+<div class="consent" id="consent" role="dialog" aria-label="Permissão de localização" hidden>
+  <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="none" stroke="#38bdf8" stroke-width="1.8"/><circle cx="12" cy="9" r="2.5" fill="#38bdf8"/></svg>
+  <div class="txt"><b>Usar sua localização?</b><p>Antes de prosseguir com o teste, permita ou negue o uso da localização. Mostramos a distância até o servidor de teste. É opcional: o teste funciona sem ela.</p></div>
+  <div class="acts"><button class="ghost" id="no">Agora não</button><button id="yes">Permitir</button></div>
+</div>
+<div class="consent" id="terms" role="dialog" aria-label="Aceite dos termos de uso" hidden>
+  <div class="txt"><b>Antes de começar</b><p>Para usar o teste de velocidade, você precisa aceitar os <a href="/termos-de-uso/" style="color:#93c5fd">Termos de Uso</a> e a <a href="/politica-de-privacidade/" style="color:#93c5fd">Política de Privacidade</a>.</p></div>
+  <div class="acts"><button class="ghost" id="tno">Não aceito</button><button id="tyes">Aceitar e continuar</button></div>
+</div>
+<script src="/velocidade/wasm/pkg/velocidade_calc.js"></script>
+<script src="/velocidade/wasm/velocidade_calc_b64.js"></script>
+<script>
+const BASE="https://speed.cloudflare.com", DUR=8000, $=id=>document.getElementById(id);
+const fmt=v=>v<10?v.toFixed(1):String(Math.round(v));
+const fmtMs=v=>v<100?v.toFixed(1):String(Math.round(v));
+const frac=v=>wasmCalc?wasmCalc.frac(v):Math.min(1,Math.log10(1+v)/3);
+// ---------- motor de calculo em Rust (WebAssembly), com reserva em JavaScript ----------
+// O arquivo wasm/pkg/velocidade_calc.js expoe o global `wasm_bindgen`.
+// Quando ele carrega, os calculos usam o Rust; se falhar, usam o JavaScript (mesmos resultados).
+let wasmCalc=null;
+function wasmReady(){
+  const n=$("wasmnote");
+  if(n)n.textContent=wasmCalc?"Motor de cálculo: Rust (WebAssembly), direto no navegador.":"Motor de cálculo: JavaScript (o WebAssembly não carregou).";
+}
+// o .wasm vai embutido em base64 (wasm/velocidade_calc_b64.js); decodifica e instancia a partir dos bytes
+function wasmBytes(){
+  const b64=window.__VELOCIDADE_WASM_B64;
+  if(typeof b64!=="string"||!b64)return null;
+  try{
+    const bin=atob(b64), bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return bytes;
+  }catch(e){return null}
+}
+let wasmDone=false;
+function wasmSettled(ok){if(wasmDone)return;wasmDone=true;wasmCalc=ok?wasm_bindgen:null;wasmReady();}
+if(typeof wasm_bindgen==="function"){
+  const bytes=wasmBytes();
+  const pr=bytes?wasm_bindgen(bytes):Promise.reject(new Error("sem wasm"));
+  pr.then(()=>wasmSettled(true)).catch(()=>wasmSettled(false));
+  setTimeout(()=>wasmSettled(false),5000);
+}else{
+  wasmReady();
+}
+let dlPts=[], ulPts=[], usedBytes=0;
+
+// escala do medidor
+const tickEls=[];
+(function(){
+  const g=$("ticks"), NS="http://www.w3.org/2000/svg";
+  // marcas menores em escala logarítmica (2–9, 20–90, 200–900) e marcas maiores nas décadas
+  const majors=[0,1,10,100,1000], all=new Set(majors);
+  [1,10,100].forEach(d=>{for(let m=2;m<=9;m++)all.add(d*m)});
+  [...all].sort((a,b)=>a-b).forEach(v=>{
+    const major=majors.includes(v), f=frac(v), a=Math.PI*(1-f), c=Math.cos(a), s=Math.sin(a);
+    const r1=major?100:105, r2=111;
+    const l=document.createElementNS(NS,"line");
+    l.setAttribute("x1",150+r1*c);l.setAttribute("y1",150-r1*s);
+    l.setAttribute("x2",150+r2*c);l.setAttribute("y2",150-r2*s);
+    l.setAttribute("stroke",major?"#5d7189":"#2f3f53");
+    l.setAttribute("stroke-width",major?1.8:1);l.setAttribute("stroke-linecap","round");
+    l.style.transition="stroke .3s";
+    g.appendChild(l);tickEls.push({el:l,f,major});
+  });
+  majors.forEach(v=>{
+    const a=Math.PI*(1-frac(v)), x=150+137*Math.cos(a), y=150-137*Math.sin(a);
+    const t=document.createElementNS(NS,"text");
+    t.setAttribute("x",x);t.setAttribute("y",y+3.5);t.setAttribute("text-anchor","middle");
+    t.setAttribute("fill","#8da2b8");t.setAttribute("font-size","9.5");t.setAttribute("font-weight","500");
+    t.textContent=v;g.appendChild(t);
+  });
+})();
+
+let gaugeVal=0,gaugeAnim=null;
+function gauge(v,color){
+  gaugeVal=v;
+  const f=frac(v);
+  $("arc").style.strokeDashoffset=100-f*100;
+  $("arc").setAttribute("stroke",color);
+  $("hubdot").setAttribute("fill",color);
+  $("needle").style.transform=`rotate(${-90+f*180}deg)`;
+  tickEls.forEach(t=>{t.el.style.stroke=(t.f<=f+1e-6&&f>0)?color:(t.major?"#5d7189":"#2f3f53")});
+  $("num").textContent=fmt(v);
+  syncMinibar();
+}
+// volta o medidor a zero aos poucos (usado ao fechar o resumo do teste)
+function gaugeToZero(){
+  if(gaugeAnim)cancelAnimationFrame(gaugeAnim);
+  const start=gaugeVal;
+  if(start<=0)return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){gauge(0,"var(--png)");return;}
+  const needle=$("needle"),prevTrans=needle.style.transition;
+  needle.style.transition="none";
+  const t0=performance.now(),DUR=1000;
+  const stepFn=(t)=>{
+    const k=Math.min(1,(t-t0)/DUR);
+    const e=1-Math.pow(1-k,3);
+    gauge(start*(1-e),"var(--png)");
+    if(k<1){gaugeAnim=requestAnimationFrame(stepFn);}
+    else{needle.style.transition=prevTrans;gaugeAnim=null;gauge(0,"var(--png)");}
+  };
+  gaugeAnim=requestAnimationFrame(stepFn);
+}
+function step(i){
+  for(let k=0;k<3;k++){const s=$("s"+k);s.classList.toggle("on",k===i);s.classList.toggle("done",k<i)}
+}
+function drawChart(){
+  const all=[...dlPts,...ulPts], max=Math.max(10,...all.map(p=>p.v))*1.1;
+  const line=(pts,off)=>pts.map(p=>`${(p.t/DUR)*300},${88-(p.v/max)*84}`).join(" ");
+  $("ldl").setAttribute("points",line(dlPts));
+  $("lul").setAttribute("points",line(ulPts));
+  $("legend").innerHTML=`<span style="color:var(--dl)">● download</span> &nbsp; <span style="color:var(--ul)">● upload</span> &nbsp; máx ${fmt(max/1.1)}`;
+}
+function drawBars(t){
+  const max=Math.max(...t);
+  $("bars").innerHTML=t.map(v=>`<div style="height:${Math.max(3,(v/max)*100)}%" title="${fmtMs(v)} ms"></div>`).join("");
+}
+
+const PING_N=20, PING_WARM=2, PING_TIMEOUT=3000, LOAD_TIMEOUT=5000, REQ_TIMEOUT=15000, RAMP=1000;
+// faixas da barra de progresso: ping 0–15 %, download 15–57,5 %, upload 57,5–100 %
+const PR={ping:[0,.15],dl:[.15,.425],ul:[.575,.425]};
+
+class TestError extends Error{constructor(msg,user){super(msg);this.user=user}}
+const abortErr=()=>new DOMException("Aborted","AbortError");
+function link(signal,ctrl){const f=()=>ctrl.abort();signal.addEventListener("abort",f,{once:true});return()=>signal.removeEventListener("abort",f)}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+function median(a){
+  if(wasmCalc)return wasmCalc.median(a);
+  const s=[...a].sort((x,y)=>x-y),n=s.length;return n?(n%2?s[n>>1]:(s[n/2-1]+s[n/2])/2):NaN;
+}
+function jitterOf(t){
+  if(wasmCalc)return wasmCalc.jitter(t);
+  return t.slice(1).reduce((a,v,i)=>a+Math.abs(v-t[i]),0)/(t.length-1);
+}
+function cvOf(r){
+  if(wasmCalc)return wasmCalc.cv(r);
+  if(r.length<3)return NaN;const m=r.reduce((a,b)=>a+b,0)/r.length;if(!(m>0))return NaN;return Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/r.length)/m;
+}
+
+// ---------- progresso e cronômetro ----------
+let progVal=0,progAnim=null;
+function setProg(f){
+  const p=clamp(f,0,1),pc=Math.round(p*100);
+  progVal=p;
+  $("pbar").style.width=pc+"%";$("pct").textContent=pc+"%";$("prog").setAttribute("aria-valuenow",pc);
+  syncMinibar();
+}
+// volta a barra de progresso a zero aos poucos (usado ao cancelar ou falhar o teste)
+function progToZero(){
+  if(progAnim)cancelAnimationFrame(progAnim);
+  const start=progVal;
+  if(start<=0)return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){setProg(0);return;}
+  const bar=$("pbar"),prevTrans=bar.style.transition;
+  bar.style.transition="none";
+  const t0=performance.now(),DUR=1000;
+  const stepFn=(t)=>{
+    const k=Math.min(1,(t-t0)/DUR);
+    const e=1-Math.pow(1-k,3);
+    setProg(start*(1-e));
+    if(k<1){progAnim=requestAnimationFrame(stepFn);}
+    else{bar.style.transition=prevTrans;progAnim=null;setProg(0);}
+  };
+  progAnim=requestAnimationFrame(stepFn);
+}
+const prog=(range,f)=>setProg(range[0]+range[1]*clamp(f,0,1));
+const fmtClock=ms=>{const t=Math.floor(ms/100),s=Math.floor(t/10);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")+"."+(t%10)};
+let clockT=null, clockStart=0;
+function startClock(){stopClock();clockStart=performance.now();$("clock").textContent="00:00.0";clockT=setInterval(()=>{$("clock").textContent=fmtClock(performance.now()-clockStart)},100)}
+function stopClock(){if(clockT){clearInterval(clockT);clockT=null;$("clock").textContent=fmtClock(performance.now()-clockStart)}}
+
+// ---------- servidores de teste ----------
+// Cada servidor implementa: prepare (localiza o servidor), pingUrl/pingInit (sonda de latência),
+// dlStart(h) e ulStart(h) (geram carga). h.add(bytes) contabiliza; h.signal/aborted indicam o fim da etapa.
+const NDT7="net.measurementlab.ndt.v7", LOCATE="https://locate.measurementlab.net/v2/nearest/ndt/ndt7", WS_CONNECT=5000;
+const rnd=()=>Math.random().toString(36).slice(2);
+
+function wsOpen(url,signal){
+  return new Promise((ok,no)=>{
+    if(signal.aborted)return no(abortErr());
+    let ws;
+    try{ws=new WebSocket(url,NDT7)}catch(e){return no(e)}
+    ws.binaryType="arraybuffer";
+    const off=()=>{clearTimeout(to);signal.removeEventListener("abort",ab);ws.onopen=ws.onerror=ws.onclose=null};
+    const ab=()=>{off();try{ws.close()}catch(_){}no(abortErr())};
+    const to=setTimeout(()=>{off();try{ws.close()}catch(_){}no(new Error("tempo esgotado ao conectar"))},WS_CONNECT);
+    ws.onopen=()=>{off();ok(ws)};
+    ws.onerror=ws.onclose=()=>{off();no(new Error("falha ao conectar no WebSocket"))};
+    signal.addEventListener("abort",ab,{once:true});
+  });
+}
+
+const PROV={
+  cf:{
+    id:"cf",name:"Cloudflare",
+    async prepare(){},
+    pingUrl:()=>`${BASE}/__down?bytes=0&r=${Date.now()}${rnd()}`,
+    pingInit:{cache:"no-store"},
+    async dlStart(h){
+      const worker=async()=>{
+        let fails=0;
+        while(!h.signal.aborted){
+          try{
+            const r=await fetch(`${BASE}/__down?bytes=25000000&r=${Math.random()}`,{cache:"no-store",signal:h.signal});
+            if(!r.ok||!r.body)throw new Error(`HTTP ${r.status}`);
+            const rd=r.body.getReader();
+            for(;;){const{done,value}=await rd.read();if(done)break;h.add(value.length)}
+            fails=0;
+          }catch(e){
+            if(h.signal.aborted)break;
+            h.err(e);
+            if(++fails>=3)break;
+            await sleep(300);
+          }
+        }
+      };
+      await Promise.all([worker(),worker(),worker(),worker()]);
+    },
+    ulStart(h){
+      const blob=new Blob([new Uint8Array(4e6)]);
+      let fails=0;
+      const retry=()=>{if(++fails>=6)return h.finish();setTimeout(loop,300)};
+      function loop(){
+        if(h.done())return;
+        let last=0;const x=new XMLHttpRequest();
+        h.onStop(()=>{try{x.abort()}catch(_){}});
+        x.timeout=REQ_TIMEOUT;
+        x.upload.onprogress=e=>{if(!h.done()){h.add(e.loaded-last);last=e.loaded}};
+        x.onload=()=>{if(h.done())return;
+          if(x.status>=200&&x.status<300){h.add(blob.size-last);fails=0;loop()}else retry()};
+        x.onerror=x.ontimeout=()=>{if(!h.done())retry()};
+        try{x.open("POST",`${BASE}/__up?r=${Math.random()}`);x.send(blob)}
+        catch(e){retry()}
+      }
+      for(let i=0;i<3;i++)loop();
+    }
+  },
+
+  // Measurement Lab: protocolo NDT7 (WebSocket). O Locate API devolve os servidores mais próximos já com token de acesso.
+  mlab:{
+    id:"mlab",name:"Measurement Lab",targets:[],tcpDl:null,tcpUl:null,
+    async prepare(signal){
+      this.targets=[];this.onlyLocal=false;this.tcpDl=this.tcpUl=null;
+      const c=new AbortController(), unlink=link(signal,c), to=setTimeout(()=>c.abort(),8000);
+      try{
+        const cc=await Promise.race([ccP,sleep(2000).then(()=>"")]);
+        const r=await fetch(LOCATE,{cache:"no-store",signal:c.signal});
+        if(!r.ok)throw new Error(`HTTP ${r.status}`);
+        const j=await r.json();
+        this.targets=(j.results||[]).map(x=>{
+          const u=x.urls||{},dl=u["wss:///ndt/v7/download"],ul=u["wss:///ndt/v7/upload"];
+          if(!dl||!ul)return null;
+          let host="";try{host=new URL(dl).host}catch(_){}
+          return host?{dl,ul,host,city:x.location&&x.location.city,country:x.location&&x.location.country}:null;
+        }).filter(Boolean);
+        if(!this.targets.length)throw new Error("nenhum servidor disponível");
+        if(cc){const local=this.targets.filter(t=>t.country&&String(t.country).toUpperCase()===cc);if(local.length){this.targets=local;this.onlyLocal=true}}
+      }catch(e){
+        if(signal.aborted)throw abortErr();
+        throw new TestError(String(e&&e.message||e),"Não foi possível localizar um servidor do Measurement Lab. Verifique sua conexão e tente de novo.");
+      }finally{clearTimeout(to);unlink()}
+    },
+    // sem endpoint de ping dedicado: uma requisição HTTPS leve ao servidor de teste (resposta opaca; mede ida e volta)
+    pingUrl(){return `https://${this.targets[0].host}/?r=${Date.now()}${rnd()}`},
+    pingInit:{cache:"no-store",mode:"no-cors"},
+    async dlStart(h){
+      for(const tg of this.targets){
+        if(h.signal.aborted)break;
+        let ws;try{ws=await wsOpen(tg.dl,h.signal)}catch(e){if(h.signal.aborted)break;h.err(e);continue}
+        await new Promise(res=>{
+          const end=()=>{h.signal.removeEventListener("abort",end);ws.onmessage=ws.onclose=ws.onerror=null;try{ws.close()}catch(_){}res()};
+          h.signal.addEventListener("abort",end,{once:true});
+          ws.onmessage=ev=>{
+            if(typeof ev.data==="string"){
+              try{const m=JSON.parse(ev.data);if(m&&m.TCPInfo){const t=m.TCPInfo,s=+t.BytesSent||0,r=+t.BytesRetrans||0;if(s>0)this.tcpDl={sent:s,retrans:r}}}catch(_){}
+              return;
+            }
+            h.add(ev.data.byteLength);
+          };
+          ws.onclose=ws.onerror=end;
+        });
+        if(h.bytes()>0)break;                 // se este servidor falhou sem dados, tenta o próximo
+      }
+    },
+    ulStart(h){
+      const MSG=1<<18, MAXBUF=MSG*8, msg=new Uint8Array(MSG);
+      for(let o=0;o<MSG;o+=65536)crypto.getRandomValues(msg.subarray(o,o+65536));   // dados aleatórios: evitam compressão
+      (async()=>{
+        for(const tg of this.targets){
+          if(h.done())return;
+          let ws;try{ws=await wsOpen(tg.ul,h.abortSignal)}catch(e){if(h.done())return;h.err(e);continue}
+          await new Promise(res=>{
+            let sent=0,last=0,timer=null;
+            const end=()=>{clearTimeout(timer);ws.onclose=ws.onerror=null;try{ws.close()}catch(_){}res()};
+            h.onStop(end);
+            ws.onmessage=ev=>{if(typeof ev.data==="string"){try{const m=JSON.parse(ev.data);if(m&&m.TCPInfo){const t=m.TCPInfo,s=+t.BytesSent||0,r=+t.BytesRetrans||0;if(s>0)this.tcpUl={sent:s,retrans:r}}}catch(_){}}};
+            ws.onclose=ws.onerror=end;
+            const pump=()=>{
+              if(h.done())return;
+              try{for(let i=0;i<16&&ws.bufferedAmount<MAXBUF;i++){ws.send(msg);sent+=MSG}}catch(e){return end()}
+              const acked=Math.max(0,sent-ws.bufferedAmount);   // bytes já saídos do buffer do navegador
+              h.add(acked-last);last=acked;
+              timer=setTimeout(pump,5);
+            };
+            pump();
+          });
+          if(h.done()||h.bytes()>0)return;
+        }
+        h.finish();                           // nenhum servidor aceitou: encerra sem dados
+      })();
+    }
+  }
+};
+let active=null;   // provedor escolhido automaticamente para o teste atual
+const P=()=>active||PROV.cf;
+
+// país do visitante: os testes usam só servidores no próprio país
+let myCC="", myGeo=null;
+function tzCC(){try{var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||"");if(/^(America\/(Sao_Paulo|Fortaleza|Recife|Manaus|Belem|Bahia|Porto_Velho|Boa_Vista|Rio_Branco|Cuiaba|Campo_Grande|Noronha|Santarem|Araguaina|Eirunepe|Porto_Acre|Rio_Branco))$/.test(tz))return "BR";}catch(e){}return "";}
+function geoFromIpapi(d){myCC=d&&d.country_code?String(d.country_code).toUpperCase():"";myGeo=d&&d.ip?{ip:String(d.ip),country:String(d.country_name||""),city:String(d.city||""),region:String(d.region||""),regionCode:String(d.region_code||"").toUpperCase(),lat:isFinite(+d.latitude)?+d.latitude:0,lon:isFinite(+d.longitude)?+d.longitude:0}:null;return myCC;}
+// UF do teste (2 letras, só quando o país é o Brasil): o ipapi devolve o código
+// do estado em region_code; o ip-api devolve em region; o GPS (Nominatim)
+// devolve só o nome do estado, convertido pela tabela abaixo.
+var UF_NOMES={"acre":"AC","alagoas":"AL","amapa":"AP","amazonas":"AM","bahia":"BA","ceara":"CE","distrito federal":"DF","espirito santo":"ES","goias":"GO","maranhao":"MA","mato grosso":"MT","mato grosso do sul":"MS","minas gerais":"MG","para":"PA","paraiba":"PB","parana":"PR","pernambuco":"PE","piaui":"PI","rio de janeiro":"RJ","rio grande do norte":"RN","rio grande do sul":"RS","rondonia":"RO","roraima":"RR","santa catarina":"SC","sao paulo":"SP","sergipe":"SE","tocantins":"TO"};
+var UFS_VALIDAS={AC:1,AL:1,AP:1,AM:1,BA:1,CE:1,DF:1,ES:1,GO:1,MA:1,MT:1,MS:1,MG:1,PA:1,PB:1,PR:1,PE:1,PI:1,RJ:1,RN:1,RS:1,RO:1,RR:1,SC:1,SP:1,SE:1,TO:1};
+function normEstado(s){try{return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();}catch(e){return String(s||"").toLowerCase().trim();}}
+function ufFromEstado(s){if(!s)return "";var c=String(s).toUpperCase().replace(/[^A-Z]/g,"");if(c.length===2&&UFS_VALIDAS[c])return c;return UF_NOMES[normEstado(s)]||"";}
+function ufDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="BR")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=ufFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=ufFromEstado(g.regionCode);
+    if(u)return u;
+    return ufFromEstado(g.region);
+  }catch(e){return "";}
+}
+// estado americano do teste (2 letras, só quando o país é os Estados
+// Unidos): mesmo padrão da UF — o ipapi devolve o código em region_code, o
+// ip-api em region, o GPS (Nominatim) devolve só o nome do estado,
+// convertido pela tabela abaixo.
+var US_NOMES={"alabama":"AL","alaska":"AK","arizona":"AZ","arkansas":"AR","california":"CA","colorado":"CO","connecticut":"CT","delaware":"DE","district of columbia":"DC","washington dc":"DC","washington d c":"DC","florida":"FL","georgia":"GA","hawaii":"HI","idaho":"ID","illinois":"IL","indiana":"IN","iowa":"IA","kansas":"KS","kentucky":"KY","louisiana":"LA","maine":"ME","maryland":"MD","massachusetts":"MA","michigan":"MI","minnesota":"MN","mississippi":"MS","missouri":"MO","montana":"MT","nebraska":"NE","nevada":"NV","new hampshire":"NH","new jersey":"NJ","new mexico":"NM","new york":"NY","north carolina":"NC","north dakota":"ND","ohio":"OH","oklahoma":"OK","oregon":"OR","pennsylvania":"PA","rhode island":"RI","south carolina":"SC","south dakota":"SD","tennessee":"TN","texas":"TX","utah":"UT","vermont":"VT","virginia":"VA","washington":"WA","west virginia":"WV","wisconsin":"WI","wyoming":"WY"};
+var US_VALIDAS={AL:1,AK:1,AZ:1,AR:1,CA:1,CO:1,CT:1,DE:1,DC:1,FL:1,GA:1,HI:1,ID:1,IL:1,IN:1,IA:1,KS:1,KY:1,LA:1,ME:1,MD:1,MA:1,MI:1,MN:1,MS:1,MO:1,MT:1,NE:1,NV:1,NH:1,NJ:1,NM:1,NY:1,NC:1,ND:1,OH:1,OK:1,OR:1,PA:1,RI:1,SC:1,SD:1,TN:1,TX:1,UT:1,VT:1,VA:1,WA:1,WV:1,WI:1,WY:1};
+function usFromEstado(s){if(!s)return "";var c=String(s).toUpperCase().replace(/[^A-Z]/g,"");if(c.length===2&&US_VALIDAS[c])return c;return US_NOMES[normEstado(s)]||"";}
+function usDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="US")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=usFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=usFromEstado(g.regionCode);
+    if(u)return u;
+    return usFromEstado(g.region);
+  }catch(e){return "";}
+}
+const ccP=(function(){
+  function tryIpapi(){return fetch("https://ipapi.co/json/").then(function(r){if(!r.ok)throw new Error("ipapi "+r.status);return r.json();}).then(geoFromIpapi);}
+  function tryIpApi(){return fetch("https://ip-api.com/json/?fields=status,countryCode,country,city,region,regionName,lat,lon,query").then(function(r){if(!r.ok)throw new Error("ipapi2 "+r.status);return r.json();}).then(function(d){if(!d||d.status!=="success")throw new Error("ipapi2 fail");myCC=d.countryCode?String(d.countryCode).toUpperCase():"";myGeo=d.query?{ip:String(d.query),country:String(d.country||""),city:String(d.city||""),region:String(d.regionName||""),regionCode:String(d.region||"").toUpperCase(),lat:isFinite(+d.lat)?+d.lat:0,lon:isFinite(+d.lon)?+d.lon:0}:null;return myCC;});}
+  return tryIpapi().catch(function(){return new Promise(function(res){setTimeout(function(){tryIpapi().then(res).catch(function(){tryIpApi().then(res).catch(function(){myCC=tzCC();myGeo=myGeo||null;res(myCC);});});},2000);});}).catch(function(){myCC=tzCC();myGeo=myGeo||null;return myCC;});
+})();
+
+// ---------- ping ----------
+// usa o Resource Timing (tempo real de resposta, sem abrir conexão) e desconta o tempo de processamento do servidor
+async function pingOnce(signal,timeout=PING_TIMEOUT,prov=P()){
+  const url=prov.pingUrl();
+  const c=new AbortController(), unlink=link(signal,c), to=setTimeout(()=>c.abort(),timeout);
+  try{
+    const s=performance.now();
+    const r=await fetch(url,{...prov.pingInit,signal:c.signal});
+    if(r.type!=="opaque"){                 // resposta opaca (no-cors) chega ao receber os cabeçalhos; o status não importa
+      if(!r.ok)throw new TestError(`HTTP ${r.status}`);
+      await r.arrayBuffer();
+    }
+    const wall=performance.now()-s;
+    let v=wall;
+    const e=performance.getEntriesByName(url).pop();
+    if(e){
+      const ttfb=e.responseStart-e.requestStart;
+      if(ttfb>0&&ttfb<=wall+1){
+        v=ttfb;
+        const st=(e.serverTiming||[]).find(x=>x.name==="cfRequestDuration");
+        if(st&&st.duration>0&&st.duration<v)v-=st.duration;
+      }
+    }
+    try{performance.clearResourceTimings()}catch(_){}
+    return Math.max(v,.1);
+  }finally{clearTimeout(to);unlink()}
+}
+
+// sonda de latência sob carga (bufferbloat): pings em sequência enquanto download/upload saturam o link
+function startProbe(signal){
+  const ctrl=new AbortController(), unlink=link(signal,ctrl), t0=performance.now();
+  const p={samples:[],fails:0,attempts:0};
+  const loop=(async()=>{
+    while(!ctrl.signal.aborted){
+      try{
+        const v=await pingOnce(ctrl.signal,LOAD_TIMEOUT);
+        p.attempts++;
+        if(performance.now()-t0>RAMP)p.samples.push(v);   // ignora a fase de aceleração
+      }catch(e){
+        if(ctrl.signal.aborted)break;                      // interrompida pelo fim da etapa: não é perda
+        p.attempts++;p.fails++;
+      }
+      await sleep(100);
+    }
+  })();
+  p.stop=async()=>{ctrl.abort();unlink();await loop;return p};
+  return p;
+}
+
+async function latency(signal){
+  try{performance.setResourceTimingBufferSize(600)}catch(_){}
+  const t=[]; let fails=0, consec=0;
+  for(let i=0;i<PING_N+PING_WARM;i++){
+    if(signal.aborted)throw abortErr();
+    const warm=i<PING_WARM;
+    $("phase").textContent=warm?"Preparando conexão…":`Medindo ping… ${i-PING_WARM+1}/${PING_N}`;
+    prog(PR.ping,(i+1)/(PING_N+PING_WARM));
+    try{
+      const v=await pingOnce(signal);       // as 2 primeiras (DNS/TLS) são descartadas
+      consec=0;
+      if(!warm){t.push(v);drawBars(t)}
+    }catch(e){
+      if(signal.aborted)throw e;
+      if(!warm)fails++;
+      if(++consec>=5)break;                 // conexão fora do ar: não insiste
+    }
+  }
+  if(t.length<5)throw new TestError("ping","Não foi possível medir o ping. Verifique sua conexão e tente de novo.");
+  const s=[...t].sort((a,b)=>a-b);
+  const jit=jitterOf(t);
+  return {min:s[0],max:s[s.length-1],med:median(t),jit,fails,attempts:t.length+fails};
+}
+
+// taxas por janelas de ~500 ms (descartando a aceleração inicial) para medir a estabilidade
+function windowRates(marks,from=1500){
+  if(wasmCalc){
+    const times=marks.map(m=>m.ms), bytes=marks.map(m=>m.b);
+    return Array.from(wasmCalc.window_rates(times,bytes,from));
+  }
+  const out=[];let a=null;
+  for(const m of marks){
+    if(m.ms<from)continue;
+    if(!a){a=m;continue}
+    if(m.ms-a.ms>=500){out.push((m.b-a.b)*8/((m.ms-a.ms)/1000)/1e6);a=m}
+  }
+  return out;
+}
+
+async function download(signal){
+  const ctrl=new AbortController(), unlink=link(signal,ctrl), start=performance.now();
+  let bytes=0, peak=0, lastErr=null; const marks=[{ms:0,b:0}];
+  const probe=startProbe(ctrl.signal);
+  const timer=setInterval(()=>{
+    const ms=performance.now()-start, v=bytes*8/(ms/1000)/1e6;
+    marks.push({ms,b:bytes});prog(PR.dl,ms/DUR);
+    if(ms>400){gauge(v,"var(--dl)");peak=Math.max(peak,v);dlPts.push({t:Math.min(ms,DUR),v});drawChart()}
+  },200);
+  const stop=setTimeout(()=>ctrl.abort(),DUR);
+  const h={signal:ctrl.signal,add:n=>{bytes+=n},bytes:()=>bytes,err:e=>{lastErr=e}};
+  try{
+    await P().dlStart(h);
+    const sec=Math.max((performance.now()-start)/1000,.001);
+    marks.push({ms:sec*1000,b:bytes});
+    await probe.stop();
+    if(signal.aborted)throw abortErr();
+    if(bytes===0)throw new TestError(lastErr?lastErr.message:"sem dados","Não foi possível medir o download. Verifique sua conexão e tente de novo.");
+    prog(PR.dl,1);
+    const rates=windowRates(marks);
+    const avg=rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:bytes*8/sec/1e6;
+    return {avg,peak,rates,load:probe};
+  }finally{
+    clearInterval(timer);clearTimeout(stop);unlink();ctrl.abort();probe.stop();usedBytes+=bytes;
+  }
+}
+
+function upload(signal){
+  return new Promise((resolve,reject)=>{
+    if(signal.aborted)return reject(abortErr());
+    const start=performance.now(), stops=[], marks=[{ms:0,b:0}], uc=new AbortController();
+    let bytes=0, peak=0, done=false;
+    const probe=startProbe(signal);
+    const timer=setInterval(()=>{
+      const ms=performance.now()-start, v=bytes*8/(ms/1000)/1e6;
+      marks.push({ms,b:bytes});prog(PR.ul,ms/DUR);
+      if(ms>400){gauge(v,"var(--ul)");peak=Math.max(peak,v);ulPts.push({t:Math.min(ms,DUR),v});drawChart()}
+    },200);
+    const onAbort=()=>finish(abortErr());
+    const stopT=setTimeout(()=>finish(),DUR);
+    function finish(err){
+      if(done)return; done=true;
+      clearInterval(timer);clearTimeout(stopT);signal.removeEventListener("abort",onAbort);
+      uc.abort();stops.splice(0).forEach(f=>{try{f()}catch(_){}});
+      usedBytes+=bytes;
+      const sec=Math.max(Math.min(performance.now()-start,DUR*1.05)/1000,.001);
+      marks.push({ms:sec*1000,b:bytes});
+      probe.stop().then(()=>{
+        if(err)return reject(err);
+        if(bytes===0)return reject(new TestError("sem dados","Não foi possível medir o upload. Verifique sua conexão e tente de novo."));
+        prog(PR.ul,1);
+        const rates=windowRates(marks);
+        const avg=rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:bytes*8/sec/1e6;
+        resolve({avg,peak,rates,load:probe});
+      });
+    }
+    signal.addEventListener("abort",onAbort,{once:true});
+    P().ulStart({
+      abortSignal:uc.signal,
+      add:n=>{if(!done)bytes+=n},bytes:()=>bytes,done:()=>done,finish,err:()=>{},
+      onStop:f=>{done?f():stops.push(f)}
+    });
+  });
+}
+
+// ---------- qualidade da conexão ----------
+const GRADES=[["A+",5],["A",30],["B",60],["C",200],["D",400],["F",Infinity]];   // aumento de latência sob carga (ms)
+const bloatGrade=inc=>wasmCalc?wasmCalc.bloat_grade(inc):GRADES.find(g=>inc<g[1])[0];
+function bloatOf(idleMed,dl,ul){
+  const inc=s=>s.length>=3?Math.max(0,median(s)-idleMed):null;
+  const a=inc(dl),b=inc(ul),vals=[a,b].filter(v=>v!==null);
+  if(!vals.length)return null;
+  const worst=Math.max(...vals);
+  return {dl:a,ul:b,worst,grade:bloatGrade(worst)};
+}
+function stability(cv,jit,loss){
+  if(wasmCalc)return wasmCalc.stability(cv,jit,loss);
+  const sSpeed=clamp(100-cv*150), sJit=clamp(100-jit*2.5), sLoss=clamp(100-loss*20);
+  return Math.round(.5*sSpeed+.3*sJit+.2*sLoss);
+}
+const lin=(v,good,bad)=>wasmCalc?wasmCalc.lin(v,good,bad):clamp(100*(bad-v)/(bad-good));
+const logs=(v,cap)=>wasmCalc?wasmCalc.logs(v,cap):clamp(100*Math.log10(1+v)/Math.log10(1+cap));
+const BG={"A+":100,A:90,B:70,C:45,D:25,F:5};
+const WHY={dl:"velocidade de download",ul:"velocidade de upload",ping:"ping",jit:"jitter",loss:"perda de pacotes",bloat:"bufferbloat",stab:"estabilidade"};
+function classify(m){
+  const sc={dl:logs(m.d,100),ul:logs(m.u,30),ping:lin(m.ping,20,150),jit:lin(m.jit,3,30),loss:lin(m.loss,0,5),stab:m.stab};
+  const w={dl:.25,ul:.1,ping:.15,jit:.1,loss:.15,stab:.1};
+  if(m.grade){sc.bloat=BG[m.grade];w.bloat=.15}
+  let tw=0,sum=0;for(const k in w){tw+=w[k];sum+=w[k]*sc[k]}
+  let score=Math.round(sum/tw);
+  if(m.loss>=5||m.grade==="F")score=Math.min(score,69);
+  else if(m.grade==="C"||m.grade==="D")score=Math.min(score,84);   // bufferbloat relevante impede "Excelente"   // perda alta ou bufferbloat extremo limitam a nota
+  const name=score>=85?"Excelente":score>=70?"Boa":score>=50?"Regular":"Ruim";
+  const weak=Object.keys(sc).sort((a,b)=>sc[a]-sc[b])[0];
+  return {score,name,tone:score>=85?2:score>=70?2:score>=50?1:0,weak:sc[weak]<60?WHY[weak]:null};
+}
+function usesOf(m){
+  const L=(ok,mid)=>ok?2:mid?1:0, g=m.grade;
+  return [
+    ["Navegação",L(m.d>=5&&m.ping<150,m.d>=1.5&&m.ping<300)],
+    ["Streaming 4K",L(m.d>=25&&m.loss<2&&m.jit<30,m.d>=8&&m.loss<5)],
+    ["Videochamada",L(m.d>=3&&m.u>=3&&m.ping<100&&m.jit<30&&m.loss<2,m.d>=1.5&&m.u>=1.5&&m.ping<200&&m.jit<60&&m.loss<5)],
+    ["Jogos online",L(m.ping<40&&m.jit<15&&m.loss<1&&(!g||g==="A+"||g==="A"||g==="B"),m.ping<80&&m.jit<30&&m.loss<3&&g!=="F")]
+  ];
+}
+const TONE=["#f87171","#fbbf24","var(--ok)"], QDESC={Excelente:"Ótima para tudo: 4K, chamadas de vídeo e jogos online.",Boa:"Funciona bem para a maioria dos usos.",Regular:"Atende o básico, mas pode ter lentidão ou falhas em chamadas e jogos.",Ruim:"A conexão limita o uso no dia a dia."};
+function setStat(id,val,detail,tone){
+  const b=$(id);b.textContent=val;b.style.color=tone==null?"":TONE[tone];
+  b.parentElement.style.setProperty("--c",tone==null?"var(--line)":TONE[tone]);
+  $(id+"t").textContent=detail;
+}
+function popQ(el,delay){if(!el)return;el.classList.remove("qpop");void el.offsetWidth;el.style.animationDelay=delay?delay+"s":"";el.classList.add("qpop");}
+function showLoss(fails,attempts,real){
+  const l=attempts?fails/attempts*100:0;
+  const detail=real?`medida real (TCP): ${fails} bytes retransmitidos`:`estimada: ${fails} de ${attempts} sondas sem resposta`;
+  setStat("loss",(l<10?l.toFixed(l===0?0:1):Math.round(l))+"%",detail,l===0?2:l<2?1:0);
+  popQ($("loss").parentElement,.16);
+  return l;
+}
+// perda real de pacotes (retransmissões TCP do NDT7); null quando não há dados reais
+function mlabTcpLoss(){
+  const d=PROV.mlab.tcpDl,u=PROV.mlab.tcpUl;
+  const sent=(d?d.sent:0)+(u?u.sent:0), retrans=(d?d.retrans:0)+(u?u.retrans:0);
+  return sent>0?{sent,retrans}:null;
+}
+function showBloat(b){
+  if(!b){setStat("bloat","–","dados insuficientes",null);return}
+  const f=v=>v===null?"–":`+${fmtMs(v)}`;
+  setStat("bloat",b.grade,`↓ ${f(b.dl)} · ↑ ${f(b.ul)} ms sob carga`,b.grade==="A+"||b.grade==="A"?2:b.grade==="B"||b.grade==="C"?1:0);
+  popQ($("bloat").parentElement,.22);
+}
+function showStab(s){
+  const t=s>=85?"Excelente":s>=70?"Boa":s>=50?"Regular":"Instável";
+  setStat("stab",s+"%",t,s>=70?2:s>=50?1:0);
+  popQ($("stab").parentElement,.28);
+}
+function showClass(c,uses){
+  const q=$("qclass");q.textContent=c.name;q.style.color=TONE[c.tone];
+  $("qscore").textContent=`${c.score}/100`;
+  $("qdesc").textContent=QDESC[c.name]+(c.weak&&c.name!=="Excelente"?` Ponto de atenção: ${c.weak}.`:"");
+  const ic=["✕","~","✓"],tx=["limitado","aceitável","ideal"];
+  $("uses").innerHTML=uses.map(([n,l])=>`<span class="chip t${l}" title="${n}: ${tx[l]}" aria-label="${n}: ${tx[l]}">${ic[l]} ${n}</span>`).join("");
+  popQ(q,0);popQ($("qdesc"),.08);popQ($("qscore"),.08);popQ($("uses"),.36);
+}
+function resetQuality(){
+  setStat("loss","–","estimada",null);setStat("bloat","–","latência sob carga",null);setStat("stab","–","variação da conexão",null);
+  const q=$("qclass");q.textContent="–";q.style.color="";$("qscore").textContent="";
+  $("qdesc").textContent="Faça um teste para classificar sua conexão.";$("uses").innerHTML="";
+}
+
+// histórico global (Firebase, um só para todo mundo; cópia local como reserva)
+const safeTxt=s=>String(s||"").replace(/[^A-Za-z0-9 .\-à-úÀ-Ú]/g,"").slice(0,40);
+const safeCC=s=>String(s||"").replace(/[^A-Z]/g,"").slice(0,2);
+function normHist(list){
+  if(!Array.isArray(list))return[];
+  return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp),dev:safeTxt(r.dev)})).filter(r=>r.at>0).slice(0,30);
+}
+// os testes ficam so no banco de dados (Firebase); nada e guardado no navegador
+try{localStorage.removeItem("velocidade-hist")}catch(e){}
+let hist=[], fbReady=false;
+function pushGlobal(r){
+  try{
+    var key=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    var pub={at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:r.srv||"",cls:r.cls||"",cc:r.cc||"",brw:r.brw||"",isp:r.isp||"",dev:r.dev||""};
+    if(r.uf)pub.uf=r.uf;
+    if(r.us)pub.us=r.us;
+    if(typeof r.loss==="number"&&isFinite(r.loss))pub.loss=Math.round(r.loss*10)/10;
+    // registro privado de pesquisa (só o dono lê): IP, localização e os dados do teste.
+    // localização: prefere o GPS do aparelho (quando permitido), que é o lugar real do teste;
+    // sem GPS, usa a localização aproximada do ipapi (pelo IP, que pode ser outra cidade).
+    var rec=null;
+    try{
+      var g=(typeof myGeo==="object"&&myGeo)||{};
+      var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+      var hasGPS=false;
+      try{hasGPS=(typeof pos==="object"&&pos&&pos.coords&&isFinite(+pos.coords.latitude)&&isFinite(+pos.coords.longitude));}catch(e3){hasGPS=false;}
+      var rlat=hasGPS?+pos.coords.latitude:(gg&&isFinite(+gg.lat)?+gg.lat:(isFinite(+g.lat)?+g.lat:0));
+      var rlon=hasGPS?+pos.coords.longitude:(gg&&isFinite(+gg.lon)?+gg.lon:(isFinite(+g.lon)?+g.lon:0));
+      var rcity=gg&&gg.city?gg.city:String(g.city||"");
+      var rregion=gg&&gg.region?gg.region:String(g.region||"");
+      var rcountry=gg&&gg.country?gg.country:String(g.country||"");
+      var rcc=gg&&gg.cc?gg.cc:String(r.cc||"");
+      rec={at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:r.srv||"",cls:r.cls||"",cc:rcc,brw:r.brw||"",isp:r.isp||"",dev:r.dev||"",ip:String(g.ip||""),country:rcountry,city:rcity,region:rregion,lat:rlat,lon:rlon};
+      if(r.uf)rec.uf=r.uf;
+      if(r.us)rec.us=r.us;
+      if(typeof r.loss==="number"&&isFinite(r.loss))rec.loss=Math.round(r.loss*10)/10;
+    }catch(e2){rec=null;}
+    // O registro e o carimbo de throttle são gravados separadamente: se o throttle falhar, o registro já está salvo.
+    // (o throttle em internal/hwrites está sendo recusado pelas regras ao vivo; o registro em public/history é aceito)
+    function writeWith(u){
+      var donePub=false,donePriv=false;
+      function restThrottle(uid,node){
+        try{
+          u.getIdToken().then(function(tok){
+            fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/internal/"+node+"/"+uid+"/last.json?auth="+tok,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({".sv":"timestamp"})}).catch(function(){});
+          }).catch(function(){});
+        }catch(e){}
+      }
+      function restPub(){
+        if(donePub)return;donePub=true;
+        try{
+          u.getIdToken().then(function(tok){
+            fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history/"+key+".json?auth="+tok,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(pub)}).then(function(){restThrottle(u.uid,"hwrites");}).catch(function(){});
+          }).catch(function(){});
+        }catch(e){}
+      }
+      function restPriv(){
+        if(!rec||donePriv)return;donePriv=true;
+        try{
+          u.getIdToken().then(function(tok){
+            fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/private/research/"+key+".json?auth="+tok,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec)}).then(function(){restThrottle(u.uid,"rwriters");}).catch(function(){});
+          }).catch(function(){});
+        }catch(e){}
+      }
+      if(fbReady){
+        try{
+          firebase.database().ref("public/history/"+key).set(pub).then(function(){donePub=true;try{firebase.database().ref("internal/hwrites/"+u.uid+"/last").set(firebase.database.ServerValue.TIMESTAMP).catch(function(){});}catch(e){}}).catch(function(){restPub();});
+        }catch(e){restPub();}
+        if(rec){
+          try{
+            firebase.database().ref("private/research/"+key).set(rec).then(function(){donePriv=true;try{firebase.database().ref("internal/rwriters/"+u.uid+"/last").set(firebase.database.ServerValue.TIMESTAMP).catch(function(){});}catch(e){}}).catch(function(){restPriv();});
+          }catch(e){restPriv();}
+        }
+        setTimeout(function(){if(!donePub)restPub();},8000);
+        setTimeout(function(){if(!donePriv)restPriv();},8000);
+      }else{
+        restPub();restPriv();
+      }
+    }
+    var u=firebase.auth().currentUser;
+    if(u){writeWith(u);}
+    else{
+      firebase.auth().signInAnonymously().then(function(c){
+        var uu=(c&&c.user)||firebase.auth().currentUser;
+        if(uu)writeWith(uu);
+      }).catch(function(){});
+    }
+  }catch(e){}
+}
+function aplicarGlobal(v){
+  if(!v){histState="empty";renderHist();return;}
+  var list=Object.keys(v).map(function(k){return v[k]});
+  list.sort(function(a,b){return (b.at||0)-(a.at||0)});
+  hist=normHist(list);
+  histState=hist.length?"ok":"empty";
+  renderHist();
+}
+// busca o historico direto pela API REST do Firebase (nao precisa de login nem do SDK).
+// E o caminho de reserva quando a conexao do SDK demora ou falha: a lista aparece mesmo assim.
+function loadHistRest(){
+  fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30")
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+    .then(function(v){aplicarGlobal(v);})
+    .catch(function(){if(!hist.length){histState="erro";renderHist();}});
+}
+var restTimer=null;
+function startRestPoll(){if(restTimer)return;restTimer=setInterval(function(){if(!fbReady)loadHistRest();},10000);}
+function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null;}}
+// se o SDK nao entregar o historico em 10 s, busca pelo REST e continua atualizando por ele
+setTimeout(function(){if(!hist.length&&histState==="loading"){loadHistRest();startRestPoll();}},3000);
+var globalOk=false;
+var globalRef=null, globalTimer=null, globalPausado=false;
+function loadGlobal(){
+  if(globalOk)return;globalOk=true;
+  try{
+    globalRef=firebase.database().ref("public/history").orderByChild("at").limitToLast(30);
+    globalRef.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});
+    globalRef.on("value",function(snap){aplicarGlobal(snap.val());});
+    globalTimer=setInterval(function(){globalRef.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});},5000);
+    /* se um teste já estiver rodando, o Ao Vivo já começa pausado */
+    if(typeof running!=="undefined"&&running)pausarAoVivo();
+  }catch(e){}
+}
+/* Modo de Medição: pausa o Ao Vivo (lista de testes globais) enquanto a
+   medição roda, para não gastar CPU e rede com atualizações secundárias.
+   Ao fim do teste, retoma e busca os dados mais recentes de uma vez. */
+function pausarAoVivo(){
+  try{
+    if(!globalRef)return;
+    globalPausado=true;
+    globalRef.off("value");
+    if(globalTimer){clearInterval(globalTimer);globalTimer=null;}
+  }catch(e){}
+}
+function retomarAoVivo(){
+  try{
+    if(!globalPausado||!globalRef)return;
+    globalPausado=false;
+    globalRef.off("value");
+    globalRef.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});
+    globalRef.on("value",function(snap){aplicarGlobal(snap.val());});
+    globalTimer=setInterval(function(){globalRef.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});},5000);
+  }catch(e){}
+}
+// navegador usado no teste, so o nome (ex.: Chrome, Firefox, Safari) — sem versao nem sistema
+function detectBrowser(){
+  const ua=navigator.userAgent||"";
+  try{
+    var cs=getComputedStyle(document.documentElement);
+    var arcT=(cs.getPropertyValue("--arc-palette-title")||"").trim();
+    var arcS=(cs.getPropertyValue("--arc-palette-subtitle")||"").trim();
+    var arcB=(cs.getPropertyValue("--arc-palette-background")||"").trim();
+    if(arcT||arcS||arcB)return "Arc";
+  }catch(e){}
+  if(/Brave/.test(ua)||(typeof navigator!=="undefined"&&navigator.brave))return "Brave";
+  if(/Edg\//.test(ua)||/Edge\//.test(ua)||/EdgiOS/.test(ua)||/EdgA/.test(ua))return "Edge";
+  if(/Opera GX/.test(ua)||(/OPR\//.test(ua)&&/GX/.test(ua))||(/OPiOS/.test(ua)&&/GX/.test(ua)))return "Opera GX";
+  if(/OPR\//.test(ua)||/Opera/.test(ua)||/OPiOS/.test(ua)||/OPT\//.test(ua))return "Opera";
+  if(/Vivaldi/.test(ua))return "Vivaldi";
+  if(/YaBrowser/.test(ua))return "Yandex";
+  if(/UCBrowser/.test(ua)||/UCWEB/.test(ua))return "UC Browser";
+  if(/SamsungBrowser/.test(ua))return "Samsung";
+  if(/DuckDuckGo/.test(ua))return "DuckDuckGo";
+  if(/Aloha/.test(ua))return "Aloha";
+  if(/Orion/.test(ua))return "Orion";
+  if(/Kiwi/.test(ua))return "Kiwi";
+  if(/HuaweiBrowser/.test(ua))return "Huawei";
+  if(/Tor/.test(ua))return "Tor";
+  if(/Focus/.test(ua))return "Firefox Focus";
+  if(/GSA\//.test(ua))return "Google";
+  if(/Arc/.test(ua))return "Arc";
+  try{
+    var bd=navigator.userAgentData&&navigator.userAgentData.brands;
+    if(bd){
+      var hasCh=false,hasGC=false,hasArc=false,hasViv=false,hasYx=false,hasSam=false,hasUC=false,hasDDG=false;
+      for(var i=0;i<bd.length;i++){
+        var b=bd[i].brand;
+        if(b==="Chromium")hasCh=true;
+        if(b==="Google Chrome")hasGC=true;
+        if(b==="Arc")hasArc=true;
+        if(b==="Vivaldi")hasViv=true;
+        if(b==="Yandex")hasYx=true;
+        if(b==="Samsung Internet")hasSam=true;
+        if(b==="UC Browser")hasUC=true;
+        if(b==="DuckDuckGo")hasDDG=true;
+      }
+      if(hasDDG)return "DuckDuckGo";
+      if(hasViv)return "Vivaldi";
+      if(hasYx)return "Yandex";
+      if(hasSam)return "Samsung";
+      if(hasUC)return "UC Browser";
+      if(hasArc)return "Arc";
+      if(hasCh&&!hasGC)return "Chromium";
+    }
+  }catch(e){}
+  if(/CriOS/.test(ua))return "Chrome";
+  if(/FxiOS/.test(ua))return "Firefox";
+  if(/Firefox/.test(ua))return "Firefox";
+  if(/Chrome/.test(ua))return "Chrome";
+  if(/Safari/.test(ua))return "Safari";
+  return "Outro";
+}
+// dispositivo usado no teste, so o nome (ex.: iPhone, Android, Windows, Mac) — sem modelo nem versao
+function detectDevice(){
+  const ua=navigator.userAgent||"";
+  if(/iPhone/.test(ua))return "iPhone";
+  if(/iPad/.test(ua))return "iPad";
+  if(/Android/.test(ua))return "Android";
+  if(/Windows/.test(ua))return "Windows";
+  if(/Macintosh/.test(ua))return "Mac";
+  if(/Linux/.test(ua))return "Linux";
+  return "Outro";
+}
+function saveHist(r){
+  r.cc=myCC||(typeof gpsGeo==="object"&&gpsGeo&&gpsGeo.cc)||"";
+  r.uf=ufDoTeste(r.cc);
+  r.us=usDoTeste(r.cc);
+  r.brw=detectBrowser();
+  r.isp=(meta&&meta.asOrganization)||"";
+  r.dev=detectDevice();
+  hist.unshift({at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp),dev:safeTxt(r.dev)});
+  hist=hist.slice(0,30);
+  pushGlobal(r);
+  renderHist();
+}
+// estado do historico: loading (aguardando o banco), ok, empty (banco confirmou vazio), erro
+let histState="loading";
+function skelHist(){
+  var w=[78,58,58,46,38,72,62,58],s="";
+  for(var i=0;i<3;i++){
+    s+='<li class="skrow" aria-hidden="true">'+w.map(function(x){return '<span class="sk" style="width:'+x+'%;height:13px"></span>'}).join("")+"</li>";
+  }
+  return s;
+}
+function renderHist(){
+  const el=$("hist");
+  const ah=$("allhist");if(ah)ah.style.display=hist.length>3?"":"none";
+  if(!hist.length){
+    if(histState==="loading"){el.innerHTML=skelHist();}
+    else if(histState==="erro"){el.innerHTML='<li class="empty" style="display:block">Não consegui carregar o histórico. <button id="histretry" type="button">Tentar novamente</button></li>';const b=$("histretry");if(b)b.onclick=function(){histState="loading";renderHist();loadHistRest();};}
+    else{el.innerHTML='<li class="empty" style="display:block">Nenhum teste ainda.</li>';}
+    return;
+  }
+  el.innerHTML='<li class="h"><span>Quando</span><span>Download</span><span>Upload</span><span>Ping</span><span>País</span><span>Provedor</span><span>Navegador</span><span>Dispositivo</span></li>'+
+    hist.slice(0,3).map((r,i)=>`<li data-i="${i}" tabindex="0" role="button" title="${r.srv+(r.cls?" · "+r.cls:"")}"><span data-label="Quando">${new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span data-label="Download" style="color:var(--dl)">${fmt(r.d)} Mbps</span><span data-label="Upload" style="color:var(--ul)">${fmt(r.u)} Mbps</span><span data-label="Ping">${fmtMs(r.p)} ms</span><span data-label="País">${r.cc||"–"}</span><span data-label="Provedor">${r.isp||"–"}</span><span data-label="Navegador">${r.brw||"–"}</span><span data-label="Dispositivo">${r.dev||"–"}</span></li>`).join("");
+}
+renderHist();
+// Trava a rolagem da página enquanto um resultado está aberto (barra no computador e toque no celular); libera ao fechar.
+function lockPageScroll(){document.body.style.overflow="hidden";document.documentElement.style.overflow="hidden"}
+function unlockPageScroll(){document.body.style.overflow="";document.documentElement.style.overflow=""}
+// detalhes de um teste do historico (data, download, upload, ping, jitter, servidor, classificacao, pais)
+function openHistDetails(i){
+  const r=hist[i];if(!r)return;
+  const when=new Date(r.at).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  const cell=(c,l,v)=>`<div style="--c:${c}"><span>${l}</span><b>${v}</b></div>`;
+  $("hgrid").innerHTML=
+    cell("var(--line)","Data e hora",when)+
+    cell("var(--dl)","Download",fmt(r.d)+" Mbps")+
+    cell("var(--ul)","Upload",fmt(r.u)+" Mbps")+
+    cell("var(--png)","Ping",fmtMs(r.p)+" ms")+
+    cell("var(--png)","Jitter",r.jit?fmtMs(r.jit)+" ms":"–")+
+    cell("var(--line)","Servidor",esc(r.srv)||"–")+
+    cell("var(--line)","Classificação",esc(r.cls)||"–")+
+    cell("var(--line)","País",r.cc||"–")+
+    cell("var(--line)","Provedor",esc(r.isp)||"–")+
+    cell("var(--line)","Navegador",esc(r.brw)||"–")+
+    cell("var(--line)","Dispositivo",esc(r.dev)||"–");
+  $("hwrap").hidden=false;$("hclose").focus();lockPageScroll();
+}
+function closeHistDetails(){$("hwrap").hidden=true;unlockPageScroll();updateMinibar()}
+$("hclose").onclick=closeHistDetails;
+$("hwrap").addEventListener("click",e=>{if(e.target===$("hwrap"))closeHistDetails()});
+$("hwrap").addEventListener("touchmove",e=>{if(e.target===$("hwrap"))e.preventDefault()},{passive:false});
+$("hist").addEventListener("click",e=>{const li=e.target.closest("li[data-i]");if(li)openHistDetails(+li.dataset.i)});
+$("hist").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const li=e.target.closest("li[data-i]");if(li){e.preventDefault();openHistDetails(+li.dataset.i)}}});
+window.addEventListener("fb-ready",function(){fbReady=true;stopRestPoll();loadGlobal()});
+
+// informações do servidor (opcional)
+let meta=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function srvLabel(){
+  if(P().id==="mlab"){
+    const t=PROV.mlab.targets[0];
+    if(!t)return "M-Lab (definido ao iniciar)";
+    const base=[t.city,t.country].filter(Boolean).join(", ")||t.host;
+    return PROV.mlab.onlyLocal?base+" (no seu país)":(myCC?base+" (mais próximo)":base);
+  }
+  return (meta&&meta.colo&&(meta.colo.city||meta.colo.iata))||"–";
+}
+function renderSrv(){
+  $("srv").innerHTML=`Servidor: ${esc(srvLabel())}<br>Provedor: ${esc((meta&&meta.asOrganization)||"–")}`;
+  renderServerInfo();
+}
+function showSrvUse(){
+  const el=$("srvuse");if(!el)return;
+  const lbl=srvLabel();
+  el.textContent="Servidor em uso: "+P().name+(lbl&&lbl!=="–"?" · "+lbl:"");
+  el.hidden=false;
+  renderServerInfo();
+}
+// painel "Servidor do teste": nome, empresa, localizacao, tecnologia, provedor e distancia (quando disponivel)
+function renderServerInfo(){
+  const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+  const isp=(meta&&meta.asOrganization)||"–";
+  set("si-isp",isp);
+  if(!active){set("si-name","–");set("si-company","–");set("si-loc","–");set("si-tech","–");set("si-dist","–");return}
+  if(P().id==="mlab"){
+    const t=PROV.mlab.targets[0]||{};
+    set("si-name","Measurement Lab");
+    set("si-company","Measurement Lab (M-Lab)");
+    set("si-loc",[t.city,t.country].filter(Boolean).join(", ")||"–");
+    set("si-tech","NDT7 (WebSocket)");
+    set("si-dist","não disponível");
+  }else{
+    const colo=meta&&meta.colo;
+    set("si-name","Cloudflare");
+    set("si-company","Cloudflare, Inc.");
+    set("si-loc",(colo&&(colo.city||colo.iata))||"–");
+    set("si-tech","HTTPS");
+    if(pos&&colo&&typeof colo.lat==="number"&&typeof colo.lon==="number")set("si-dist",Math.round(km(pos.coords.latitude,pos.coords.longitude,colo.lat,colo.lon))+" km");
+    else set("si-dist","não disponível");
+  }
+}
+// nome amigavel da operadora/provedor: o Cloudflare devolve a razao social (ex.: TELEFÔNICA BRASIL S.A) e mostramos a marca (Vivo)
+function friendlyISP(o){
+  if(!o)return o;
+  var u=String(o).toUpperCase();
+  if(u.indexOf("TELEF")>=0||u.indexOf("VIVO")>=0)return"Vivo";
+  if(u.indexOf("BRISANET")>=0)return"Brisanet";
+  if(u.indexOf("UNIFIQUE")>=0)return"Unifique";
+  if(u.indexOf("COPEL")>=0)return"Copel";
+  if(u.indexOf("DESKTOP")>=0)return"Desktop";
+  if(u.indexOf("VERO")>=0)return"Vero";
+  if(u.indexOf("SKY")>=0)return"Sky";
+  if(u.indexOf("SURF")>=0)return"Surf";
+  if(u.indexOf("DATORA")>=0)return"Datora";
+  if(u.indexOf("AMERICANET")>=0)return"Americanet";
+  if(u.indexOf("MHNET")>=0)return"Mhnet";
+  if(u.indexOf("ALGAR")>=0)return"Algar";
+  if(u.indexOf("CLARO")>=0||u.indexOf("NEXTEL")>=0||u.indexOf("EMBRATEL")>=0||u.indexOf("NET SERV")>=0)return"Claro";
+  if(u.indexOf("TIM")>=0)return"TIM";
+  if(u.indexOf("OI S.A")>=0||u.indexOf("OI MOVEL")>=0||u.indexOf("OI MÓVEL")>=0||u.indexOf("BRASIL TELECOM")>=0||u.indexOf("TELEMAR")>=0)return"Oi";
+  return o;
+}
+fetch(`${BASE}/meta`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(m=>{if(m&&m.asOrganization)m.asOrganization=friendlyISP(m.asOrganization);meta=m;if(pos)showLoc(pos);renderSrv()}).catch(()=>{});
+
+// status dos servidores (online, instável ou offline), verificado ao abrir a página
+const STATUS={cf:null,mlab:null};
+function renderStatus(){
+  const el=$("srvstatus");if(!el)return;
+  const part=(name,s)=>{
+    if(!s)return name+": verificando…";
+    const dot=s.state==="online"?"#34d399":s.state==="instável"?"#fbbf24":"#f87171";
+    return `<span style="color:${dot}">●</span> ${name}: ${s.state}${s.ms!=null?" ("+s.ms+" ms)":""}`;
+  };
+  el.innerHTML=part("Cloudflare",STATUS.cf)+" · "+part("Measurement Lab",STATUS.mlab);
+}
+let statusRetry=0;
+function fetchTO(url,opts,ms){
+  const c=new AbortController(),to=setTimeout(()=>c.abort(),ms);
+  return fetch(url,Object.assign({},opts,{signal:c.signal})).finally(()=>clearTimeout(to));
+}
+async function probeStatus(){
+  const t0=performance.now();
+  try{const r=await fetchTO(BASE+"/__down?bytes=0",{cache:"no-store"},5000);const ms=Math.round(performance.now()-t0);
+    STATUS.cf=r.ok?{state:ms<250?"online":"instável",ms}:{state:"offline",ms:null}}catch(e){STATUS.cf={state:"offline",ms:null}}
+  renderStatus();
+  const t1=performance.now();
+  try{const r=await fetchTO(LOCATE,{cache:"no-store"},5000);const j=await r.json();const ms=Math.round(performance.now()-t1);
+    STATUS.mlab=(r.ok&&j.results&&j.results.length)?{state:ms<400?"online":"instável",ms}:{state:"offline",ms:null}}catch(e){STATUS.mlab={state:"offline",ms:null}}
+  renderStatus();
+  if((STATUS.cf&&STATUS.cf.state==="offline")||(STATUS.mlab&&STATUS.mlab.state==="offline")){if(statusRetry<3){statusRetry++;setTimeout(probeStatus,10000)}}else statusRetry=0;
+}
+probeStatus();
+setInterval(probeStatus,60000);
+
+let locErr=0;
+function getLocation(){locErr=0;return new Promise(r=>{if(!navigator.geolocation){locErr=-1;return r(null)}navigator.geolocation.getCurrentPosition(p=>r(p),e=>{locErr=e&&e.code||0;r(null)},{enableHighAccuracy:false,timeout:10000,maximumAge:60000})})}
+function km(a,b,c,d){const t=x=>x*Math.PI/180,dl=t(c-a),dn=t(d-b),h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2;return 12742*Math.asin(Math.sqrt(h))}
+function showLoc(p){const {latitude:la,longitude:lo,accuracy:ac}=p.coords;let t=`Local: ${la.toFixed(2)}, ${lo.toFixed(2)} (±${Math.round(ac)} m)`;const c=P().id==="cf"&&meta&&meta.colo;if(c&&typeof c.lat==="number"&&typeof c.lon==="number")t+=` · distância até o servidor: ${Math.round(km(la,lo,c.lat,c.lon))} km`;$("loc").textContent=t}
+let pos=null;
+let gpsGeo=null;
+async function revGeo(lat,lon){
+  try{
+    var r=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+encodeURIComponent(lat)+"&lon="+encodeURIComponent(lon)+"&zoom=10&addressdetails=1",{headers:{"Accept":"application/json"}});
+    if(!r.ok)return null;
+    var j=await r.json();var a=j&&j.address||{};
+    var city=a.city||a.town||a.village||a.municipality||a.county||"";
+    return {lat:lat,lon:lon,city:String(city||""),region:String(a.state||""),country:String(a.country||""),cc:String((a.country_code||"").toUpperCase())};
+  }catch(e){return null;}
+}
+const LOC_BLOQ="Localização bloqueada para este site no iPhone. Para liberar: Ajustes › Privacidade e Segurança › Serviços de Localização › Safari › 'Ao usar o app'. Depois volte aqui e toque em 'Usar localização'. O teste funciona normalmente sem ela. Se o site estiver na tela de início, procure o nome do app em Serviços de Localização.";
+async function locPerm(){try{if(!navigator.permissions||!navigator.permissions.query)return "prompt";const s=await navigator.permissions.query({name:"geolocation"});return s&&s.state||"prompt"}catch(e){return "prompt"}}
+const locBtn=$("locbtn");
+async function askLoc(){
+  locBtn.hidden=true;$("consent").hidden=true;
+  if(await locPerm()==="denied"){$("loc").textContent=LOC_BLOQ;locBtn.hidden=false;return;}
+  $("loc").textContent="Obtendo localização…";
+  const p=await getLocation();
+  if(p){pos=p;showLoc(p);locBtn.hidden=true;revGeo(p.coords.latitude,p.coords.longitude).then(function(g){if(g)gpsGeo=g;});}
+  else{
+    $("loc").textContent=locErr===1?LOC_BLOQ:
+      locErr===-1?"Este navegador não oferece localização. O teste funciona normalmente sem ela.":
+      "Não foi possível obter a localização. Você pode tentar de novo. O teste funciona normalmente sem ela.";
+    locBtn.hidden=locErr===-1;
+  }
+}
+$("yes").onclick=()=>{askLoc();resolveLocDecision();};
+locBtn.onclick=askLoc;
+$("no").onclick=()=>{$("consent").hidden=true;$("loc").textContent="Localização desativada. O teste funciona normalmente.";locBtn.hidden=false;resolveLocDecision();};
+// a permissão de localização só é pedida quando o usuário inicia um teste (e só uma vez por sessão)
+// o teste espera a decisão (permitir ou negar) antes de começar
+// se a localização já estiver negada no iOS/Safari, não mostra o diálogo (o Safari não perguntaria de novo) e explica como liberar
+let locAsked=false, locDecide=null;
+function waitLocDecision(){
+  if(pos||locAsked)return Promise.resolve();
+  locAsked=true;
+  return new Promise(res=>{
+    locDecide=res;
+    locPerm().then(st=>{
+      if(st==="denied"){$("loc").textContent=LOC_BLOQ;locBtn.hidden=false;locDecide=null;res();return;}
+      $("loc").textContent="Antes de prosseguir com o teste, permita ou negue o uso da localização.";
+      $("phase").textContent="Aguardando localização…";
+      updateMinibar();
+      $("consent").hidden=false;
+    });
+  });
+}
+function resolveLocDecision(){if(locDecide){locDecide();locDecide=null;}}
+// ---------- explicacoes dos indicadores (?) ----------
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".help");
+  if(b){
+    const tip=document.getElementById(b.dataset.target);
+    if(!tip)return;
+    const open=tip.hidden;
+    document.querySelectorAll(".tip").forEach(t=>t.hidden=true);
+    document.querySelectorAll(".help").forEach(h=>h.setAttribute("aria-expanded","false"));
+    tip.hidden=!open;
+    b.setAttribute("aria-expanded",String(open));
+    return;
+  }
+  if(!e.target.closest(".tip")){
+    document.querySelectorAll(".tip").forEach(t=>t.hidden=true);
+    document.querySelectorAll(".help").forEach(h=>h.setAttribute("aria-expanded","false"));
+  }
+});
+addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    document.querySelectorAll(".tip").forEach(t=>t.hidden=true);
+    document.querySelectorAll(".help").forEach(h=>h.setAttribute("aria-expanded","false"));
+  }
+});
+
+// ---------- resumo ao concluir ----------
+let lastSummary=null, sumOpener=null;
+function summaryText(r){
+  return ["Resumo do teste de velocidade ("+r.when+")",
+    `Classificação: ${r.cls.name} (${r.cls.score}/100)`,
+    `Download: ${r.dl} · Upload: ${r.ul}`,
+    `Ping: ${r.ping} · Jitter: ${r.jit}`,
+    `Perda de pacotes: ${r.loss} · Bufferbloat: ${r.bloat} · Estabilidade: ${r.stab}`,
+    `Duração: ${r.dur} · ${r.data}`,`Servidor: ${r.srv}`].join("\n");
+}
+function openSummary(r,force){
+  if(r)lastSummary=r;else r=lastSummary;
+  if(!r)return;
+  $("sclass").textContent=r.cls.name;$("sclass").style.color=TONE[r.cls.tone];
+  $("sscore").textContent=`${r.cls.score}/100`;
+  $("sdesc").textContent=r.desc;
+  [["sdl",r.dl],["sul",r.ul],["sping",r.ping],["sjit",r.jit],["sloss",r.loss],["sbloat",r.bloat],["sstab",r.stab],["sdur",r.dur]].forEach(([id,v])=>$(id).textContent=v);
+  $("suses").innerHTML=$("uses").innerHTML;
+  $("smeta").textContent=`${r.srv} · ${r.data} · ${r.when}`;
+  $("scopy").textContent="Copiar resumo";
+  sumOpener=document.activeElement;
+  $("sopen").hidden=false;
+  if(gaugeVisible||force){
+    resultPending=false;
+    $("sumwrap").hidden=false;
+    /* reinicia a animação de entrada do resumo a cada abertura */
+    try{var s=$("sumwrap").querySelector(".sum");s.classList.remove("animar");void s.offsetWidth;s.classList.add("animar");}catch(e){}
+    $("sclose").focus();lockPageScroll();
+  }else{
+    showMinibarResult(r);
+  }
+  updateMinibar();
+}
+function closeSummary(){
+  if($("sumwrap").hidden)return;
+  $("sumwrap").hidden=true;unlockPageScroll();
+  try{var s=$("sumwrap").querySelector(".sum");s.classList.remove("animar");}catch(e){}
+  gaugeToZero();progToZero();
+  updateMinibar();
+  if(sumOpener&&sumOpener.focus&&sumOpener!==document.body)try{sumOpener.focus()}catch(_){}
+}
+function hideSummary(){$("sumwrap").hidden=true;$("sopen").hidden=true;lastSummary=null;resultPending=false;unlockPageScroll()}
+$("sclose").onclick=closeSummary;
+$("sopen").onclick=()=>openSummary(null,true);
+$("sumwrap").addEventListener("click",e=>{if(e.target===$("sumwrap"))closeSummary()});
+$("sumwrap").addEventListener("touchmove",e=>{if(e.target===$("sumwrap"))e.preventDefault()},{passive:false});
+addEventListener("keydown",e=>{if(e.key==="Escape"){closeSummary();closeHistDetails()}});
+$("scopy").onclick=async()=>{
+  if(!lastSummary)return;
+  const t=summaryText(lastSummary);let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(_){
+    try{const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(__){}
+  }
+  $("scopy").textContent=ok?"Copiado ✓":"Não foi possível copiar";
+  setTimeout(()=>{$("scopy").textContent="Copiar resumo"},2000);
+};
+
+// ---------- controle do teste: um por vez, com cancelar e reinício limpo ----------
+let running=false, current=null, userCancel=false, netDrop=false;
+function setButton(mode){
+  const b=$("go");b.classList.toggle("cancel",mode==="cancel");
+  b.disabled=mode==="busy";
+  b.textContent=mode==="cancel"?"Cancelar teste":mode==="busy"?"Cancelando…":mode==="again"?"Testar novamente":"Iniciar teste";
+}
+function resetUI(){
+  if(gaugeAnim)cancelAnimationFrame(gaugeAnim);
+  gaugeAnim=null;
+  if(progAnim)cancelAnimationFrame(progAnim);
+  progAnim=null;
+  dlPts=[];ulPts=[];usedBytes=0;drawChart();$("bars").innerHTML="";$("srvuse").hidden=true;
+  ["ping","lat"].forEach(i=>$(i).innerHTML="–<small> ms</small>");
+  ["down","up"].forEach(i=>$(i).innerHTML="–<small> Mbps</small>");
+  ["dpk","upk"].forEach(i=>$(i).textContent="pico –");$("jit").textContent="jitter –";
+  ["lmin","lavg","lmax"].forEach(i=>$(i).textContent="–");$("data").textContent="";
+  $("err").style.display="none";$("err").textContent="";
+  step(-1);gauge(0,"var(--png)");$("phase").textContent="Iniciando…";
+  setProg(0);$("pbar").style.background="var(--png)";$("clock").textContent="00:00.0";
+  resetQuality();hideSummary();
+}
+// modo automático: escolhe o provedor com a menor latência (3 sondas em cada)
+async function pickBest(signal){
+  const res={};
+  try{const t=[];for(let i=0;i<3;i++){if(signal.aborted)throw abortErr();t.push(await pingOnce(signal,3000,PROV.cf))}res.cf=median(t)}catch(e){if(signal.aborted)throw e}
+  try{await PROV.mlab.prepare(signal);const t=[];for(let i=0;i<3;i++){if(signal.aborted)throw abortErr();t.push(await pingOnce(signal,3000,PROV.mlab))}res.mlab=median(t)}catch(e){if(signal.aborted)throw e}
+  if(res.cf==null&&res.mlab==null)throw new TestError("sem servidor","Não foi possível alcançar nenhum servidor de teste. Verifique sua conexão e tente de novo.");
+  return res.mlab!=null&&(res.cf==null||res.mlab<res.cf)?PROV.mlab:PROV.cf;
+}
+
+// ---------- minibar compacta: mantém o teste visível ao rolar durante o teste ----------
+// ---------- e mostra o resultado compacto quando o teste termina fora da tela ----------
+let gaugeVisible=true, resultPending=false, mbHideTimer=null;
+function setMinibarVisible(show){
+  const mb=$("minibar");
+  if(show){
+    if(mbHideTimer){clearTimeout(mbHideTimer);mbHideTimer=null;}
+    mb.classList.remove("mb-out");
+    mb.hidden=false;
+  }else if(!mb.hidden&&!mb.classList.contains("mb-out")){
+    mb.classList.add("mb-out");
+    mbHideTimer=setTimeout(()=>{mb.hidden=true;mb.classList.remove("mb-out");mbHideTimer=null;},600);
+  }
+}
+function syncMinibar(){
+  const mb=$("minibar");if(mb.hidden||!running)return;
+  $("mb-num").textContent=$("num").textContent;
+  $("mb-phase").textContent=$("phase").textContent;
+  $("mb-ping").textContent=$("ping").textContent.replace(/\s*ms\s*/,"");
+  $("mb-pbar").style.width=Math.round(progVal*100)+"%";
+}
+function showMinibarResult(r){
+  resultPending=true;
+  $("mb-phase").textContent=r.cls.name;
+  $("mb-num").textContent=r.dl.replace(/\s*Mbps\s*/,"");
+  $("mb-ping").textContent=r.ping.replace(/\s*ms\s*/,"");
+  $("mb-pbar").style.width="100%";
+  updateMinibar();
+}
+function updateMinibar(){
+  const show=!gaugeVisible&&$("sumwrap").hidden&&$("hwrap").hidden;
+  setMinibarVisible(show);
+  const mb=$("minibar");
+  mb.classList.toggle("mb-idle",!running&&!resultPending);
+  mb.setAttribute("aria-label",resultPending?"Ver resumo do teste":running?"Voltar ao medidor de velocidade":"Iniciar teste de velocidade");
+  if(show&&running)syncMinibar();
+}
+/* rolagem suave e gradual até um elemento (mais suave que o scroll nativo),
+   com chamada ao fim. Durante a rolagem, desliga o scroll-behavior do CSS
+   para não somar duas animações. */
+let rolarIgnorarAuto=false;
+function rolarSuave(el,aoFim){
+  try{
+    if(!el){if(aoFim)aoFim();return;}
+    var alvo=el.getBoundingClientRect().top+window.scrollY;
+    var inicio=window.scrollY, dist=alvo-inicio;
+    if(Math.abs(dist)<4){window.scrollTo(0,alvo);if(aoFim)aoFim();return;}
+    var html=document.documentElement;
+    var sbAnterior=html.style.scrollBehavior;
+    html.style.scrollBehavior="auto";
+    var dur=900, t0=null;
+    rolarIgnorarAuto=true;
+    function passo(t){
+      if(t0===null)t0=t;
+      var p=Math.min(1,(t-t0)/dur);
+      var e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+      window.scrollTo(0,inicio+dist*e);
+      if(p<1){requestAnimationFrame(passo);return;}
+      html.style.scrollBehavior=sbAnterior;
+      rolarIgnorarAuto=false;
+      if(aoFim)aoFim();
+    }
+    requestAnimationFrame(passo);
+  }catch(e){
+    try{rolarIgnorarAuto=false;el.scrollIntoView({behavior:"smooth",block:"start"});}catch(_){}
+    if(aoFim)aoFim();
+  }
+}
+new IntersectionObserver(es=>{
+  const e=es[0];
+  gaugeVisible=e.isIntersecting;
+  if(e.intersectionRatio>=0.5&&resultPending&&!rolarIgnorarAuto)openSummary(null,true);
+  updateMinibar();
+},{threshold:[0,0.5]}).observe(document.querySelector(".gauge"));
+$("minibar").addEventListener("click",()=>{
+  if(resultPending){rolarSuave(document.querySelector(".gauge"),()=>openSummary(null,true));return;}
+  if(running){rolarSuave(document.querySelector(".gauge"));return;}
+  if(!termsOK()){showTerms();return;}
+  runTest();
+});
+async function runTest(){
+  if(running)return;                       // bloqueia testes simultâneos
+  const err=$("err");
+  if(navigator.onLine===false){
+    err.textContent="Você está sem conexão com a internet. Conecte-se e tente de novo.";err.style.display="block";
+    $("phase").textContent="Sem conexão";return;
+  }
+  try{
+    const c=new AbortController(), to=setTimeout(()=>c.abort(),4000);
+    const urls=[BASE+"/meta",LOCATE];
+    await Promise.any(urls.map(u=>fetch(u,{cache:"no-store",signal:c.signal}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status)})));
+    clearTimeout(to);
+  }catch(e){
+    err.innerHTML='Sem conexão com a internet. Verifique sua rede e tente de novo. <a href="/erros/offline/" style="color:#93c5fd">Ver a página sem conexão</a>.';
+    err.style.display="block";
+    $("phase").textContent="Sem conexão";return;
+  }
+  running=true;userCancel=false;netDrop=false;updateMinibar();
+  try{document.body.classList.add("medindo");}catch(e){}
+  try{pausarAoVivo();}catch(e){}
+  try{window.dispatchEvent(new CustomEvent("teste-estado",{detail:"testando"}));}catch(e){}
+  const ctrl=new AbortController(), sig=ctrl.signal; current=ctrl;
+  setButton("cancel");
+  await waitLocDecision();
+  resetUI();setButton("cancel");startClock();
+  let phase="ping";
+  try{
+    $("phase").textContent="Escolhendo o melhor servidor…";active=await pickBest(sig);$("provnote").hidden=P().id!=="mlab";renderSrv();showSrvUse();
+    const prov=P();
+    if(prov.id==="mlab"){$("phase").textContent="Localizando servidor…";await prov.prepare(sig);renderSrv();showSrvUse()}
+    step(0);const l=await latency(sig);
+    $("ping").innerHTML=`${fmtMs(l.min)}<small> ms</small>`;
+    $("lat").innerHTML=`${fmtMs(l.med)}<small> ms</small>`;
+    $("jit").textContent=`jitter ${fmtMs(l.jit)} ms`;
+    $("lmin").textContent=fmtMs(l.min);$("lavg").textContent=fmtMs(l.med);$("lmax").textContent=fmtMs(l.max);
+    showLoss(l.fails,l.attempts);
+
+    phase="download";step(1);$("phase").textContent="Medindo download…";$("pbar").style.background="var(--dl)";gauge(0,"var(--dl)");
+    const d=await download(sig);gauge(d.avg,"var(--dl)");
+    $("down").innerHTML=`${fmt(d.avg)}<small> Mbps</small>`;$("dpk").textContent=`pico ${fmt(d.peak)} Mbps`;
+
+    phase="upload";step(2);$("phase").textContent="Medindo upload…";$("pbar").style.background="var(--ul)";gauge(0,"var(--ul)");
+    const u=await upload(sig);gauge(u.avg,"var(--ul)");
+    $("up").innerHTML=`${fmt(u.avg)}<small> Mbps</small>`;$("upk").textContent=`pico ${fmt(u.peak)} Mbps`;
+
+    phase="qualidade";$("phase").textContent="Analisando qualidade…";
+    const att=l.attempts+d.load.attempts+u.load.attempts, fl=l.fails+d.load.fails+u.load.fails;
+    const tcp=prov.id==="mlab"?mlabTcpLoss():null;
+    const loss=tcp?showLoss(tcp.retrans,tcp.sent,true):showLoss(fl,att);
+    const bl=bloatOf(l.med,d.load.samples,u.load.samples);showBloat(bl);
+    const cvs=[cvOf(d.rates),cvOf(u.rates)].filter(Number.isFinite);
+    const stab=stability(cvs.length?cvs.reduce((a,b)=>a+b,0)/cvs.length:0,l.jit,loss);showStab(stab);
+    const m={d:d.avg,u:u.avg,ping:l.med,jit:l.jit,loss,grade:bl&&bl.grade,stab};
+    showClass(classify(m),usesOf(m));
+
+    step(3);setProg(1);$("phase").textContent="Teste concluído";
+    const cls=classify(m), lossTxt=$("loss").textContent;
+    saveHist({at:Date.now(),d:d.avg,u:u.avg,p:l.min,jit:l.jit,srv:prov.name,cls:cls.name,loss:loss});
+    openSummary({
+      cls,desc:$("qdesc").textContent,
+      dl:`${fmt(d.avg)} Mbps`,ul:`${fmt(u.avg)} Mbps`,
+      ping:`${fmtMs(l.min)} ms`,jit:`${fmtMs(l.jit)} ms`,
+      loss:lossTxt,bloat:bl?`${bl.grade} (+${fmtMs(bl.worst)} ms)`:"–",stab:`${stab}%`,
+      dur:fmtClock(performance.now()-clockStart).replace(/^00:/,"")+" s",
+      data:`${(usedBytes/1e6).toFixed(0)} MB usados`,srv:prov.name,
+      when:new Date().toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})
+    });
+  }catch(e){
+    const aborted=sig.aborted||(e&&e.name==="AbortError");
+    document.querySelectorAll(".step.on").forEach(s=>s.classList.remove("on"));
+    gaugeToZero();progToZero();
+    if(aborted){
+      $("phase").textContent=netDrop?"Conexão perdida":"Teste cancelado";
+    }else{
+      $("phase").textContent="Falha no teste";
+      err.textContent=((e instanceof TestError&&e.user)||`Não foi possível medir o ${phase}. Verifique sua conexão e tente de novo.`)+" Se o problema continuar, tente de novo mais tarde.";
+      err.style.display="block";
+      console.warn("[teste de velocidade]",phase,e);
+    }
+  }finally{
+    stopClock();
+    $("data").textContent=usedBytes?`${(usedBytes/1e6).toFixed(0)} MB usados`:"";
+    running=false;current=null;updateMinibar();
+    try{document.body.classList.remove("medindo");}catch(e){}
+    try{retomarAoVivo();}catch(e){}
+    try{window.dispatchEvent(new CustomEvent("teste-estado",{detail:"navegando"}));}catch(e){}
+    setButton(userCancel?"idle":"again");
+  }
+}
+function cancelTest(){
+  if(!running||!current)return;
+  userCancel=true;setButton("busy");current.abort();
+}
+// aceite dos termos: salvo no navegador; na próxima visita não pede de novo
+const TERMS_KEY="velocidade-termos";
+const termsOK=()=>{try{return localStorage.getItem(TERMS_KEY)==="1"}catch(e){return false}};
+const showTerms=()=>{$("terms").hidden=false};
+$("tyes").onclick=()=>{try{localStorage.setItem(TERMS_KEY,"1")}catch(e){}$("terms").hidden=true};
+$("tno").onclick=()=>{$("terms").hidden=true};
+if(!termsOK())showTerms();
+$("go").onclick=()=>{if(running){cancelTest();return}if(!termsOK()){showTerms();return}runTest()};
+addEventListener("pagehide",()=>{if(current)current.abort()});
+addEventListener("offline",()=>{if(running&&current){netDrop=true;const e=$("err");e.textContent="A conexão com a internet caiu durante o teste. Conecte-se e tente de novo.";e.style.display="block";current.abort()}});
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){var CFG={apiKey:"AIzaSyCAs2Y3hTpd-iopoaiCdtF3AM1YAiJXZ3w",authDomain:"monitor-site-staging.firebaseapp.com",databaseURL:"https://monitor-site-staging-default-rtdb.firebaseio.com",projectId:"monitor-site-staging",storageBucket:"monitor-site-staging.firebasestorage.app",messagingSenderId:"525096099962",appId:"1:525096099962:web:aaa8cb18ef181459a9dbc3"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["private/visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["internal/writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
+</script>
+<script src="/footer.js"></script>
+</body>
+</html>

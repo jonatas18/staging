@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Speed Test">
+<meta name="theme-color" content="#080d14">
+<link rel="apple-touch-icon" href="https://jonatasnapivosk.com.br/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://jonatasnapivosk.com.br/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Providers — jonatasnapivosk.com.br</title>
+<meta name="description" content="Internet provider comparison based on real measurements taken on this site: download, upload, ping, jitter and a transparent ranking.">
+<link rel="canonical" href="https://staging.jonatasnapivosk.com.br/en/provedores/">
+<link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/provedores/">
+<link rel="alternate" hreflang="x-default" href="https://staging.jonatasnapivosk.com.br/provedores/">
+<link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/provedores/">
+<link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/provedores/">
+<link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/provedores/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-hB1Rv//wbgYW2KnRxSQSLduc2zdJA4StadBzPvSCe2s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="/loading.css">
+<script src="/loading.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
+*{box-sizing:border-box}
+body{background:transparent;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+main{width:100%;max-width:860px;display:flex;flex-direction:column;gap:12px}
+a{color:var(--dl);text-decoration:none}
+a:hover{text-decoration:underline}
+header{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,#121d2b,#0d1520);box-shadow:0 1px 0 #ffffff0d inset,0 10px 30px -12px #000c}.logo{width:44px;height:44px;flex:none}
+h1{font-size:1.25rem;margin:0;letter-spacing:-.01em}
+header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
+.top .back{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.85rem}
+.top .back:hover{color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
+.panel h2{font-size:.95rem;margin:0 0 2px}
+.panel .sub{margin:0 0 12px;color:var(--muted);font-size:.78rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{padding:12px;border:1px solid var(--edge2);border-left:2px solid var(--c);border-radius:14px;background:linear-gradient(180deg,#121d2b,#0e1722);box-shadow:0 1px 0 #ffffff0a inset,0 8px 20px -14px #000}
+.stat span{color:var(--muted);font-size:.78rem}
+.stat b{display:block;font-size:1.4rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-weight:400;font-size:.85rem}
+.stat i{display:block;font-style:normal;color:var(--muted);font-size:.75rem;margin-top:2px}
+.steps{display:flex;gap:5px;padding:5px;border:1px solid var(--edge);border-radius:14px;background:#0b121b}
+.step{flex:1;min-height:44px;padding:8px 6px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.85rem;text-align:center;cursor:pointer;transition:.2s}
+.step[aria-pressed=true]{color:var(--ink);border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.step:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters input[type=search]{flex:1 1 200px;min-height:44px;padding:8px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:.9rem}
+.filters input[type=search]::placeholder{color:var(--muted)}
+.filters select{flex:0 1 180px;min-height:44px;padding:8px 10px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:.9rem}
+.filters input[type=search]:focus-visible,.filters select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer}
+.btn:hover{border-color:var(--dl)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:grid;grid-template-columns:minmax(84px,.9fr) 3fr;gap:10px;align-items:center;padding:6px 0}
+.row .nm{font-size:.85rem;line-height:1.2}
+.row .nm small{display:block;color:var(--muted);font-size:.7rem}
+.track{position:relative;height:26px;background:var(--panel2);border-radius:12px;overflow:hidden}
+.fill{height:100%;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#0f1722),var(--c));transition:width .45s ease}
+.val{position:absolute;left:8px;top:0;height:100%;display:flex;align-items:center;font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
+.val.best{color:var(--ok)}
+.cmp-metric{margin-bottom:14px}
+.cmp-metric:last-child{margin-bottom:0}
+.cmp-metric h3{font-size:.85rem;margin:0 0 6px;font-weight:600}
+.hint{color:var(--muted);font-size:.72rem;margin:8px 0 0}
+td.best{font-weight:700}
+.badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:.68rem;font-weight:400;border:1px solid var(--line);color:var(--muted);vertical-align:middle}
+.badge.warn{color:#fbbf24;border-color:#5a4a1f}
+.empty{color:var(--muted);font-size:.85rem;text-align:center;padding:18px 8px}
+.loading{color:var(--muted);font-size:.85rem;text-align:center;padding:18px 8px}
+.evo{display:flex;gap:14px;align-items:flex-end;overflow-x:auto;padding:6px 2px 0;min-height:150px}
+.evo-day{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+.evo-bars{display:flex;gap:4px;align-items:flex-end;height:110px}
+.ebar{width:22px;border-radius:6px 6px 0 0;min-height:3px}
+.ebar.d{background:linear-gradient(180deg,var(--dl),#1d7fb8)}
+.ebar.u{background:linear-gradient(180deg,var(--ul),#b45309)}
+.evo-day span{color:var(--muted);font-size:.7rem;white-space:nowrap}
+.evo-leg{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.75rem;margin-top:8px}
+.evo-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.note{color:var(--muted);font-size:.75rem;line-height:1.4;margin:0;padding:0 4px}
+.note+.note{margin-top:8px}
+.foot{margin-top:6px;padding-top:14px;border-top:1px solid var(--edge2)}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.foot a{color:var(--muted);font-size:.78rem;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.foot a:hover{color:var(--ink);border-bottom-color:#38bdf866}
+.foot .copy{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.72rem}
+.det h2{font-size:.95rem;margin:0}
+.det h3{font-size:.85rem;margin:16px 0 8px;color:var(--muted);font-weight:400}
+.det .grid{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{min-height:36px;padding:6px 12px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.8rem;cursor:pointer}
+.chip[aria-pressed=true]{color:var(--ink);border-color:var(--dl);box-shadow:0 0 0 1px var(--dl) inset}
+.chip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.rg{position:relative;height:18px;background:var(--panel2);border-radius:12px}
+.rg i{position:absolute;top:0;height:100%;border-radius:9px}
+.rg .mm{background:#1f2d3d}
+.rg .iq{background:color-mix(in srgb,var(--dl) 60%,#0f1722)}
+.rg .md{width:4px;margin-left:-2px;background:#fff;border-radius:2px}
+.rl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:.72rem;margin-top:6px}
+.uses{display:flex;flex-wrap:wrap;gap:6px}
+.use{padding:5px 10px;border-radius:99px;font-size:.78rem;border:1px solid var(--line);background:var(--panel2)}
+.use.ok{color:var(--ok);border-color:#1f5a46}
+.use.no{color:#f87171;border-color:#5a2a2a}
+.hist{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem}
+.hist li{display:grid;grid-template-columns:1.1fr .8fr .8fr .7fr .5fr .7fr .8fr;gap:8px;padding:8px 0;border-top:1px solid var(--edge2);font-variant-numeric:tabular-nums}
+.hist li:first-child{border-top:0}
+.hist .h{color:var(--muted);font-size:.78rem}
+details.method{padding:14px}
+details.method summary{cursor:pointer;font-size:.95rem;font-weight:600}
+details.method summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+details.method h3{font-size:.85rem;margin:16px 0 4px}
+details.method p,details.method li{color:var(--muted);font-size:.8rem;line-height:1.5}
+details.method ul{margin:4px 0;padding-left:18px}
+details.method code{color:var(--ink);font-size:.78rem}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}h1{font-size:1.5rem}header h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}}
+@media (max-width:599px){
+  .row{grid-template-columns:minmax(70px,.8fr) 3fr;gap:8px}
+  .row .nm{font-size:.8rem}
+}
+@media (max-width:599px){.hist .h{display:none}.hist li{grid-template-columns:1fr 1fr;gap:6px 14px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.hist li span{display:block}.hist li span::before{content:attr(data-label);display:block;color:var(--muted);font-size:.72rem}}
+@media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}}
+@media (prefers-reduced-motion:reduce){.fill,.step,.donut .slice{transition:none}}
+.donut-wrap{position:relative;width:220px;height:220px;margin:6px auto 4px}
+.donut{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:26}
+.donut .slice{transition:stroke-dasharray .45s ease,stroke-dashoffset .45s ease}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 34px}
+.donut-center b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.donut-center span{color:var(--muted);font-size:.75rem}
+.donut-center small{color:var(--muted);font-size:.7rem}
+.legend{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.leg-row{display:flex;align-items:center;gap:8px;font-size:.85rem}
+.leg-dot{width:12px;height:12px;border-radius:4px;flex:none}
+.leg-row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leg-row .vl{font-weight:600;font-variant-numeric:tabular-nums}
+.leg-row .vl.best{color:var(--ok)}
+.leg-row small{color:var(--muted);font-size:.72rem;white-space:nowrap}
+/* tablet (768-1024px): alvos de toque maiores */
+@media (min-width:600px) and (max-width:1024px){
+  .chip{min-height:44px;padding:10px 16px}
+  #cmpSteps .step{min-height:48px}
+}
+/* barra de rolagem: ver /loading.css (compartilhado) */
+.foot nav{align-items:flex-start}
+.fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
+.fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
+@media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:6px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
+.livetitle{display:inline-flex;align-items:center;gap:7px}
+.livedot{width:9px;height:9px;border-radius:50%;background:#ef4444;flex:0 0 auto;position:relative}
+.livedot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ef4444;opacity:.6;animation:livepulse 1.6s ease-out infinite}
+@keyframes livepulse{0%{transform:scale(.6);opacity:.7}70%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.livedot::after{animation:none;opacity:0}}
+
+html{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
+.hist li.skrow span{display:block}
+.hist li.skrow span::before{display:none}
+@media (max-width:599px){.hist li.skrow{grid-template-columns:1fr 1fr;gap:6px 14px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}}
+</style>
+<link rel="stylesheet" href="/staging.css">
+</head>
+<body>
+<div class="staging-banner" role="note">AMBIENTE DE TESTE (staging)</div>
+<main>
+  <div class="top">
+    <a class="back" href="/en/">← Speed test</a>
+  </div>
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1722"/><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><path d="M32 42 42 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>
+    <div><h1>Providers</h1><p><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Live</span> · Internet provider benchmark, measured by the tests taken on this site</p></div>
+  </header>
+
+  <div class="grid" id="stats"></div>
+  <p class="note" id="periodLine"></p>
+
+  <section class="panel" aria-label="Filters">
+    <div class="filters">
+      <input type="search" id="q" placeholder="Search providers…" aria-label="Search providers" autocomplete="off">
+      <select id="period" aria-label="Measurement period">
+        <option value="0">All time</option>
+        <option value="7">Last 7 days</option>
+        <option value="30">Last 30 days</option>
+      </select>
+      <button class="btn" id="clearFilters" type="button">Clear filters</button>
+    </div>
+    <p class="hint">The filters update the indicators, the charts and the details. Filters by state, municipality, connection type and technology are not available: the public measurement records do not include those fields — see the methodology.</p>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2>Provider ranking</h2>
+    <p class="sub">Average download for each provider in the period, from highest to lowest.</p>
+    <div id="rankBars"></div>
+    <div id="rankState"></div>
+    <p class="hint">Providers with fewer than 5 tests are marked as “insufficient sample” and are not eligible for the best-result highlight. The highest average download among providers with a sufficient sample is highlighted.</p>
+  </section>
+
+  <div class="steps" id="provSteps" role="group" aria-label="Chart metric">
+    <button class="step" data-m="d" aria-pressed="true">Download</button>
+    <button class="step" data-m="u" aria-pressed="false">Upload</button>
+    <button class="step" data-m="p" aria-pressed="false">Ping</button>
+    <button class="step" data-m="j" aria-pressed="false">Jitter</button>
+  </div>
+
+  <section class="panel ch" aria-live="polite">
+    <h2 id="ct"></h2>
+    <p id="cs"></p>
+    <div id="bars"></div>
+    <p class="hint" id="hint"></p>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2>Performance over time</h2>
+    <p class="sub">Daily average download and upload across all measurements in the period</p>
+    <div class="evo" id="evo"></div>
+    <div class="evo-leg"><span><i style="background:var(--dl)"></i>Download</span><span><i style="background:var(--ul)"></i>Upload</span></div>
+    <p class="hint" id="evoHint"></p>
+  </section>
+
+  <!-- Comparador de operadoras (mesclado do Comparador) -->
+  <section class="panel" aria-live="polite">
+    <h2>Choose providers</h2>
+    <p class="sub">Select 2 to 4 providers to compare. Providers with fewer than 5 tests appear as “insufficient sample” and are not included in the comparison.</p>
+    <div class="chips" id="cmp-chips" role="group" aria-label="Choose providers to compare"></div>
+    <p class="hint" id="cmp-selHint"></p>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2>Side-by-side comparison</h2>
+    <p class="sub">The best value for each metric among the selected providers is highlighted.</p>
+    <div id="cmpBars"></div>
+    <div id="cmpState"></div>
+    <p class="hint">Download percentiles: half of the tests were below P50; 90% were below P90; 95% were below P95.</p>
+  </section>
+
+  <div class="steps" id="cmpSteps" role="group" aria-label="Chart metric">
+    <button class="step" data-m="d" aria-pressed="true">Download</button>
+    <button class="step" data-m="u" aria-pressed="false">Upload</button>
+    <button class="step" data-m="p" aria-pressed="false">Ping</button>
+    <button class="step" data-m="j" aria-pressed="false">Jitter</button>
+  </div>
+
+  <section class="panel ch" aria-live="polite">
+    <h2 id="cmp-ct"></h2>
+    <p id="cmp-cs"></p>
+    <div class="donut-wrap" id="cmp-donutWrap"><svg class="donut" id="cmp-donut" viewBox="0 0 200 200" role="img" aria-label="Donut chart"></svg><div class="donut-center" id="cmp-donutCenter"></div></div>
+    <div class="legend" id="cmp-donutLegend"></div>
+    <p class="hint" id="cmp-hint"></p>
+  </section>
+
+  <section class="panel det">
+    <h2 id="dt"></h2>
+    <div class="chips" id="chips" role="group" aria-label="Choose a provider"></div>
+    <div class="grid" id="dstats"></div>
+    <div id="rng"></div>
+    <h3>Good for</h3>
+    <div class="uses" id="uses"></div>
+    <h3>Tests from this provider</h3>
+    <ul class="hist" id="optests"></ul>
+  </section>
+
+  <details class="panel method">
+    <summary>Measurement methodology</summary>
+    <h3>How the averages are calculated</h3>
+    <p>Each value is the simple arithmetic average of all valid tests for that provider in the selected period. There is no weighting and no estimation: only tests that were actually taken and recorded are included.</p>
+    <h3>What each metric means</h3>
+    <ul>
+      <li><b>Download:</b> data receiving speed, in Mbps. Higher is better.</li>
+      <li><b>Upload:</b> data sending speed, in Mbps. Higher is better.</li>
+      <li><b>Ping:</b> connection response time, in milliseconds. Lower is better.</li>
+      <li><b>Jitter:</b> ping variation during the test, in milliseconds. The lower it is, the more stable the connection.</li>
+    </ul>
+    <h3>How the ranking works</h3>
+    <p>The overall score runs from 0 to 100 and is the sum of five parts:</p>
+    <ul>
+      <li>Download: up to 40 points, from the square root of the average over 300 Mbps.</li>
+      <li>Upload: up to 20 points, from the square root of the average over 150 Mbps.</li>
+      <li>Ping: up to 20 points, falling from 100 ms to zero.</li>
+      <li>Jitter: up to 10 points, falling from 50 ms to zero.</li>
+      <li>Samples: up to 10 points, reaching the full amount at 5 tests.</li>
+    </ul>
+    <p>The square root keeps a single very fast connection from dominating the score. Ranking position is defined by the score, from highest to lowest.</p>
+    <h3>Minimum sample size</h3>
+    <p>A provider is only considered reliable enough to lead when it has at least 5 tests in the period. With fewer than that, it appears as “insufficient sample”: the score is shown, but it is not eligible for the best-result highlight and is not treated as the leader.</p>
+    <h3>How invalid measurements are handled</h3>
+    <p>Records go through validation in the database (download, upload and ping values must fall within acceptable ranges and the date must be valid). Records outside those ranges are rejected when saved and do not enter the calculations. Duplicate measurements are limited to one per device every 20 seconds. Older tests, taken before the site started recording the provider, appear under “Not identified” — it is not a provider, it is the category for tests with no recorded provider.</p>
+    <h3>What this data represents</h3>
+    <p>The results represent the measurements collected by this platform, taken by people who used the site’s speed test. They do not necessarily represent each provider’s full customer base, or every region of the country.</p>
+    <h3>Data limitations</h3>
+    <p>The public measurement records include only the country, with no state or municipality, and do not record connection type or technology. That is why there are no filters by state, municipality, connection type or technology on this page. No personal data is shown: only aggregated statistics, with no IP, no identifiers, and nothing that could identify who ran each test.</p>
+  </details>
+
+  <p class="note">Values are averages per provider. Older tests, taken before the site started recording the provider, appear under “Not identified”.</p>
+  <p class="note"><a href="/en/medicoes/">See the full history →</a></p>
+  <p class="note"><a href="/en/">← Back to the speed test</a></p>
+  <footer class="foot">
+    <nav aria-label="Site navigation">
+      <div class="fgroup"><span>Main</span><a href="/en/">Speed test</a><a href="/en/provedores/">Providers</a><a href="/en/medicoes/">Measurements</a></div>
+      <div class="fgroup"><span>Research</span><a href="/en/estatisticas/">Statistics</a><a href="/en/servidores/">Servers</a></div>
+      <div class="fgroup"><span>Institutional</span><a href="/en/sobre/">About</a><a href="/en/suporte/">Support</a><a href="/en/avaliacao/">Rate this site</a><a href="/en/termos-de-uso/">Terms of Use</a><a href="/en/politica-de-privacidade/">Privacy Policy</a><a href="/en/politica-de-cookies/">Cookie Policy</a></div>
+    </nav>
+    <p class="copy">© 2026 • All rights reserved.</p>
+  </footer>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){var CFG={apiKey:"AIzaSyCAs2Y3hTpd-iopoaiCdtF3AM1YAiJXZ3w",authDomain:"monitor-site-staging.firebaseapp.com",databaseURL:"https://monitor-site-staging-default-rtdb.firebaseio.com",projectId:"monitor-site-staging",storageBucket:"monitor-site-staging.firebasestorage.app",messagingSenderId:"525096099962",appId:"1:525096099962:web:aaa8cb18ef181459a9dbc3"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["private/visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["internal/writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=v=>v<10?v.toFixed(1):String(Math.round(v));
+const fmtMs=v=>v<100?v.toFixed(1):String(Math.round(v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeTxt=s=>String(s||"").replace(/[^A-Za-z0-9 .\-à-úÀ-Ú]/g,"").slice(0,40);
+const safeCC=s=>String(s||"").replace(/[^A-Z]/g,"").slice(0,2);
+const dispVal=v=>({"Excelente":"Excellent","Boa":"Good","Regular":"Fair","Ruim":"Poor","Outro":"Other"}[v]||v); /* display-only translation of values stored in Portuguese */
+const MIN_SAMPLES=5, MAX_SEL=4;
+function normHist(list){
+  if(!Array.isArray(list))return[];
+  return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp),dev:safeTxt(r.dev)})).filter(r=>r.at>0).slice(0,200);
+}
+function friendlyISP(o){
+  if(!o)return o;
+  var u=String(o).toUpperCase();
+  if(u.indexOf("TELEF")>=0||u.indexOf("VIVO")>=0)return"Vivo";
+  if(u.indexOf("BRISANET")>=0)return"Brisanet";
+  if(u.indexOf("UNIFIQUE")>=0)return"Unifique";
+  if(u.indexOf("COPEL")>=0)return"Copel";
+  if(u.indexOf("DESKTOP")>=0)return"Desktop";
+  if(u.indexOf("VERO")>=0)return"Vero";
+  if(u.indexOf("SKY")>=0)return"Sky";
+  if(u.indexOf("SURF")>=0)return"Surf";
+  if(u.indexOf("DATORA")>=0)return"Datora";
+  if(u.indexOf("AMERICANET")>=0)return"Americanet";
+  if(u.indexOf("MHNET")>=0)return"Mhnet";
+  if(u.indexOf("ALGAR")>=0)return"Algar";
+  if(u.indexOf("CLARO")>=0||u.indexOf("NEXTEL")>=0||u.indexOf("EMBRATEL")>=0||u.indexOf("NET SERV")>=0)return"Claro";
+  if(u.indexOf("TIM")>=0)return"TIM";
+  if(u.indexOf("OI S.A")>=0||u.indexOf("OI MOVEL")>=0||u.indexOf("OI MÓVEL")>=0||u.indexOf("BRASIL TELECOM")>=0||u.indexOf("TELEMAR")>=0)return"Oi";
+  if(u.indexOf("CLOUDFLARE")>=0)return"Cloudflare";
+  return o;
+}
+function shortName(name){
+  if(!name) return name;
+  var n = name.replace(/\s*\b(LTDA\.?|ME|EPP|S\.?A\.?|TECNOLOGIA|TELECOM|TELECOMUNICACOES|TELECOMUNICAÇÕES|SERVICOS|SERVIÇOS|INTERNET)\b/gi, "").replace(/\s+/g, " ").trim();
+  if(!n) n = name;
+  if(n === n.toUpperCase()) n = n.toLowerCase().replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+  return n;
+}
+/* VPN/relay (Cloudflare) and "Not identified" are not providers and are not included in the comparison. */
+function comparavel(name){return name&&name!=="Cloudflare"&&name!=="Not identified";}
+function groupByISP(hist){
+  var groups={};
+  hist.forEach(function(r){
+    var name=shortName(friendlyISP(r.isp||""))||"Not identified";
+    var key=name.toUpperCase();
+    if(!groups[key])groups[key]={name:name,tests:[]};
+    groups[key].tests.push(r);
+  });
+  var arr=Object.keys(groups).map(function(k){
+    var g=groups[k];
+    var ds=g.tests.map(function(r){return r.d}).sort(function(a,b){return a-b});
+    var avg=function(f){return g.tests.reduce(function(s,r){return s+r[f]},0)/g.tests.length};
+    var jits=g.tests.filter(function(r){return r.jit>0});
+    var avgJ=jits.length?jits.reduce(function(s,r){return s+r.jit},0)/jits.length:0;
+    var pct=function(p){return ds[Math.min(ds.length-1,Math.floor(p*ds.length))]||0};
+    var aD=avg("d"),aU=avg("u"),aP=avg("p");
+    var score=Math.round(Math.min(Math.sqrt(aD/300),1)*40+Math.min(Math.sqrt(aU/150),1)*20+Math.max(0,(100-aP)/100)*20+Math.max(0,(50-avgJ)/50)*10+Math.min(g.tests.length/MIN_SAMPLES,1)*10);
+    var last=Math.max.apply(null,g.tests.map(function(r){return r.at}));
+    return {name:g.name,tests:g.tests,n:g.tests.length,avgD:aD,avgU:aU,avgP:aP,avgJ:avgJ,dmin:ds[0]||0,dmax:ds[ds.length-1]||0,d1:pct(0.25),d3:pct(0.75),p50:pct(0.5),p90:pct(0.9),p95:pct(0.95),q:score,last:last,reliable:g.tests.length>=MIN_SAMPLES};
+  });
+  arr.sort(function(a,b){return b.q-a.q});
+  arr.forEach(function(r,i){r.rank=i+1;});
+  return arr;
+}
+let hist=[], fbReady=false, histState="loading";
+let DATA=[], cur="d", sel=null;
+let cmpSel=[], cmpCur="d";
+let search="", periodDays=0;
+const cls=q=>q>=85?["Excellent","var(--ok)"]:q>=70?["Good","var(--dl)"]:q>=55?["Fair","var(--ul)"]:["Poor","#f87171"];
+const M={
+  d:{t:"Average download",u:"Mbps",c:"var(--dl)",hi:true,s:"Higher is better"},
+  u:{t:"Average upload",u:"Mbps",c:"var(--ul)",hi:true,s:"Higher is better"},
+  p:{t:"Average ping",u:"ms",c:"var(--png)",hi:false,s:"Lower is better"},
+  j:{t:"Average jitter",u:"ms",c:"var(--ok)",hi:false,s:"Lower is better"}
+};
+const f=(v,m)=>m==="p"?Math.round(v):(v>=10?Math.round(v):v.toFixed(1)).toString();
+const dtFmt=t=>new Date(t).toLocaleString("en-US",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const dFmt=t=>new Date(t).toLocaleDateString("en-US",{day:"2-digit",month:"2-digit",year:"numeric"});
+function stat(lbl,val,unit,sub,c){return `<div class="stat" style="--c:${c}"><span>${lbl}</span><b>${val} <small>${unit}</small></b><i>${sub}</i></div>`}
+function skelStat(){return '<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>';}
+function skelStats(n){var s="";for(var i=0;i<n;i++)s+=skelStat();return s;}
+function skelRows(){var nw=[72,54,88,63,47],fw=[78,56,88,64,42],s="";for(var i=0;i<5;i++){s+='<div class="row"><div class="nm"><span class="sk" style="width:'+nw[i]+'%;height:12px"></span><span class="sk" style="width:40%;height:10px;margin-top:6px"></span></div><div class="track"><div class="sk" style="width:'+fw[i]+'%;height:100%;border-radius:12px"></div></div></div>';}return s;}
+function skelEvo(){var h=[62,88,48,104,74,96,58,110,82,66,92,54,78,100],s="";for(var i=0;i<14;i++){s+='<div class="evo-day"><div class="evo-bars"><div class="sk" style="width:22px;height:'+h[i]+'px;border-radius:6px 6px 0 0"></div><div class="sk" style="width:22px;height:'+Math.round(h[i]*0.6)+'px;border-radius:6px 6px 0 0"></div></div><span class="sk" style="width:30px;height:10px"></span></div>';}return s;}
+function skelHistRows(){var w=[78,58,58,46,38,62,58],s="";for(var i=0;i<3;i++){s+='<li class="skrow" aria-hidden="true">'+w.map(function(x){return '<span class="sk" style="width:'+x+'%;height:13px"></span>'}).join("")+"</li>";}return s;}
+function periodFiltered(){
+  if(!periodDays)return hist;
+  var cut=Date.now()-periodDays*86400000;
+  return hist.filter(function(r){return r.at>=cut});
+}
+function searchFiltered(fh){
+  var q=search.trim().toLowerCase();
+  if(!q)return fh;
+  return fh.filter(function(r){
+    var name=shortName(friendlyISP(r.isp||""))||"Not identified";
+    return name.toLowerCase().indexOf(q)>=0;
+  });
+}
+function bestOf(key,hi){
+  var rel=DATA.filter(function(r){return r.reliable});
+  if(!rel.length)return null;
+  return rel.reduce(function(a,r){return (hi?r[key]>a[key]:r[key]<a[key])?r:a});
+}
+function renderIndicators(fh){
+  if(!DATA.length){
+    if(histState==="loading"){$("stats").innerHTML=skelStats(6);$("periodLine").textContent="";return;}
+    $("stats").innerHTML="";$("periodLine").textContent="";return;
+  }
+  var tot=fh.length;
+  var avg=function(k){return fh.reduce(function(s,r){return s+r[k]},0)/fh.length};
+  var last=Math.max.apply(null,fh.map(function(r){return r.at}));
+  var first=Math.min.apply(null,fh.map(function(r){return r.at}));
+  var bd=bestOf("avgD",true),bu=bestOf("avgU",true),bp=bestOf("avgP",false);
+  $("stats").innerHTML=
+    stat("Providers",DATA.length,"","identified","var(--dl)")+
+    stat("Measurements",tot.toLocaleString("en-US"),"","in the period","var(--dl)")+
+    stat("Average download",f(avg("d"),"d"),"Mbps",bd?("best: "+bd.name):"","var(--dl)")+
+    stat("Average upload",f(avg("u"),"u"),"Mbps",bu?("best: "+bu.name):"","var(--ul)")+
+    stat("Average ping",f(avg("p"),"p"),"ms",bp?("lowest: "+bp.name):"","var(--png)")+
+    stat("Last updated",dtFmt(last),"","latest recorded measurement","var(--ok)");
+  $("periodLine").textContent="Period analyzed: "+dFmt(first)+" to "+dFmt(last)+" · "+tot.toLocaleString("en-US")+" measurements across "+DATA.length+" providers.";
+}
+function renderRanking(){
+  if(!DATA.length){
+    if(histState==="loading"){$("rankBars").innerHTML=skelRows();$("rankState").innerHTML="";return;}
+    $("rankBars").innerHTML="";
+    $("rankState").innerHTML='<p class="empty">'+(histState==="erro"?"Could not load the tests. Check your connection and reload the page.":(search.trim()?"No provider found for “"+esc(search)+"”. Try another name or clear the filters.":"No tests in this period."))+'</p>';
+    return;
+  }
+  $("rankState").innerHTML="";
+  var rows=[...DATA].sort(function(a,b){return b.avgD-a.avgD;});
+  var max=Math.max.apply(null,DATA.map(function(r){return r.avgD}))||1;
+  var bD=bestOf("avgD",true);
+  $("rankBars").innerHTML=rows.map(function(r){
+    var w=Math.max(3,r.avgD/max*100);
+    var pos=w<15?` style="left:calc(${w}% + 8px)"`:"";
+    var isBest=bD&&r.name===bD.name;
+    var tip=esc(r.name)+": "+f(r.avgD,"d")+" Mbps · "+r.n+" tests · score "+r.q;
+    return `<div class="row"><div class="nm">${esc(r.name)}<small>${r.n.toLocaleString("en-US")} ${r.n===1?"test":"tests"} · score ${r.q}${r.reliable?"":" · insufficient sample"}</small></div><div class="track" style="--c:var(--dl)" title="${tip}"><div class="fill" style="width:${w}%"></div><span class="val${isBest?" best":""}"${pos}>${f(r.avgD,"d")} Mbps</span></div></div>`;
+  }).join("");
+}
+function renderChart(){
+  if(!DATA.length){
+    if(histState==="loading"){
+      $("ct").innerHTML='<span class="sk" style="width:55%;height:18px"></span>';
+      $("cs").textContent="";$("bars").innerHTML=skelRows();$("hint").textContent="";return;
+    }
+    $("ct").textContent=histState==="erro"?"Could not load the tests.":"No tests yet.";
+    $("cs").textContent="";$("bars").innerHTML="";$("hint").textContent="";return;
+  }
+  const m=M[cur],key=cur==="d"?"avgD":cur==="u"?"avgU":cur==="p"?"avgP":"avgJ";
+  const rows=[...DATA].sort((a,b)=>m.hi?b[key]-a[key]:a[key]-b[key]);
+  const max=Math.max.apply(null,DATA.map(r=>r[key]))||1;
+  $("ct").textContent=m.t+" by provider";
+  $("cs").textContent=m.s+" · in "+m.u;
+  $("bars").innerHTML=rows.map(r=>{
+    const w=Math.max(3,r[key]/max*100);
+    const pos=w<15?` style="left:calc(${w}% + 8px)"`:"";
+    const tip=esc(r.name)+": "+f(r[key],cur)+" "+m.u+" · "+r.n+" tests";
+    return `<div class="row"><div class="nm">${esc(r.name)}<small>${r.n.toLocaleString("en-US")} ${r.n===1?"test":"tests"}</small></div><div class="track" style="--c:${m.c}" title="${tip}"><div class="fill" style="width:${w}%"></div><span class="val"${pos}>${f(r[key],cur)} ${m.u}</span></div></div>`;
+  }).join("");
+  $("hint").textContent=m.hi?"Sorted from fastest to slowest.":"Sorted from lowest to highest latency.";
+  document.querySelectorAll("#provSteps .step").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===cur));
+}
+function renderEvolution(fh){
+  var days={};
+  fh.forEach(function(r){
+    var d=new Date(r.at);
+    var k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    if(!days[k])days[k]={d:[],u:[],n:0,label:d.toLocaleDateString("en-US",{day:"2-digit",month:"2-digit"})};
+    days[k].d.push(r.d);days[k].u.push(r.u);days[k].n++;
+  });
+  var ks=Object.keys(days).sort();
+  if(ks.length<2){
+    if(!DATA.length&&histState==="loading"){$("evo").innerHTML=skelEvo();$("evoHint").textContent="";return;}
+    $("evo").innerHTML="";
+    $("evoHint").textContent=ks.length===1?"Measurements exist for only 1 day so far. The trend appears once there are measurements on at least 2 different days.":"Not enough data to show the trend.";
+    return;
+  }
+  var avg=function(a){return a.reduce(function(s,v){return s+v},0)/a.length};
+  var maxD=Math.max.apply(null,ks.map(function(k){return avg(days[k].d)}))||1;
+  $("evo").innerHTML=ks.map(function(k){
+    var g=days[k],ad=avg(g.d),au=avg(g.u);
+    var hd=Math.max(3,ad/maxD*110),hu=Math.max(3,au/maxD*110);
+    return '<div class="evo-day"><div class="evo-bars"><div class="ebar d" style="height:'+hd+'px" title="'+g.label+': download '+f(ad,"d")+' Mbps ('+g.n+' tests)"></div><div class="ebar u" style="height:'+hu+'px" title="'+g.label+': upload '+f(au,"u")+' Mbps ('+g.n+' tests)"></div></div><span>'+g.label+'</span></div>';
+  }).join("");
+  $("evoHint").textContent="Each day shows the average download (blue) and upload (orange) of that day's measurements. Hover over a bar to see the exact value and the number of tests.";
+}
+function renderDetail(focus){
+  if(!DATA.length){
+    if(histState==="loading"){
+      $("dt").innerHTML='<span class="sk" style="width:45%;height:18px"></span>';
+      $("chips").innerHTML='<span class="sk" style="width:84px;height:36px;border-radius:99px"></span><span class="sk" style="width:110px;height:36px;border-radius:99px"></span><span class="sk" style="width:70px;height:36px;border-radius:99px"></span><span class="sk" style="width:96px;height:36px;border-radius:99px"></span>';
+      $("dstats").innerHTML=skelStats(6);
+      $("rng").innerHTML='<h3><span class="sk" style="width:60%;height:14px"></span></h3><div class="sk" style="width:100%;height:18px;border-radius:12px;margin-top:10px"></div>';
+      $("uses").innerHTML='<span class="sk" style="width:120px;height:30px;border-radius:99px"></span><span class="sk" style="width:140px;height:30px;border-radius:99px"></span><span class="sk" style="width:110px;height:30px;border-radius:99px"></span>';
+      $("optests").innerHTML=skelHistRows();
+      return;
+    }
+    $("dt").textContent="";$("chips").innerHTML="";$("dstats").innerHTML="";$("rng").innerHTML="";$("uses").innerHTML="";$("optests").innerHTML="";return;
+  }
+  if(!sel||!DATA.some(function(r){return r.name===sel}))sel=DATA[0].name;
+  const r=DATA.find(x=>x.name===sel);if(!r)return;
+  const [cn,cc]=cls(r.q),s=v=>v/r.dmax*100;
+  $("dt").textContent="Details for "+r.name+(r.reliable?"":" — insufficient sample");
+  $("chips").innerHTML=DATA.map(x=>`<button class="chip" aria-pressed="${x.name===sel}" data-k="${esc(x.name)}">${esc(x.name)}</button>`).join("");
+  if(focus){const b=$("chips").querySelector('[aria-pressed="true"]');if(b)b.focus();}
+  $("dstats").innerHTML=
+    stat("Download",f(r.avgD,"d"),"Mbps","average","var(--dl)")+
+    stat("Upload",f(r.avgU,"u"),"Mbps","average","var(--ul)")+
+    stat("Ping",f(r.avgP,"p"),"ms","average","var(--png)")+
+    stat("Jitter",r.avgJ?f(r.avgJ,"p"):"–","ms","latency variation","var(--ok)")+
+    stat("Tests",r.n.toLocaleString("en-US"),"","from this provider","var(--dl)")+
+    stat("Rating",`<span style="color:${cc}">${cn}</span>`,"",r.q+"/100"+(r.reliable?"":" · insufficient sample"),cc);
+  $("rng").innerHTML=`<h3>Download distribution (Mbps)</h3><div class="rg" role="img" aria-label="Download range: minimum ${r.dmin}, average ${r.avgD}, maximum ${r.dmax}"><i class="mm" style="left:${s(r.dmin)}%;width:${Math.max(0,s(r.dmax)-s(r.dmin))}%"></i><i class="iq" style="left:${s(r.d1)}%;width:${Math.max(0,s(r.d3)-s(r.d1))}%"></i><i class="md" style="left:${s(r.avgD)}%"></i></div><div class="rl"><span>min. ${f(r.dmin,"p")}</span><span>half of the tests: ${f(r.d1,"p")} a ${f(r.d3,"p")}</span><span>max. ${f(r.dmax,"p")}</span></div>`;
+  const U=[["Streaming 4K",r.avgD>=25&&(!r.avgJ||r.avgJ<30)],["Video calls",r.avgU>=3&&r.avgP<80&&(!r.avgJ||r.avgJ<30)],["Online gaming",r.avgP<40&&(!r.avgJ||r.avgJ<15)],["Sending large files",r.avgU>=20],["Working from home with multiple screens",r.avgD>=100&&r.avgU>=10]];
+  $("uses").innerHTML=U.map(([t,ok])=>`<span class="use ${ok?"ok":"no"}">${ok?"✓ ":"✕ "}${t}</span>`).join("");
+  const rows=r.tests.slice(0,10).map(function(t){
+    return `<li><span data-label="When">${new Date(t.at).toLocaleString("en-US",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span data-label="Download" style="color:var(--dl)">${fmt(t.d)} Mbps</span><span data-label="Upload" style="color:var(--ul)">${fmt(t.u)} Mbps</span><span data-label="Ping">${fmtMs(t.p)} ms</span><span data-label="Country">${t.cc||"–"}</span><span data-label="Browser">${dispVal(t.brw)||"–"}</span><span data-label="Device">${dispVal(t.dev)||"–"}</span></li>`;
+  }).join("");
+  $("optests").innerHTML='<li class="h"><span>When</span><span>Download</span><span>Upload</span><span>Ping</span><span>Country</span><span>Browser</span><span>Device</span></li>'+rows;
+}
+const PALETTE=["#38bdf8","#818cf8","#34d399","#f59e0b"];
+function cmpSelecionadas(){
+  return DATA.filter(function(r){return cmpSel.indexOf(r.name)>=0&&comparavel(r.name)&&r.reliable});
+}
+function renderCmpChips(){
+  if(!DATA.length){
+    if(histState==="loading"){
+      $("cmp-chips").innerHTML='<span class="sk" style="width:84px;height:36px;border-radius:99px"></span><span class="sk" style="width:110px;height:36px;border-radius:99px"></span><span class="sk" style="width:70px;height:36px;border-radius:99px"></span>';
+      $("cmp-selHint").textContent="";return;
+    }
+    $("cmp-chips").innerHTML="";$("cmp-selHint").textContent="";return;
+  }
+  var comp=DATA.filter(function(r){return comparavel(r.name)});
+  $("cmp-chips").innerHTML=comp.map(function(r){
+    var on=cmpSel.indexOf(r.name)>=0;
+    var dis=!r.reliable;
+    var badge=dis?' <span class="badge warn">insufficient sample</span>':"";
+    return '<button class="chip" type="button" aria-pressed="'+on+'" data-k="'+esc(r.name)+'"'+(dis?' disabled title="Fewer than '+MIN_SAMPLES+' tests: this provider is not included in the comparison"':"")+'>'+esc(r.name)+' ('+r.n+')'+badge+'</button>';
+  }).join("");
+  var s=cmpSelecionadas();
+  $("cmp-selHint").textContent=s.length<2?"Select at least 2 providers to compare.":"Comparing "+s.map(function(r){return r.name}).join(", ")+".";
+}
+function renderCmpBars(){
+  var s=cmpSelecionadas();
+  if(!s.length){
+    if(histState==="loading"){
+      $("cmpBars").innerHTML='<div class="cmp-metric"><h3><span class="sk" style="width:40%;height:14px"></span></h3>'+skelRows()+'</div>';
+      $("cmpState").innerHTML="";return;
+    }
+    $("cmpBars").innerHTML="";
+    $("cmpState").innerHTML='<p class="empty">'+(histState==="erro"?"Could not load the tests. Check your connection and reload the page.":(DATA.filter(function(r){return comparavel(r.name)&&r.reliable}).length<2?"There are not yet 2 providers with a sufficient sample in this period.":"Select 2 providers to compare."))+'</p>';
+    return;
+  }
+  $("cmpState").innerHTML="";
+  var linhas=[
+    {l:"Average download",k:"avgD",u:"Mbps",hi:true,f:function(v){return f(v,"d")+" Mbps"}},
+    {l:"Average upload",k:"avgU",u:"Mbps",hi:true,f:function(v){return f(v,"u")+" Mbps"}},
+    {l:"Average ping",k:"avgP",u:"ms",hi:false,f:function(v){return f(v,"p")+" ms"}},
+    {l:"Average jitter",k:"avgJ",u:"ms",hi:false,f:function(v){return v?f(v,"p")+" ms":"–"}},
+    {l:"Download P50",k:"p50",u:"Mbps",hi:true,f:function(v){return f(v,"d")+" Mbps"}},
+    {l:"Download P90",k:"p90",u:"Mbps",hi:true,f:function(v){return f(v,"d")+" Mbps"}},
+    {l:"Download P95",k:"p95",u:"Mbps",hi:true,f:function(v){return f(v,"d")+" Mbps"}},
+    {l:"Tests",k:"n",u:"",hi:true,f:function(v){return v.toLocaleString("en-US")}},
+    {l:"Overall score",k:"q",u:"/100",hi:true,f:function(v){return v+" /100"}}
+  ];
+  $("cmpBars").innerHTML=linhas.map(function(L){
+    var vals=s.map(function(r){return r[L.k]});
+    var best=L.hi?Math.max.apply(null,vals):Math.min.apply(null,vals);
+    var max=Math.max.apply(null,vals)||1;
+    return '<div class="cmp-metric"><h3>'+L.l+'</h3>'+s.map(function(r,i){
+      var v=r[L.k];
+      var isBest=v===best&&s.length>1;
+      var w=Math.max(3,v/max*100);
+      var pos=w<15?` style="left:calc(${w}% + 8px)"`:"";
+      var tip=esc(r.name)+": "+L.f(v)+" · "+r.n+" tests";
+      return `<div class="row"><div class="nm">${esc(r.name)}<small>${r.n.toLocaleString("en-US")} ${r.n===1?"test":"tests"}</small></div><div class="track" style="--c:${PALETTE[i%PALETTE.length]}" title="${tip}"><div class="fill" style="width:${w}%"></div><span class="val${isBest?" best":""}"${pos}>${L.f(v)}</span></div></div>`;
+    }).join("")+"</div>";
+  }).join("");
+}
+function renderCmpDonut(){
+  var s=cmpSelecionadas();
+  if(!s.length){
+    if(histState==="loading"){
+      $("cmp-ct").innerHTML='<span class="sk" style="width:55%;height:18px"></span>';
+      $("cmp-cs").textContent="";$("cmp-donut").innerHTML="";$("cmp-donutCenter").innerHTML='<span class="sk" style="width:90px;height:90px;border-radius:50%"></span>';$("cmp-donutLegend").innerHTML='<div class="leg-row"><span class="sk" style="width:60%;height:12px"></span></div><div class="leg-row"><span class="sk" style="width:50%;height:12px"></span></div>';$("cmp-hint").textContent="";return;
+    }
+    $("cmp-ct").textContent=histState==="erro"?"Could not load the tests.":"No provider selected.";
+    $("cmp-cs").textContent="";$("cmp-donut").innerHTML="";$("cmp-donutCenter").innerHTML="";$("cmp-donutLegend").innerHTML="";$("cmp-hint").textContent="";return;
+  }
+  const m=M[cmpCur],key=cmpCur==="d"?"avgD":cmpCur==="u"?"avgU":cmpCur==="p"?"avgP":"avgJ";
+  const tot=s.reduce(function(a,r){return a+r[key]},0)||1;
+  const best=m.hi?Math.max.apply(null,s.map(function(r){return r[key]})):Math.min.apply(null,s.map(function(r){return r[key]}));
+  const bestOp=s.filter(function(r){return r[key]===best})[0]||s[0];
+  const R=80,C=2*Math.PI*R;
+  let acc=0;
+  $("cmp-ct").textContent=m.t+" of the selected providers";
+  $("cmp-cs").textContent=m.s+" · in "+m.u;
+  $("cmp-donut").innerHTML=s.map(function(r,i){
+    const frac=r[key]/tot;
+    const len=Math.max(0,frac*C-2);
+    const el=`<circle class="slice" cx="100" cy="100" r="${R}" stroke="${PALETTE[i%PALETTE.length]}" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}"><title>${esc(r.name)}: ${f(r[key],cmpCur)} ${m.u} · ${r.n} tests</title></circle>`;
+    acc+=frac*C;
+    return el;
+  }).join("");
+  $("cmp-donutCenter").innerHTML="<b>"+f(best,cmpCur)+" "+m.u+"</b><span>"+(m.hi?"highest":"lowest")+" "+m.t.toLowerCase()+"</span><small>"+esc(bestOp.name)+"</small>";
+  $("cmp-donutLegend").innerHTML=s.map(function(r,i){
+    const isBest=r[key]===best;
+    return '<div class="leg-row"><span class="leg-dot" style="background:'+PALETTE[i%PALETTE.length]+'"></span><span class="nm">'+esc(r.name)+'</span><span class="vl'+(isBest?" best":"")+'">'+f(r[key],cmpCur)+" "+m.u+'</span><small>'+r.n.toLocaleString("en-US")+" "+(r.n===1?"test":"tests")+"</small></div>";
+  }).join("");
+  $("cmp-hint").textContent="Each slice shows the provider's share of the metric total among those selected. The value in green is the best.";
+  document.querySelectorAll("#cmpSteps .step").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===cmpCur));
+}
+function refresh(){
+  var fh=searchFiltered(periodFiltered());
+  DATA=groupByISP(fh);
+  /* keeps the comparison selection while the providers remain available; otherwise falls back to the top 2 */
+  var relCmp=DATA.filter(function(r){return comparavel(r.name)&&r.reliable});
+  cmpSel=cmpSel.filter(function(n){return relCmp.some(function(r){return r.name===n})});
+  if(cmpSel.length<2)cmpSel=relCmp.slice(0,2).map(function(r){return r.name});
+  if(cmpSel.length>MAX_SEL)cmpSel=cmpSel.slice(0,MAX_SEL);
+  renderIndicators(fh);
+  renderRanking();
+  renderChart();
+  renderEvolution(fh);
+  renderDetail(false);
+  renderCmpChips();
+  renderCmpBars();
+  renderCmpDonut();
+}
+document.querySelectorAll("#provSteps .step").forEach(b=>b.onclick=()=>{cur=b.dataset.m;renderChart()});
+$("chips").addEventListener("click",function(e){const b=e.target.closest(".chip");if(b){sel=b.dataset.k;renderDetail(true)}});
+$("q").addEventListener("input",function(){search=this.value;refresh();});
+$("period").addEventListener("change",function(){periodDays=+this.value;refresh();});
+$("clearFilters").addEventListener("click",function(){$("q").value="";search="";$("period").value="0";periodDays=0;refresh();});
+$("cmp-chips").addEventListener("click",function(e){
+  const b=e.target.closest(".chip");if(!b||b.disabled)return;
+  var n=b.dataset.k;
+  if(cmpSel.indexOf(n)>=0){cmpSel=cmpSel.filter(function(x){return x!==n});}
+  else{
+    if(cmpSel.length>=MAX_SEL){$("cmp-selHint").textContent="Choose at most "+MAX_SEL+" providers to compare. Uncheck one to swap.";return;}
+    cmpSel.push(n);
+  }
+  renderCmpChips();renderCmpBars();renderCmpDonut();
+});
+document.querySelectorAll("#cmpSteps .step").forEach(b=>b.onclick=()=>{cmpCur=b.dataset.m;renderCmpDonut()});
+function aplicarGlobal(v){
+  if(!v){histState="empty";hist=[];refresh();return;}
+  var list=Object.keys(v).map(function(k){return v[k]});
+  list.sort(function(a,b){return (b.at||0)-(a.at||0)});
+  hist=normHist(list);
+  histState=hist.length?"ok":"empty";
+  refresh();
+}
+function loadHistRest(){
+  fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200")
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+    .then(function(v){aplicarGlobal(v);})
+    .catch(function(){if(!hist.length){histState="erro";refresh();}});
+}
+var restTimer=null;
+function startRestPoll(){if(restTimer)return;restTimer=setInterval(function(){if(!fbReady)loadHistRest();},10000);}
+function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null;}}
+setTimeout(function(){if(!hist.length&&histState==="loading"){loadHistRest();startRestPoll();}},3000);
+var globalOk=false;
+function loadGlobal(){
+  if(globalOk)return;globalOk=true;
+  try{
+    var ref=firebase.database().ref("public/history").orderByChild("at").limitToLast(200);
+    ref.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});
+    ref.on("value",function(snap){aplicarGlobal(snap.val());});
+  }catch(e){}
+}
+refresh();
+window.addEventListener("fb-ready",function(){fbReady=true;stopRestPoll();loadGlobal()});
+</script>
+<script src="/footer.js"></script>
+</body>
+</html>

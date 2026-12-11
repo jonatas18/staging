@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Teste de Velocidade">
+<meta name="theme-color" content="#080d14">
+<link rel="apple-touch-icon" href="https://jonatasnapivosk.com.br/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://jonatasnapivosk.com.br/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Avalie o site — Teste de velocidade</title>
+<meta name="claude:search" content="Página de avaliação com estrelas de 1 a 5 para quatro itens (velocidade, design, facilidade de uso e conteúdo), nota geral, média e distribuição das avaliações de todos os visitantes. Visual escuro, otimizado para celular na vertical.">
+<meta name="description" content="Avalie o teste de velocidade em 4 itens (Velocidade, Design, Facilidade de uso e Conteúdo) e veja a soma total das avaliações.">
+<link rel="canonical" href="https://staging.jonatasnapivosk.com.br/avaliacao/">
+<link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/avaliacao/">
+<link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/avaliacao/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-AvtfTFz3ugBkOU58OHeIOISRvpbO6k9LqWDVIxzMKOo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="/loading.css">
+<script src="/loading.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--edge:#1c2a3a;--edge2:#142030}
+*{box-sizing:border-box}
+body{background:transparent;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+main{width:100%;max-width:860px;display:flex;flex-direction:column;gap:12px}
+a{color:var(--dl);text-decoration:none}
+a:hover{text-decoration:underline}
+header h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}
+.top .back{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.85rem}
+.top .back:hover{color:var(--ink)}
+.panel{background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;border:1px solid transparent;border-radius:18px;padding:14px;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
+.panel h2{font-size:1.05rem;margin:0 0 10px}
+.panel p{color:var(--ink);font-size:.92rem;line-height:1.55;margin:0 0 10px}
+.panel p:last-child{margin-bottom:0}
+.note{color:var(--muted);font-size:.78rem;line-height:1.5;margin:0}
+.btn{display:inline-block;padding:13px 20px;border-radius:12px;background:linear-gradient(90deg,#0369a1,#4338ca);color:#fff;font-weight:600;font-size:1rem;text-decoration:none}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn:disabled{opacity:.6;cursor:default}
+.aspect{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--edge2)}
+.aspect:last-of-type{border-bottom:0}
+.alabel{width:150px;font-size:.95rem;font-weight:600}
+.stars{display:flex;gap:4px}
+.star{background:none;border:0;padding:4px;font-size:1.6rem;line-height:1;color:var(--muted);cursor:pointer}
+.star.on{color:#f59e0b}
+.star:focus{outline:2px solid var(--dl);outline-offset:2px;border-radius:8px}
+.overall{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--edge2)}
+.overall .olab{font-size:.95rem;font-weight:600}
+.overall .oval{font-size:1.4rem;font-weight:700;line-height:1}
+.overall .ostars{color:#f59e0b;font-size:1.05rem;letter-spacing:2px}
+.amsg{color:#86efac;font-size:.9rem;min-height:1.3em;margin:10px 0 0}
+.amsg.err{color:#fca5a5}
+.captcha{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.captcha label{font-weight:600}
+.captcha input{width:120px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:1rem;text-align:center}
+.captcha .capok{color:#86efac;font-weight:600}
+.vid{color:var(--muted);font-size:.8rem;margin:8px 0 0;word-break:break-all}
+.vid b{color:var(--ink);font-weight:600}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big .avg{font-size:2.6rem;font-weight:700;line-height:1}
+.big .avgstars{color:#f59e0b;font-size:1.5rem;letter-spacing:2px}
+.big .count{color:var(--muted);font-size:.92rem}
+.sum{font-size:1rem;font-weight:600;margin:10px 0 12px}
+.dist{display:flex;align-items:center;gap:10px;margin:6px 0}
+.dist .dl{width:34px;color:var(--muted);font-size:.85rem;white-space:nowrap}
+.dist .bar{flex:1;height:10px;border-radius:6px;background:var(--panel2);overflow:hidden}
+.dist .bar i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.dist .dn{width:30px;text-align:right;color:var(--muted);font-size:.85rem}
+.aspavg{margin:12px 0 4px;padding-top:12px;border-top:1px solid var(--edge2)}
+.aspavg h3{font-size:.95rem;margin:0}
+.aspavg .arow{display:flex;align-items:center;gap:10px;margin:6px 0}
+.aspavg .al{width:150px;color:var(--muted);font-size:.85rem}
+.aspavg .av{font-weight:700;font-size:.95rem}
+.aspavg .astars{color:#f59e0b;font-size:.95rem;letter-spacing:1px}
+.foot{margin-top:6px;padding-top:14px;border-top:1px solid var(--edge2)}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.foot a{color:var(--muted);font-size:.78rem;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.foot a:hover{color:var(--ink);border-bottom-color:#38bdf866}
+.foot .copy{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.72rem}
+.star{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.foot a{padding:10px 4px}
+body{min-height:100vh;min-height:100dvh;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+@media (max-width:600px){
+  body{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+  main{gap:8px}
+  header{padding:10px 12px}
+  header h1{font-size:clamp(1.15rem,5.6vw,1.4rem);margin:0}
+  header p{font-size:.74rem}
+  .top .back{display:inline-flex;align-items:center;min-height:44px}
+  .panel{padding:12px;border-radius:16px}
+  .panel p{font-size:.85rem}
+  .aspect{flex-direction:row;align-items:center;gap:8px;padding:0;border-bottom:0}
+  .alabel{width:auto;flex:1 1 auto;font-size:.95rem}
+  .stars{flex:0 0 auto;width:auto;gap:2px;justify-content:flex-end}
+  .star{flex:0 0 auto;min-width:34px;min-height:32px;padding:2px;font-size:1.15rem}
+  .overall{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:4px;padding-top:4px}
+  .overall .oval{font-size:1.5rem}
+  .captcha{margin:8px 0 4px;padding:6px 8px}
+  .btn{display:block;width:100%;text-align:center;padding:10px 20px;min-height:44px}
+  .vid{font-size:.78rem}
+  .big{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px}
+  .big .avg{font-size:2.4rem}
+  .big .avgstars{font-size:1.35rem}
+  .big .count{grid-column:1/-1}
+  .sum{margin:8px 0 10px}
+  .dist{gap:8px}
+  .dist .dl{width:32px}
+  .dist .bar{height:12px}
+  .aspavg .arow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;margin:10px 0}
+  .aspavg .al{width:auto;font-size:.92rem}
+  .aspavg .av{text-align:right}
+  .aspavg .astars{grid-column:1/-1;font-size:1.05rem}
+  .foot nav{gap:2px 16px}
+}
+@media (max-width:360px){
+  .panel{padding:12px}
+  .big .avg{font-size:2.1rem}
+  .star{font-size:1.15rem;min-width:30px}
+}
+@media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
+/* barra de rolagem: ver /loading.css (compartilhado) */
+.foot nav{align-items:flex-start}
+.fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
+.fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
+@media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:6px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
+.livetitle{display:inline-flex;align-items:center;gap:7px}
+.livedot{width:9px;height:9px;border-radius:50%;background:#ef4444;flex:0 0 auto;position:relative}
+.livedot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ef4444;opacity:.6;animation:livepulse 1.6s ease-out infinite}
+@keyframes livepulse{0%{transform:scale(.6);opacity:.7}70%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.livedot::after{animation:none;opacity:0}}
+
+html{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
+header{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,#121d2b,#0d1520);box-shadow:0 1px 0 #ffffff0d inset,0 10px 30px -12px #000c}.logo{width:44px;height:44px;flex:none}
+header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
+.modal-overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,8,14,.72);opacity:1;transition:opacity .2s ease}
+.modal-overlay[hidden]{display:none}
+.modal-card{width:100%;max-width:360px;text-align:center;background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;border:1px solid transparent;border-radius:18px;padding:22px 18px;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d;transform:translateY(0);transition:transform .2s ease}
+.modal-icon{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;background:rgba(34,197,94,.15);color:#4ade80;font-size:2rem;font-weight:700;line-height:64px}
+.modal-card h2{font-size:1.2rem;margin:0 0 8px}
+.modal-card p{color:var(--muted);font-size:.92rem;line-height:1.55;margin:0 0 8px}
+.modal-card .modal-vid{font-size:.8rem;word-break:break-all}
+.modal-card .modal-vid b{color:var(--ink);font-weight:600}
+.modal-card .btn{margin-top:8px;min-width:140px}
+@media (prefers-reduced-motion:reduce){.modal-overlay,.modal-card{transition:none}}
+input::placeholder{color:var(--muted);opacity:1}
+</style>
+<link rel="stylesheet" href="/staging.css">
+</head>
+<body>
+<div class="staging-banner" role="note">AMBIENTE DE TESTE (staging)</div>
+<main>
+  <div class="top"><a class="back" href="/">← Teste de velocidade</a></div>
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1722"/><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><path d="M32 42 42 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>
+    <div><h1>Avalie o site</h1><p><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Ao Vivo</span> · Conte o que achou do teste de velocidade. Avalie os 4 itens abaixo, de 1 a 5 estrelas. Sua avaliação é anônima e entra na soma total abaixo. Cada voto tem um ID único para pesquisa.</p></div>
+  </header>
+
+  <section class="panel">
+    <h2>Sua avaliação</h2>
+    <p>Toque nas estrelas de cada item e envie. Você pode mudar sua avaliação depois.</p>
+    <div id="aspects"></div>
+    <div class="overall">
+      <span class="olab">Sua nota geral:</span>
+      <span class="oval" id="oval">–</span>
+      <span class="ostars" id="ostars"></span>
+    </div>
+    <div class="captcha" id="captcha">
+      <label for="capin" id="capq">Quanto é 3 + 4?</label>
+      <input id="capin" type="number" inputmode="numeric" autocomplete="off" placeholder="Resposta">
+      <span class="capok" id="capok" hidden>✓</span>
+    </div>
+    <p class="amsg" id="amsg">Conectando…</p>
+    <button class="btn" id="abtn" type="button" disabled>Enviar avaliação</button>
+    <p class="vid" id="vid"></p>
+  </section>
+
+  <section class="panel">
+    <h2>Soma total das avaliações</h2>
+    <div class="big">
+      <span class="avg" id="avg"><span class="sk" style="width:88px;height:42px"></span></span>
+      <span class="avgstars" id="avgstars"><span class="sk" style="width:110px;height:24px"></span></span>
+      <span class="count" id="count"><span class="sk" style="width:180px;height:14px"></span></span>
+    </div>
+    <p class="sum" id="sum"><span class="sk" style="width:200px;height:16px"></span></p>
+    <div id="dist">
+      <div class="dist"><span class="sk" style="width:32px;height:12px"></span><div class="bar"><span class="sk" style="width:72%;height:100%"></span></div><span class="sk" style="width:26px;height:12px"></span></div>
+      <div class="dist"><span class="sk" style="width:32px;height:12px"></span><div class="bar"><span class="sk" style="width:58%;height:100%"></span></div><span class="sk" style="width:26px;height:12px"></span></div>
+      <div class="dist"><span class="sk" style="width:32px;height:12px"></span><div class="bar"><span class="sk" style="width:44%;height:100%"></span></div><span class="sk" style="width:26px;height:12px"></span></div>
+      <div class="dist"><span class="sk" style="width:32px;height:12px"></span><div class="bar"><span class="sk" style="width:30%;height:100%"></span></div><span class="sk" style="width:26px;height:12px"></span></div>
+      <div class="dist"><span class="sk" style="width:32px;height:12px"></span><div class="bar"><span class="sk" style="width:18%;height:100%"></span></div><span class="sk" style="width:26px;height:12px"></span></div>
+    </div>
+    <div class="aspavg" id="aspavg">
+      <h3><span class="sk" style="width:130px;height:15px"></span></h3>
+      <div class="arow"><span class="sk" style="width:120px;height:13px"></span><span class="sk" style="width:28px;height:14px"></span><span class="sk" style="width:88px;height:14px"></span></div>
+      <div class="arow"><span class="sk" style="width:96px;height:13px"></span><span class="sk" style="width:28px;height:14px"></span><span class="sk" style="width:74px;height:14px"></span></div>
+      <div class="arow"><span class="sk" style="width:132px;height:13px"></span><span class="sk" style="width:28px;height:14px"></span><span class="sk" style="width:96px;height:14px"></span></div>
+      <div class="arow"><span class="sk" style="width:88px;height:13px"></span><span class="sk" style="width:28px;height:14px"></span><span class="sk" style="width:66px;height:14px"></span></div>
+    </div>
+    <p class="note">A média, a quantidade e a soma são de todas as avaliações enviadas, atualizadas em tempo real. Cada visitante avalia uma vez (pode mudar depois). A média por item mostra o desempenho do site em cada aspecto.</p>
+  </section>
+
+  <footer class="foot">
+    <nav aria-label="Navegação do site">
+      <div class="fgroup"><span>Principal</span><a href="/">Teste de velocidade</a><a href="/provedores/">Provedores</a><a href="/medicoes/">Medições</a></div>
+      <div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/servidores/">Servidores</a></div>
+      <div class="fgroup"><span>Institucional</span><a href="/sobre/">Sobre</a><a href="/suporte/">Suporte</a><a href="/avaliacao/">Avalie o site</a><a href="/termos-de-uso/">Termos de Uso</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="/politica-de-cookies/">Política de Cookies</a></div>
+    </nav>
+    <p class="copy">© 2026 • Todos os direitos reservados.</p>
+  </footer>
+</main>
+<div class="modal-overlay" id="thanksModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="thanksTitle">
+    <div class="modal-icon" aria-hidden="true">✓</div>
+    <h2 id="thanksTitle">Obrigado pela sua avaliação!</h2>
+    <p>Sua avaliação foi registrada e já entra na soma total.</p>
+    <p class="modal-vid" id="thanksVid"></p>
+    <button class="btn" id="thanksClose" type="button">Fechar</button>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){
+  var CFG={apiKey:"AIzaSyCAs2Y3hTpd-iopoaiCdtF3AM1YAiJXZ3w",authDomain:"monitor-site-staging.firebaseapp.com",databaseURL:"https://monitor-site-staging-default-rtdb.firebaseio.com",projectId:"monitor-site-staging",storageBucket:"monitor-site-staging.firebasestorage.app",messagingSenderId:"525096099962",appId:"1:525096099962:web:aaa8cb18ef181459a9dbc3"};
+  try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}
+  var ASPECTS=[
+    {key:"vel",label:"Velocidade"},
+    {key:"des",label:"Design"},
+    {key:"fac",label:"Facilidade de uso"},
+    {key:"con",label:"Conteúdo"}
+  ];
+  var sel={vel:0,des:0,fac:0,con:0};
+  var my={vel:0,des:0,fac:0,con:0};
+  var myUid=null,myVoteId=null,myCreated=null,myRating=0;
+  var aspectEl=document.getElementById("aspects");
+  var msgEl=document.getElementById("amsg");
+  var btnEl=document.getElementById("abtn");
+  var vidEl=document.getElementById("vid");
+  var thanksModal=document.getElementById("thanksModal");
+  var thanksVid=document.getElementById("thanksVid");
+  var thanksClose=document.getElementById("thanksClose");
+  // captcha simples (conta de matematica) para evitar votos de robos
+  var capQ=document.getElementById("capq"),capIn=document.getElementById("capin"),capOkEl=document.getElementById("capok");
+  var capAns=0,capOk=false;
+  function newCaptcha(){
+    var a=1+Math.floor(Math.random()*9),b=1+Math.floor(Math.random()*9),op=Math.random()<0.5?"+":"-";
+    if(op==="-"&&b>a){var t=a;a=b;b=t;}
+    capAns=op==="+"?a+b:a-b;
+    capQ.textContent="Quanto é "+a+" "+op+" "+b+"?";
+    capIn.value="";capOk=false;capOkEl.hidden=true;
+  }
+  capIn.addEventListener("input",function(){
+    var v=capIn.value.trim();
+    capOk=(v!==""&&+v===capAns);
+    capOkEl.hidden=!capOk;
+    if(capOk){msgEl.textContent="";msgEl.classList.remove("err");}
+  });
+  newCaptcha();
+  var starBtns={};
+  function starStr(avg){
+    var full=Math.round(avg),s="";
+    for(var i=1;i<=5;i++)s+=i<=full?"★":"☆";
+    return s;
+  }
+  function eff(key){return sel[key]||my[key]||0;}
+  function overall(){
+    var s=0,n=0;
+    ASPECTS.forEach(function(a){var v=eff(a.key);if(v>=1&&v<=5){s+=v;n++;}});
+    return n?s/n:0;
+  }
+  function paint(){
+    ASPECTS.forEach(function(a){
+      var n=eff(a.key),btns=starBtns[a.key]||[];
+      for(var i=0;i<btns.length;i++)btns[i].classList.toggle("on",i<n);
+    });
+    var ov=overall();
+    document.getElementById("oval").textContent=ov?ov.toFixed(1).replace(".",","):"–";
+    document.getElementById("ostars").textContent=ov?starStr(ov):"";
+  }
+  function setAspect(key,v){sel[key]=v;msgEl.textContent="";msgEl.classList.remove("err");paint();}
+  ASPECTS.forEach(function(a){
+    var row=document.createElement("div");
+    row.className="aspect";
+    var lab=document.createElement("div");
+    lab.className="alabel";lab.textContent=a.label;
+    row.appendChild(lab);
+    var stars=document.createElement("div");
+    stars.className="stars";
+    stars.setAttribute("role","radiogroup");
+    stars.setAttribute("aria-label",a.label+" de 1 a 5 estrelas");
+    starBtns[a.key]=[];
+    for(var i=1;i<=5;i++){
+      var b=document.createElement("button");
+      b.type="button";b.className="star";b.textContent="★";
+      b.setAttribute("aria-label","★ "+i+" estrela"+(i>1?"s":"")+" em "+a.label);
+      (function(k,v,btn){btn.addEventListener("click",function(){setAspect(k,v);});})(a.key,i,b);
+      stars.appendChild(b);starBtns[a.key].push(b);
+    }
+    row.appendChild(stars);
+    aspectEl.appendChild(row);
+  });
+  function fmt(n){return n.toFixed(1).replace(".",",");}
+  function renderAgg(list){
+    var count=0,sum=0,dist=[0,0,0,0,0,0];
+    var aSum={vel:0,des:0,fac:0,con:0},aCnt={vel:0,des:0,fac:0,con:0};
+    list.forEach(function(r){
+      var v=+r.v||0;
+      if(v>=1&&v<=5){count++;sum+=v;dist[Math.round(v)]++;}
+      ASPECTS.forEach(function(a){
+        var av=+r[a.key]||0;
+        if(av>=1&&av<=5){aSum[a.key]+=av;aCnt[a.key]++;}
+      });
+    });
+    var avg=count?sum/count:0;
+    document.getElementById("avg").textContent=count?fmt(avg):"–";
+    document.getElementById("avgstars").textContent=count?starStr(avg):"";
+    document.getElementById("count").textContent=count?count+" avaliaç"+(count>1?"ões":"ão"):"Nenhuma avaliação ainda";
+    document.getElementById("sum").textContent=count?("Soma total: "+fmt(sum)+" estrelas"):"";
+    var html="";
+    for(var s=5;s>=1;s--){
+      var n=dist[s],pct=count?Math.round(n/count*100):0;
+      html+='<div class="dist"><span class="dl">'+s+' ★</span><div class="bar"><i style="width:'+pct+'%"></i></div><span class="dn">'+n+'</span></div>';
+    }
+    document.getElementById("dist").innerHTML=html;
+    var ah="<h3>Média por item</h3>";
+    ASPECTS.forEach(function(a){
+      var c=aCnt[a.key],av=c?aSum[a.key]/c:0;
+      ah+='<div class="arow"><span class="al">'+a.label+'</span><span class="av">'+(c?fmt(av):"–")+'</span><span class="astars">'+(c?starStr(av):"")+'</span></div>';
+    });
+    document.getElementById("aspavg").innerHTML=ah;
+  }
+  var aggLoaded=false;
+  function renderAggList(list){
+    aggLoaded=true;
+    renderAgg(list);
+  }
+  function restAgg(){
+    fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/avaliacoes.json").then(function(r){return r.json();}).then(function(v){
+      var list=v?Object.keys(v).map(function(k){return v[k];}):[];
+      renderAggList(list);
+    }).catch(function(){
+      if(!aggLoaded){document.getElementById("count").textContent="Não foi possível carregar as avaliações. Recarregue a página.";document.getElementById("avg").textContent="–";document.getElementById("avgstars").textContent="";document.getElementById("sum").textContent="";document.getElementById("dist").innerHTML="";document.getElementById("aspavg").innerHTML="";}
+    });
+  }
+  function loadAgg(){
+    var ref=firebase.database().ref("public/avaliacoes").orderByChild("at");
+    ref.once("value").then(function(snap){
+      var v=snap.val()||{},list=Object.keys(v).map(function(k){return v[k];});
+      renderAggList(list);
+    }).catch(function(){});
+    ref.on("value",function(snap){
+      var v=snap.val()||{},list=Object.keys(v).map(function(k){return v[k];});
+      renderAggList(list);
+    });
+    setTimeout(function(){ if(!aggLoaded) restAgg(); },3000);
+  }
+  function genVoteId(){
+    var c="abcdefghijklmnopqrstuvwxyz0123456789",s="";
+    for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*36)];
+    return "av-"+s;
+  }
+  function loadMine(){
+    if(!myUid)return;
+    firebase.database().ref("public/avaliacoes/"+myUid).once("value").then(function(snap){
+      var r=snap.val();
+      if(!r)return;
+      myVoteId=(typeof r.id==="string"&&r.id)?r.id:genVoteId();
+      myCreated=(+r.created||+r.at||Date.now());
+      var fallback=(+r.v>=1&&+r.v<=5)?+r.v:0;
+      ASPECTS.forEach(function(a){
+        var av=+r[a.key]||0;
+        my[a.key]=(av>=1&&av<=5)?av:fallback;
+      });
+      myRating=(+r.v>=1&&+r.v<=5)?+r.v:overall();
+      paint();
+      btnEl.textContent="Atualizar avaliação";
+      vidEl.innerHTML='ID da sua avaliação: <b>'+myVoteId+'</b>';
+    }).catch(function(){});
+  }
+  function showThanks(){
+    thanksVid.innerHTML='ID da sua avaliação: <b>'+myVoteId+'</b>';
+    thanksModal.hidden=false;
+    document.body.style.overflow="hidden";
+    thanksClose.focus();
+  }
+  function closeThanks(){
+    thanksModal.hidden=true;
+    document.body.style.overflow="";
+    btnEl.focus();
+  }
+  thanksClose.addEventListener("click",closeThanks);
+  thanksModal.addEventListener("click",function(e){if(e.target===thanksModal)closeThanks();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!thanksModal.hidden)closeThanks();});
+  btnEl.addEventListener("click",function(){
+    var vals={},missing=[];
+    ASPECTS.forEach(function(a){
+      var v=eff(a.key);
+      if(v>=1&&v<=5){vals[a.key]=v;}else{missing.push(a.label);}
+    });
+    if(missing.length){msgEl.textContent="Avalie todos os itens: "+missing.join(", ")+".";msgEl.classList.add("err");return;}
+    if(!myUid){msgEl.textContent="Aguarde um instante e tente de novo.";msgEl.classList.add("err");return;}
+    if(!capOk){msgEl.textContent="Responda a conta acima para confirmar que você não é um robô.";msgEl.classList.add("err");capIn.focus();return;}
+    var ov=(vals.vel+vals.des+vals.fac+vals.con)/4;
+    if(!myVoteId)myVoteId=genVoteId();
+    if(!myCreated)myCreated=Date.now();
+    var rec={id:myVoteId,at:Date.now(),created:myCreated,vel:vals.vel,des:vals.des,fac:vals.fac,con:vals.con,v:Math.round(ov*10)/10};
+    if(window.Loading)Loading.dotOn(btnEl,"Enviando");else{btnEl.disabled=true;btnEl.textContent="Enviando…";}
+    var done=false;
+    function okVote(){
+      if(done)return;done=true;
+      ASPECTS.forEach(function(a){my[a.key]=vals[a.key];sel[a.key]=0;});
+      myRating=rec.v;paint();
+      if(window.Loading)Loading.dotOff(btnEl,"Atualizar avaliação");else{btnEl.disabled=false;btnEl.textContent="Atualizar avaliação";}
+      msgEl.textContent="Obrigado! Sua avaliação foi registrada.";
+      msgEl.classList.remove("err");
+      vidEl.innerHTML='ID da sua avaliação: <b>'+myVoteId+'</b>';
+      newCaptcha();
+      showThanks();
+    }
+    function failVote(){
+      if(done)return;done=true;
+      if(window.Loading)Loading.dotOff(btnEl,myRating?"Atualizar avaliação":"Enviar avaliação");else{btnEl.disabled=false;btnEl.textContent=myRating?"Atualizar avaliação":"Enviar avaliação";}
+      msgEl.textContent="Não foi possível enviar. Tente de novo.";
+      msgEl.classList.add("err");
+    }
+    function restVote(){
+      var u=firebase.auth().currentUser;
+      if(!u){failVote();return;}
+      u.getIdToken().then(function(tok){
+        return fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/avaliacoes/"+myUid+".json?auth="+tok,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(rec)});
+      }).then(function(r){if(!r.ok)throw new Error("http");return r.json();}).then(okVote).catch(failVote);
+    }
+    firebase.database().ref("public/avaliacoes/"+myUid).set(rec).then(okVote).catch(function(){restVote();});
+    setTimeout(function(){if(!done)restVote();},8000);
+  });
+  firebase.auth().onAuthStateChanged(function(u){
+    myUid=u?u.uid:null;
+    if(myUid){
+      btnEl.disabled=false;
+      if(msgEl.textContent==="Conectando…"){msgEl.textContent="";}
+      loadMine();
+    }else{
+      btnEl.disabled=true;
+    }
+  });
+  function entrar(){
+    return firebase.auth().signInAnonymously().then(function(c){
+      var u=(c&&c.user)||firebase.auth().currentUser;
+      if(!u)throw new Error("x");
+      return u.getIdToken(true).then(function(){return u;});
+    }).catch(function(){
+      return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});
+    });
+  }
+  entrar().catch(function(){});
+  loadAgg();
+  paint();
+})();
+</script>
+<script>
+(function(){var CFG={apiKey:"AIzaSyCAs2Y3hTpd-iopoaiCdtF3AM1YAiJXZ3w",authDomain:"monitor-site-staging.firebaseapp.com",databaseURL:"https://monitor-site-staging-default-rtdb.firebaseio.com",projectId:"monitor-site-staging",storageBucket:"monitor-site-staging.firebasestorage.app",messagingSenderId:"525096099962",appId:"1:525096099962:web:aaa8cb18ef181459a9dbc3"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["private/visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["internal/writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
+</script>
+<script src="/footer.js"></script>
+</body>
+</html>

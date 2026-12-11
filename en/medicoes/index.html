@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Speed Test">
+<meta name="theme-color" content="#080d14">
+<link rel="apple-touch-icon" href="https://jonatasnapivosk.com.br/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://jonatasnapivosk.com.br/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Measurements — jonatasnapivosk.com.br</title>
+<meta name="description" content="History of speed measurements taken on this site, in real time.">
+<link rel="canonical" href="https://staging.jonatasnapivosk.com.br/en/medicoes/">
+<link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/medicoes/">
+<link rel="alternate" hreflang="x-default" href="https://staging.jonatasnapivosk.com.br/medicoes/">
+<link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/medicoes/">
+<link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/medicoes/">
+<link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/medicoes/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-Hyz++9AegsJdc9myzh9hmWxM9pScRIAwTsRoJEh1OK4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="/loading.css">
+<script src="/loading.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--edge:#1c2a3a;--edge2:#142030}
+*{box-sizing:border-box}
+body{background:transparent;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+main{width:100%;max-width:860px;display:flex;flex-direction:column;gap:12px}
+a{color:var(--dl);text-decoration:none}
+a:hover{text-decoration:underline}
+header h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}
+.top .back{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.85rem}
+.top .back:hover{color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
+.title{font-size:.85rem;color:var(--muted);margin:0;display:flex;justify-content:space-between}
+.hist{list-style:none;margin:0;padding:0;font-size:.95rem}
+.hist li{display:grid;grid-template-columns:1.1fr .8fr .8fr .7fr .5fr .9fr .7fr .8fr;gap:8px;padding:10px 0;border-top:1px solid var(--edge2);font-variant-numeric:tabular-nums}
+.hist li:first-child{border-top:0}
+.hist .h{color:var(--muted);font-size:.8rem}
+.hist li[data-i]{cursor:pointer}
+.hist li[data-i]:hover{background:#ffffff06}
+.hist li[data-i]:focus-visible{outline:2px solid var(--dl);outline-offset:-2px}
+.note{color:var(--muted);font-size:.75rem;line-height:1.4;margin:0;padding:0 4px}
+.note+.note{margin-top:8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.filters label{display:flex;flex-direction:column;gap:3px;font-size:.72rem;color:var(--muted)}
+.filters select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:.85rem;padding:8px 10px;max-width:190px}
+.filters select:focus-visible{outline:2px solid var(--dl);outline-offset:1px}
+.foot{margin-top:6px;padding-top:14px;border-top:1px solid var(--edge2)}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.foot a{color:var(--muted);font-size:.78rem;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.foot a:hover{color:var(--ink);border-bottom-color:#38bdf866}
+.foot .copy{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.72rem}
+.sumwrap{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px));z-index:20}
+.sumwrap[hidden]{display:none}
+.sum{width:min(480px,100%);max-height:100%;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 16px 40px #000c}
+.sum h2{margin:0 0 10px;font-size:1.05rem}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sumgrid div{background:var(--panel);border:1px solid var(--edge2);border-left:3px solid var(--c);border-radius:12px;padding:8px 10px;min-width:0}
+.sumgrid span{display:block;color:var(--muted);font-size:.74rem}
+.sumgrid b{display:block;font-size:1.1rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.sumacts{display:flex;gap:8px;margin-top:14px}
+.sumacts button{flex:1;padding:11px;border:0;border-radius:12px;background:linear-gradient(90deg,#0369a1,#4338ca);color:#fff;font:inherit;font-weight:600;font-size:1rem;cursor:pointer}
+.sumacts .ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hist.first li{animation:fadein .55s ease both;animation-delay:var(--d,0ms)}
+@media (max-width:599px){.hist .h{display:none}.hist li[data-i]{grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}.hist li span{display:block}.hist li span::before{content:attr(data-label);display:block;color:var(--muted);font-size:.75rem}}
+@media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
+/* barra de rolagem: ver /loading.css (compartilhado) */
+.foot nav{align-items:flex-start}
+.fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
+.fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
+@media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:6px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
+.livetitle{display:inline-flex;align-items:center;gap:7px}
+.livedot{width:9px;height:9px;border-radius:50%;background:#ef4444;flex:0 0 auto;position:relative}
+.livedot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ef4444;opacity:.6;animation:livepulse 1.6s ease-out infinite}
+@keyframes livepulse{0%{transform:scale(.6);opacity:.7}70%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.livedot::after{animation:none;opacity:0}}
+
+html{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
+header{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,#121d2b,#0d1520);box-shadow:0 1px 0 #ffffff0d inset,0 10px 30px -12px #000c}.logo{width:44px;height:44px;flex:none}
+header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
+.hist li.skrow span{display:block}
+.hist li.skrow span::before{display:none}
+@media (max-width:599px){.hist li.skrow{grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}}
+</style>
+<link rel="stylesheet" href="/staging.css">
+</head>
+<body>
+<div class="staging-banner" role="note">AMBIENTE DE TESTE (staging)</div>
+<main>
+  <div class="top"><a class="back" href="/en/">← Speed test</a></div>
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1722"/><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><path d="M32 42 42 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>
+    <div><h1>Measurements</h1><p><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Live</span> · Every test ever run, updated in real time. Results come from all visitors, with no names or IP addresses.</p></div>
+  </header>
+  <section class="panel">
+    <p class="title"><span>All tests</span><span id="count"></span></p>
+    <div class="filters" role="group" aria-label="History filters">
+      <label>Period
+        <select id="fperiod">
+          <option value="86400000">Last 24 hours</option>
+          <option value="604800000" selected>Last 7 days</option>
+          <option value="2592000000">Last 30 days</option>
+          <option value="0">All</option>
+        </select>
+      </label>
+      <label>Provider
+        <select id="fisp"><option value="">All</option></select>
+      </label>
+      <label>Browser
+        <select id="fbrw"><option value="">All</option></select>
+      </label>
+      <label>Device
+        <select id="fdev"><option value="">All</option></select>
+      </label>
+    </div>
+    <ul class="hist" id="hist"></ul>
+    <p class="note">Tap a test to see its details.</p>
+    <p class="note"><a href="/en/">← Back to the speed test</a></p>
+  </section>
+  <footer class="foot">
+    <nav aria-label="Site navigation">
+      <div class="fgroup"><span>Main</span><a href="/en/">Speed test</a><a href="/en/provedores/">Providers</a><a href="/en/medicoes/">Measurements</a></div>
+      <div class="fgroup"><span>Research</span><a href="/en/estatisticas/">Statistics</a><a href="/en/servidores/">Servers</a></div>
+      <div class="fgroup"><span>Institutional</span><a href="/en/sobre/">About</a><a href="/en/suporte/">Support</a><a href="/en/avaliacao/">Rate this site</a><a href="/en/termos-de-uso/">Terms of Use</a><a href="/en/politica-de-privacidade/">Privacy Policy</a><a href="/en/politica-de-cookies/">Cookie Policy</a></div>
+    </nav>
+    <p class="copy">© 2026 • All rights reserved.</p>
+  </footer>
+</main>
+<div class="sumwrap" id="hwrap" hidden>
+  <div class="sum" role="dialog" aria-modal="true" aria-labelledby="htitle">
+    <h2 id="htitle">Test details</h2>
+    <div class="sumgrid" id="hgrid"></div>
+    <div class="sumacts"><button class="ghost" id="hclose">Close</button></div>
+  </div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){var CFG={apiKey:"AIzaSyCAs2Y3hTpd-iopoaiCdtF3AM1YAiJXZ3w",authDomain:"monitor-site-staging.firebaseapp.com",databaseURL:"https://monitor-site-staging-default-rtdb.firebaseio.com",projectId:"monitor-site-staging",storageBucket:"monitor-site-staging.firebasestorage.app",messagingSenderId:"525096099962",appId:"1:525096099962:web:aaa8cb18ef181459a9dbc3"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["private/visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["internal/writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=v=>v<10?v.toFixed(1):String(Math.round(v));
+const fmtMs=v=>v<100?v.toFixed(1):String(Math.round(v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeTxt=s=>String(s||"").replace(/[^A-Za-z0-9 .\-à-úÀ-Ú]/g,"").slice(0,40);
+const safeCC=s=>String(s||"").replace(/[^A-Z]/g,"").slice(0,2);
+const dispVal=v=>({"Excelente":"Excellent","Boa":"Good","Regular":"Fair","Ruim":"Poor","Outro":"Other"}[v]||v); /* display-only translation of values stored in Portuguese */
+function friendlyISP(o){
+  if(!o)return o;
+  var u=String(o).toUpperCase();
+  if(u.indexOf("TELEF")>=0||u.indexOf("VIVO")>=0)return"Vivo";
+  if(u.indexOf("BRISANET")>=0)return"Brisanet";
+  if(u.indexOf("UNIFIQUE")>=0)return"Unifique";
+  if(u.indexOf("COPEL")>=0)return"Copel";
+  if(u.indexOf("DESKTOP")>=0)return"Desktop";
+  if(u.indexOf("VERO")>=0)return"Vero";
+  if(u.indexOf("SKY")>=0)return"Sky";
+  if(u.indexOf("SURF")>=0)return"Surf";
+  if(u.indexOf("DATORA")>=0)return"Datora";
+  if(u.indexOf("AMERICANET")>=0)return"Americanet";
+  if(u.indexOf("MHNET")>=0)return"Mhnet";
+  if(u.indexOf("ALGAR")>=0)return"Algar";
+  if(u.indexOf("CLARO")>=0||u.indexOf("NEXTEL")>=0||u.indexOf("EMBRATEL")>=0||u.indexOf("NET SERV")>=0)return"Claro";
+  if(u.indexOf("TIM")>=0)return"TIM";
+  if(u.indexOf("OI S.A")>=0||u.indexOf("OI MOVEL")>=0||u.indexOf("OI MÓVEL")>=0||u.indexOf("BRASIL TELECOM")>=0||u.indexOf("TELEMAR")>=0)return"Oi";
+  if(u.indexOf("CLOUDFLARE")>=0)return"Cloudflare";
+  return o;
+}
+function shortName(name){
+  if(!name)return name;
+  var n=name.replace(/\s*\b(LTDA\.?|ME|EPP|S\.?A\.?|TECNOLOGIA|TELECOM|TELECOMUNICACOES|TELECOMUNICAÇÕES|SERVICOS|SERVIÇOS|INTERNET)\b/gi,"").replace(/\s+/g," ").trim();
+  if(!n)n=name;
+  if(n===n.toUpperCase())n=n.toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase();});
+  return n;
+}
+function ispName(r){return shortName(friendlyISP(r.isp||""))||"Not identified";}
+function normHist(list){
+  if(!Array.isArray(list))return[];
+  return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,srv:safeTxt(r.srv),cls:safeTxt(r.cls),cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp),dev:safeTxt(r.dev)})).filter(r=>r.at>0).slice(0,30);
+}
+let hist=[], fbReady=false, histState="loading", histShown=false;
+let filtered=[];
+const F={period:604800000,isp:"",brw:"",dev:""};
+function buildFilterOptions(){
+  function fill(id,vals,cur){
+    const sel=$(id);if(!sel)return;
+    const opts=[""].concat(vals);
+    sel.innerHTML=opts.map(function(v){return '<option value="'+esc(v)+'"'+(v===cur?" selected":"")+'>'+(v?esc(id==="fisp"?v:dispVal(v)):"All")+'</option>';}).join("");
+    if(opts.indexOf(cur)<0)sel.value="";
+  }
+  const uniq=function(arr){return Array.from(new Set(arr)).sort(function(a,b){return a.localeCompare(b,"en-US")});};
+  fill("fisp",uniq(hist.map(ispName)),F.isp);
+  fill("fbrw",uniq(hist.map(function(r){return r.brw||"Not identified";})),F.brw);
+  fill("fdev",uniq(hist.map(function(r){return r.dev||"Not identified";})),F.dev);
+  if($("fisp"))F.isp=$("fisp").value;
+  if($("fbrw"))F.brw=$("fbrw").value;
+  if($("fdev"))F.dev=$("fdev").value;
+}
+function applyFilters(){
+  const now=Date.now();
+  filtered=hist.filter(function(r){
+    if(F.period&&r.at<now-F.period)return false;
+    if(F.isp&&ispName(r)!==F.isp)return false;
+    if(F.brw&&(r.brw||"Not identified")!==F.brw)return false;
+    if(F.dev&&(r.dev||"Not identified")!==F.dev)return false;
+    return true;
+  });
+  renderHist();
+}
+function aplicarGlobal(v){
+  if(!v){histState="empty";renderHist();return;}
+  var list=Object.keys(v).map(function(k){return v[k]});
+  list.sort(function(a,b){return (b.at||0)-(a.at||0)});
+  hist=normHist(list);
+  histState=hist.length?"ok":"empty";
+  buildFilterOptions();
+  applyFilters();
+}
+function loadHistRest(){
+  fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30")
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+    .then(function(v){aplicarGlobal(v);})
+    .catch(function(){if(!hist.length){histState="erro";renderHist();}});
+}
+var restTimer=null;
+function startRestPoll(){if(restTimer)return;restTimer=setInterval(function(){if(!fbReady)loadHistRest();},10000);}
+function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null;}}
+setTimeout(function(){if(!hist.length&&histState==="loading"){loadHistRest();startRestPoll();}},3000);
+var globalOk=false;
+function loadGlobal(){
+  if(globalOk)return;globalOk=true;
+  try{
+    var ref=firebase.database().ref("public/history").orderByChild("at").limitToLast(30);
+    ref.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});
+    ref.on("value",function(snap){aplicarGlobal(snap.val());});
+    setInterval(function(){ref.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});},5000);
+  }catch(e){}
+}
+function skelHist(){
+  var w=[78,58,58,46,38,72,62,58],s="";
+  for(var i=0;i<3;i++){
+    s+='<li class="skrow" aria-hidden="true">'+w.map(function(x){return '<span class="sk" style="width:'+x+'%;height:13px"></span>'}).join("")+"</li>";
+  }
+  return s;
+}
+function renderHist(){
+  const el=$("hist");
+  const ct=$("count");if(ct)ct.textContent=hist.length?(filtered.length===hist.length?hist.length+" tests":filtered.length+" of "+hist.length+" tests"):"";
+  if(!hist.length){
+    if(histState==="loading"){el.innerHTML=skelHist();}
+    else if(histState==="erro"){el.innerHTML='<li class="empty" style="display:block">Could not load the history. <button id="histretry" type="button">Try again</button></li>';const b=$("histretry");if(b)b.onclick=function(){histState="loading";renderHist();loadHistRest();};}
+    else{el.innerHTML='<li class="empty" style="display:block">No tests yet.</li>';}
+    return;
+  }
+  if(!filtered.length){
+    el.innerHTML='<li class="empty" style="display:block">No tests match these filters.</li>';
+    return;
+  }
+  el.innerHTML='<li class="h"><span>When</span><span>Download</span><span>Upload</span><span>Ping</span><span>Country</span><span>Provider</span><span>Browser</span><span>Device</span></li>'+
+    filtered.map((r,i)=>`<li data-i="${i}" style="--d:${Math.min(i,15)*45}ms" tabindex="0" role="button" title="${r.srv+(r.cls?" · "+dispVal(r.cls):"")}"><span data-label="When">${new Date(r.at).toLocaleString("en-US",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span><span data-label="Download" style="color:var(--dl)">${fmt(r.d)} Mbps</span><span data-label="Upload" style="color:var(--ul)">${fmt(r.u)} Mbps</span><span data-label="Ping">${fmtMs(r.p)} ms</span><span data-label="Country">${r.cc||"–"}</span><span data-label="Provider">${esc(ispName(r))}</span><span data-label="Browser">${dispVal(r.brw)||"–"}</span><span data-label="Device">${dispVal(r.dev)||"–"}</span></li>`).join("");
+  if(!histShown){histShown=true;el.classList.add("first");setTimeout(function(){el.classList.remove("first");},500);}
+}
+renderHist();
+function openHistDetails(i){
+  const r=filtered[i];if(!r)return;
+  const when=new Date(r.at).toLocaleString("en-US",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  const cell=(c,l,v)=>`<div style="--c:${c}"><span>${l}</span><b>${v}</b></div>`;
+  $("hgrid").innerHTML=
+    cell("var(--line)","Date and time",when)+
+    cell("var(--dl)","Download",fmt(r.d)+" Mbps")+
+    cell("var(--ul)","Upload",fmt(r.u)+" Mbps")+
+    cell("var(--png)","Ping",fmtMs(r.p)+" ms")+
+    cell("var(--png)","Jitter",r.jit?fmtMs(r.jit)+" ms":"–")+
+    cell("var(--line)","Server",esc(r.srv)||"–")+
+    cell("var(--line)","Classification",esc(dispVal(r.cls))||"–")+
+    cell("var(--line)","Country",r.cc||"–")+
+    cell("var(--line)","Provider",esc(ispName(r)))+
+    cell("var(--line)","Browser",esc(dispVal(r.brw))||"–")+
+    cell("var(--line)","Device",esc(dispVal(r.dev))||"–");
+  $("hwrap").hidden=false;$("hclose").focus();
+}
+function closeHistDetails(){$("hwrap").hidden=true}
+$("hclose").onclick=closeHistDetails;
+$("hwrap").addEventListener("click",e=>{if(e.target===$("hwrap"))closeHistDetails()});
+$("hist").addEventListener("click",e=>{const li=e.target.closest("li[data-i]");if(li)openHistDetails(+li.dataset.i)});
+$("hist").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const li=e.target.closest("li[data-i]");if(li){e.preventDefault();openHistDetails(+li.dataset.i)}}});
+["fperiod","fisp","fbrw","fdev"].forEach(function(id){
+  const sel=$(id);if(!sel)return;
+  sel.addEventListener("change",function(){
+    if(id==="fperiod")F.period=+sel.value||0;
+    else if(id==="fisp")F.isp=sel.value;
+    else if(id==="fbrw")F.brw=sel.value;
+    else if(id==="fdev")F.dev=sel.value;
+    applyFilters();
+  });
+});
+window.addEventListener("fb-ready",function(){fbReady=true;stopRestPoll();loadGlobal()});
+</script>
+<script src="/footer.js"></script>
+</body>
+</html>

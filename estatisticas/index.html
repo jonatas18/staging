@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Teste de Velocidade">
+<meta name="theme-color" content="#080d14">
+<link rel="apple-touch-icon" href="https://jonatasnapivosk.com.br/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://jonatasnapivosk.com.br/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Estatísticas — jonatasnapivosk.com.br</title>
+<meta name="description" content="Estatísticas gerais da plataforma: total de medições, médias de download, upload e ping, operadoras, países e evolução diária, tudo com dados reais.">
+<link rel="canonical" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
+<link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
+<link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/estatisticas/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-pa+IyB6ESP6aoIQAd8qgBEuTMphGXsA3dbBwGUGoLQk=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="/loading.css">
+<script src="/loading.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
+*{box-sizing:border-box}
+body{background:transparent;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+main{width:100%;max-width:860px;display:flex;flex-direction:column;gap:12px}
+a{color:var(--dl);text-decoration:none}
+a:hover{text-decoration:underline}
+header{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,#121d2b,#0d1520);box-shadow:0 1px 0 #ffffff0d inset,0 10px 30px -12px #000c}.logo{width:44px;height:44px;flex:none}
+h1{font-size:1.25rem;margin:0;letter-spacing:-.01em}
+header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
+.top .back{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.85rem}
+.top .back:hover{color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
+.panel h2{font-size:.95rem;margin:0 0 2px}
+.panel .sub{margin:0 0 12px;color:var(--muted);font-size:.78rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{padding:12px;border:1px solid var(--edge2);border-left:2px solid var(--c);border-radius:14px;background:linear-gradient(180deg,#121d2b,#0e1722);box-shadow:0 1px 0 #ffffff0a inset,0 8px 20px -14px #000}
+.stat span{color:var(--muted);font-size:.78rem}
+.stat b{display:block;font-size:1.4rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-weight:400;font-size:.85rem}
+.stat i{display:block;font-style:normal;color:var(--muted);font-size:.75rem;margin-top:2px}
+.hint{color:var(--muted);font-size:.72rem;margin:8px 0 0}
+.note{color:var(--muted);font-size:.75rem;line-height:1.4;margin:0;padding:0 4px}
+.note+.note{margin-top:8px}
+.foot{margin-top:6px;padding-top:14px;border-top:1px solid var(--edge2)}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.foot nav{align-items:flex-start}
+.fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
+.fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
+.foot a{color:var(--muted);font-size:.78rem;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.foot a:hover{color:var(--ink);border-bottom-color:#38bdf866}
+.foot .copy{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.72rem}
+.row{display:grid;grid-template-columns:minmax(84px,.9fr) 3fr;gap:10px;align-items:center;padding:6px 0}
+.row .nm{font-size:.85rem;line-height:1.2}
+.row .nm small{display:block;color:var(--muted);font-size:.7rem}
+.track{position:relative;height:26px;background:var(--panel2);border-radius:12px;overflow:hidden}
+.fill{height:100%;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#0f1722),var(--c));transition:width .45s ease}
+.val{position:absolute;left:8px;top:0;height:100%;display:flex;align-items:center;font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
+.empty{color:var(--muted);font-size:.85rem;text-align:center;padding:18px 8px}
+.loading{color:var(--muted);font-size:.85rem;text-align:center;padding:18px 8px}
+.evo{display:flex;gap:14px;align-items:flex-end;overflow-x:auto;padding:6px 2px 0;min-height:150px}
+.evo-day{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+.evo-bars{display:flex;gap:4px;align-items:flex-end;height:110px}
+.ebar{width:22px;border-radius:6px 6px 0 0;min-height:3px}
+.ebar.d{background:linear-gradient(180deg,var(--dl),#1d7fb8)}
+.evo-day span{color:var(--muted);font-size:.7rem;white-space:nowrap}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}h1{font-size:1.5rem}header h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}}
+@media (max-width:599px){
+  .row{grid-template-columns:minmax(70px,.8fr) 3fr;gap:8px}
+  .row .nm{font-size:.8rem}
+}
+@media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
+@media (prefers-reduced-motion:reduce){.fill,.step,.donut .slice{transition:none}.brmap path{transition:none}}
+
+/* filtros (mesclado do Observatório) */
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters select{flex:0 1 180px;min-height:44px;padding:8px 10px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:.9rem}
+.filters select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer}
+.btn:hover{border-color:var(--dl)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:default}
+.indice{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:.85rem}
+.indice span{color:var(--muted);font-size:.78rem}
+#obs-opsTitle{font-size:.9rem;margin:12px 0 2px}
+.donut-wrap{position:relative;width:220px;height:220px;margin:6px auto 4px}
+.donut{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:26}
+.donut .slice{transition:stroke-dasharray .45s ease,stroke-dashoffset .45s ease}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:0 34px}
+.donut-center b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+.donut-center span{color:var(--muted);font-size:.75rem}
+.donut-center small{color:var(--muted);font-size:.7rem}
+.legend{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.leg-row{display:flex;align-items:center;gap:8px;font-size:.85rem}
+.leg-dot{width:12px;height:12px;border-radius:4px;flex:none}
+.leg-row .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.leg-row .vl{font-weight:600;font-variant-numeric:tabular-nums}
+.leg-row .vl.best{color:var(--ok)}
+.leg-row small{color:var(--muted);font-size:.72rem;white-space:nowrap}
+.ebar.u{background:linear-gradient(180deg,var(--ul),#b45309)}
+.evo-leg{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.75rem;margin-top:8px}
+.evo-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.aviso{padding:14px;border:1px solid var(--edge2);border-left:2px solid var(--ul);border-radius:14px;background:linear-gradient(180deg,#121d2b,#0e1722);color:#c3cfdc;font-size:.88rem;line-height:1.5}
+.aviso b{color:var(--ink)}
+.regiao{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--edge2);border-radius:14px;background:linear-gradient(180deg,#121d2b,#0e1722)}
+.regiao b{font-size:.95rem}
+.regiao span{color:var(--muted);font-size:.78rem;font-variant-numeric:tabular-nums}
+.regiao .rv{font-size:1.15rem;color:var(--ink);font-weight:600}
+details.method{padding:14px}
+details.method summary{cursor:pointer;font-size:.95rem;font-weight:600}
+details.method summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+details.method h3{font-size:.85rem;margin:16px 0 4px}
+details.method p,details.method li{color:var(--muted);font-size:.8rem;line-height:1.5}
+details.method ul{margin:4px 0;padding-left:18px}
+.steps{display:flex;gap:5px;padding:5px;border:1px solid var(--edge);border-radius:14px;background:#0b121b}
+.step{flex:1;min-height:44px;padding:8px 6px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.85rem;text-align:center;cursor:pointer;transition:.2s}
+.btn{transition:transform .12s ease}
+.btn:active,.step:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.btn,.step{transition:none}.btn:active,.step:active{transform:none}}
+.step[aria-pressed=true]{color:var(--ink);border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.step:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;min-width:560px}
+#mapa-tabEstados tr.extra{display:none}
+#us-tabEstados tr.extra{display:none}
+@media (max-width:599px){#mapa-tabEstados.expandido tr.extra{display:block}}
+@media (max-width:599px){#us-tabEstados.expandido tr.extra{display:block}}
+@media (min-width:600px){#mapa-tabEstados.expandido tr.extra{display:table-row}}
+@media (min-width:600px){#us-tabEstados.expandido tr.extra{display:table-row}}
+th,td{text-align:right;padding:7px 6px;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:.72rem;font-weight:400;border-top:0}
+td.best{font-weight:700}
+.badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:.68rem;font-weight:400;border:1px solid var(--line);color:var(--muted);vertical-align:middle}
+.badge.warn{color:#fbbf24;border-color:#5a4a1f}
+.badge.lead{color:var(--ok);border-color:#1f5a46}
+/* mapa do Brasil */
+.brmap{width:100%;height:auto;display:block}
+.brmap path{fill:#1a2635;stroke:#0f1722;stroke-width:1.2;cursor:pointer;transition:fill .3s ease}
+.brmap path:hover{stroke:#38bdf8;stroke-width:2}
+.brmap path.sel{stroke:#38bdf8;stroke-width:2.5}
+.brmap path.sem{fill:#1a2635}
+.brmap path.insuf{fill:#2a3b4d}
+.usmap{width:100%;height:auto;display:block}
+.usmap path,.usmap circle{fill:#1a2635;stroke:#0f1722;stroke-width:1.2;cursor:pointer;transition:fill .3s ease}
+.usmap path:hover,.usmap circle:hover{stroke:#38bdf8;stroke-width:2}
+.usmap path.sel,.usmap circle.sel{stroke:#38bdf8;stroke-width:2.5}
+.usmap path.sem,.usmap circle.sem{fill:#1a2635}
+.usmap path.insuf,.usmap circle.insuf{fill:#2a3b4d}
+#mapaBR,#mapaUS{display:flex;flex-direction:column;gap:12px}
+#mapaBR[hidden],#mapaUS[hidden]{display:none}
+.maplabel{font-size:11px;font-weight:600;fill:#e6edf5;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#0f1722;stroke-width:3px;stroke-linejoin:round}
+.maplabel.dim{fill:#7d91a6}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:.75rem;margin-top:10px}
+.legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media (max-width:599px){
+  #mapa-tabEstados{min-width:0}
+  #us-tabEstados{min-width:0}
+  #mapa-tabEstados thead{display:none}
+  #us-tabEstados thead{display:none}
+  #mapa-tabEstados,#mapa-tabEstados tbody,#mapa-tabEstados tr,#mapa-tabEstados td{display:block;width:100%}
+  #us-tabEstados,#us-tabEstados tbody,#us-tabEstados tr,#us-tabEstados td{display:block;width:100%}
+  #mapa-tabEstados tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
+  #us-tabEstados tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
+  #mapa-tabEstados td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
+  #us-tabEstados td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
+  #mapa-tabEstados td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
+  #us-tabEstados td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
+  #mapa-tabEstados td[data-label="Estado"]{font-weight:600;text-align:left}
+  #us-tabEstados td[data-label="Estado"]{font-weight:600;text-align:left}
+  #mapa-tabEstados td[data-label="Estado"]::before{display:none}
+  #us-tabEstados td[data-label="Estado"]::before{display:none}
+}
+/* tablet (768-1024px): rolagem suave na evolucao, mapa legivel, tabela rola dentro do painel */
+@media (min-width:600px) and (max-width:1024px){
+  .evo{-webkit-overflow-scrolling:touch}
+  .filters select,.btn{min-height:48px}
+  #mapaSteps .step{min-height:48px}
+  #usSteps .step{min-height:48px}
+  #mapaPaisSteps .step{min-height:48px}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  #mapa-tabEstados{min-width:560px}
+  #us-tabEstados{min-width:560px}
+  .maplabel{font-size:12px}
+}
+/* barra de rolagem: ver /loading.css (compartilhado) */
+@media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:6px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
+.livetitle{display:inline-flex;align-items:center;gap:7px}
+.livedot{width:9px;height:9px;border-radius:50%;background:#ef4444;flex:0 0 auto;position:relative}
+.livedot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #ef4444;opacity:.6;animation:livepulse 1.6s ease-out infinite}
+@keyframes livepulse{0%{transform:scale(.6);opacity:.7}70%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.livedot::after{animation:none;opacity:0}}
+
+html{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
+</style>
+<link rel="stylesheet" href="/staging.css">
+</head>
+<body>
+<div class="staging-banner" role="note">AMBIENTE DE TESTE (staging)</div>
+<main>
+  <div class="top">
+    <a class="back" href="/">← Teste de velocidade</a>
+  </div>
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1722"/><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><path d="M32 42 42 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>
+    <div><h1>Estatísticas</h1><p><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Ao Vivo</span> · Estatísticas gerais da plataforma, com dados reais das medições</p></div>
+  </header>
+
+  <div class="aviso" id="avisoPais"><b>O que este painel representa.</b> Os números abaixo são as medições feitas por quem usou o teste de velocidade neste site. Eles descrevem os testes coletados aqui — não são uma amostra representativa do Brasil nem de toda a base de clientes de nenhuma operadora.</div>
+
+  <div class="grid" id="stats"></div>
+  <p class="note" id="periodLine"></p>
+
+  <section class="panel" aria-label="Filtros">
+    <div class="filters">
+      <select id="period" aria-label="Período de medição">
+        <option value="0">Todo o período</option>
+        <option value="7">Últimos 7 dias</option>
+        <option value="30">Últimos 30 dias</option>
+      </select>
+      <button class="btn" id="clearFilters" type="button">Limpar filtros</button>
+    </div>
+    <p class="hint">Os filtros atualizam todos os indicadores desta página. O país é escolhido no seletor Brasil / Estados Unidos, acima do mapa, e vale para a página inteira.</p>
+  </section>
+
+  <nav class="panel indice" aria-label="Nesta página">
+    <span>Nesta página:</span>
+    <a href="#panorama">Panorama</a>
+    <a href="#operadoras">Operadoras</a>
+    <a href="#mapa">Mapa</a>
+    <a href="#distribuicoes">Distribuições</a>
+    <a href="#metodologia">Metodologia</a>
+  </nav>
+
+  <!-- Observatório da Internet (mesclado do Observatório) -->
+<section class="panel" id="panorama" aria-live="polite">
+    <h2>Velocidade e latência</h2>
+    <p class="sub">Médias do país selecionado e os percentis do download no período</p>
+    <div class="grid" id="obs-desempenho"></div>
+  </section>
+
+<section class="panel" id="operadoras" aria-live="polite">
+    <h2>Operadoras</h2>
+    <p class="sub">Ranking de operadoras no período. O ranking completo está em <a href="/provedores/">Provedores</a>.</p>
+    <div class="steps" id="obsOpsSteps" role="group" aria-label="Métrica do ranking de operadoras">
+      <button class="step" data-m="d" aria-pressed="true">Download médio</button>
+      <button class="step" data-m="n" aria-pressed="false">Nº de testes</button>
+    </div>
+    <h3 id="obs-opsTitle"></h3>
+    <p class="sub" id="obs-opsSub"></p>
+    <div class="donut-wrap"><svg class="donut" id="obs-donut" viewBox="0 0 200 200" role="img" aria-label="Gráfico de rosca"></svg><div class="donut-center" id="obs-donutCenter"></div></div>
+    <div class="legend" id="obs-donutLegend"></div>
+    <p class="hint" id="obs-opsHint"></p>
+  </section>
+
+<section class="panel" aria-live="polite">
+    <h2>Evolução do desempenho</h2>
+    <p class="sub">Média diária de download e upload das medições do país selecionado no período</p>
+    <div class="evo" id="obs-evo"></div>
+    <div class="evo-leg"><span><i style="background:var(--dl)"></i>Download</span><span><i style="background:var(--ul)"></i>Upload</span></div>
+    <p class="hint" id="obs-evoHint"></p>
+  </section>
+
+
+  <!-- Mapa por estado: Brasil ou Estados Unidos -->
+  <div class="steps" id="mapaPaisSteps" role="group" aria-label="País">
+    <button class="step" data-c="BR" aria-pressed="true">Brasil</button>
+    <button class="step" data-c="US" aria-pressed="false">Estados Unidos</button>
+  </div>
+  <p class="hint" style="margin:0 4px">O país selecionado vale para a página inteira: todos os indicadores mostram só os testes desse país.</p>
+
+<div id="mapaBR">
+  <!-- Mapa de qualidade (mesclado do Mapa) -->
+  <div class="steps" id="mapaSteps" role="group" aria-label="Métrica do mapa">
+    <button class="step" data-m="d" aria-pressed="true">Download</button>
+    <button class="step" data-m="p" aria-pressed="false">Latência</button>
+  </div>
+
+<section class="panel" id="mapa" aria-live="polite">
+    <h2>Mapa do Brasil por estado</h2>
+    <p class="sub">Toque em um estado para ver o detalhe. A cor mostra a métrica selecionada; estados sem dados ou com poucos testes ficam em cinza.</p>
+    <div class="grid" id="mapa-stats"></div>
+    <div id="mapa-aviso"></div>
+    <svg class="brmap" viewBox="0 0 760 720" role="img" aria-label="Mapa do Brasil por estado">
+<path data-uf="AC" d="M7 230 L24 238 L66 247 L135 281 L127 287 L120 289 L115 295 L108 294 L105 299 L100 302 L83 299 L74 299 L67 301 L62 300 L62 278 L64 271 L51 281 L33 282 L34 278 L30 272 L14 271 L19 263 L13 254 L8 251 L4 243 L6 241 L0 237 L1 233 L5 232 L3 228 L7 230 Z"><title>AC</title></path>
+<path data-uf="AL" d="M704 260 L710 262 L687 291 L676 281 L653 269 L662 261 L677 270 L690 266 L693 262 L704 260 Z"><title>AL</title></path>
+<path data-uf="AP" d="M417 23 L425 58 L430 57 L434 64 L440 66 L440 75 L437 84 L431 86 L426 94 L416 99 L408 112 L407 117 L400 120 L394 117 L392 108 L385 100 L380 90 L382 85 L376 80 L376 74 L364 70 L360 65 L352 64 L349 52 L353 52 L357 56 L366 56 L369 53 L385 57 L392 51 L396 39 L408 23 L410 16 L417 23 Z"><title>AP</title></path>
+<path data-uf="AM" d="M122 60 L126 65 L126 76 L130 75 L140 83 L154 79 L154 85 L158 80 L161 80 L162 76 L168 73 L169 75 L175 69 L176 72 L181 67 L183 61 L194 56 L198 57 L206 61 L204 68 L211 79 L209 88 L216 103 L214 109 L210 111 L218 118 L221 123 L229 126 L226 123 L227 115 L233 106 L239 107 L243 114 L250 111 L248 107 L255 92 L276 92 L276 104 L286 118 L289 120 L292 118 L293 123 L303 129 L307 129 L315 135 L316 138 L327 135 L320 142 L287 217 L283 221 L290 233 L285 242 L287 247 L285 259 L227 260 L224 258 L219 261 L204 245 L189 244 L187 251 L184 251 L184 255 L180 258 L180 263 L167 263 L162 271 L160 268 L150 274 L147 271 L139 271 L137 275 L131 278 L66 247 L24 238 L3 228 L6 222 L16 217 L14 209 L19 202 L21 192 L38 181 L56 178 L61 173 L67 174 L69 178 L74 177 L84 118 L80 111 L80 107 L72 101 L72 87 L82 84 L85 86 L89 85 L86 78 L76 77 L76 66 L107 65 L106 61 L111 63 L120 56 L122 60 Z"><title>AM</title></path>
+<path data-uf="BA" d="M634 255 L635 258 L643 259 L645 263 L647 260 L649 263 L652 264 L662 288 L660 290 L661 295 L654 295 L653 299 L661 310 L670 308 L657 330 L640 342 L641 349 L639 351 L638 369 L642 390 L635 414 L637 424 L627 436 L617 429 L617 424 L610 418 L612 409 L616 409 L616 403 L618 403 L624 395 L617 389 L606 386 L597 388 L596 383 L588 376 L583 377 L563 368 L556 371 L550 368 L552 362 L544 360 L510 379 L512 373 L511 363 L513 362 L507 357 L507 345 L511 342 L506 343 L505 339 L509 336 L506 336 L506 329 L509 328 L505 325 L504 319 L508 317 L505 316 L506 312 L510 312 L503 310 L500 306 L508 294 L515 290 L519 284 L525 297 L531 299 L537 293 L545 293 L554 282 L551 273 L557 268 L561 271 L567 271 L570 275 L580 269 L587 268 L596 258 L601 258 L609 266 L607 272 L610 272 L615 270 L616 264 L622 264 L627 257 L634 255 Z"><title>BA</title></path>
+<path data-uf="CE" d="M621 150 L649 166 L671 186 L664 188 L655 207 L647 213 L646 222 L644 226 L648 232 L640 242 L627 232 L611 234 L614 223 L608 220 L604 209 L604 193 L598 187 L601 174 L598 172 L598 166 L595 159 L598 154 L597 151 L621 150 Z"><title>CE</title></path>
+<path data-uf="DF" d="M487 393 L470 393 L471 383 L485 383 L487 393 Z"><title>DF</title></path>
+<path data-uf="ES" d="M608 482 L603 490 L590 487 L590 482 L587 480 L587 473 L589 470 L596 470 L604 457 L602 447 L598 445 L604 444 L600 435 L602 432 L607 432 L605 429 L608 430 L611 427 L627 435 L627 453 L613 478 L608 482 Z"><title>ES</title></path>
+<path data-uf="GO" d="M435 326 L433 334 L450 342 L454 333 L457 336 L459 334 L464 338 L464 343 L466 339 L467 343 L472 340 L472 343 L478 343 L481 346 L482 339 L485 342 L498 337 L503 337 L504 334 L505 337 L509 336 L505 339 L506 344 L511 342 L507 345 L507 357 L513 362 L510 373 L506 373 L502 369 L502 375 L494 375 L496 380 L494 384 L497 390 L487 393 L485 383 L471 383 L470 393 L488 394 L485 402 L491 411 L483 419 L488 422 L486 426 L488 430 L476 439 L470 435 L458 435 L450 441 L447 438 L433 442 L428 450 L423 453 L423 457 L394 442 L385 441 L388 436 L382 435 L382 429 L379 421 L383 408 L390 402 L389 398 L397 390 L404 389 L410 375 L418 372 L423 357 L422 351 L427 343 L430 332 L435 326 Z"><title>GO</title></path>
+<path data-uf="MA" d="M493 263 L497 252 L501 251 L503 246 L500 243 L492 246 L482 235 L484 232 L479 230 L483 226 L486 213 L484 199 L477 194 L468 193 L461 196 L482 181 L491 168 L501 150 L499 147 L504 144 L503 139 L506 137 L508 131 L505 130 L509 128 L509 120 L512 117 L512 120 L514 117 L514 121 L517 118 L517 123 L519 120 L520 123 L522 121 L522 126 L524 122 L523 129 L528 122 L528 125 L533 123 L532 127 L536 127 L533 131 L537 129 L542 143 L547 141 L546 143 L548 145 L555 138 L557 141 L563 141 L576 147 L588 147 L586 156 L581 161 L575 161 L566 175 L570 193 L564 201 L565 209 L569 214 L568 220 L559 224 L553 221 L547 222 L535 234 L521 239 L511 262 L515 272 L512 287 L505 285 L500 277 L501 272 L497 271 L493 263 Z M530 122 L533 122 L530 122 Z M517 121 L518 118 L517 121 Z"><title>MA</title></path>
+<path data-uf="MT" d="M249 343 L254 335 L254 330 L260 325 L254 316 L254 311 L257 308 L256 302 L247 300 L227 300 L229 290 L226 285 L229 275 L226 268 L229 262 L227 260 L285 259 L287 247 L285 242 L290 233 L299 249 L300 259 L307 262 L315 271 L434 279 L427 294 L425 308 L427 327 L425 330 L429 335 L422 351 L423 357 L418 372 L410 375 L404 389 L397 390 L389 398 L390 403 L383 408 L379 416 L379 424 L382 430 L366 428 L371 423 L371 415 L364 422 L359 423 L355 420 L345 423 L327 414 L315 417 L310 424 L302 428 L297 421 L291 420 L285 414 L284 405 L286 397 L252 397 L251 383 L245 376 L251 376 L251 367 L247 359 L249 355 L243 350 L249 343 Z"><title>MT</title></path>
+<path data-uf="MS" d="M368 428 L382 430 L382 436 L388 436 L385 441 L392 442 L419 454 L421 458 L419 461 L420 468 L409 478 L409 483 L404 487 L404 491 L394 506 L372 521 L370 527 L366 530 L363 540 L360 541 L353 537 L341 540 L337 533 L336 515 L331 508 L325 508 L322 505 L313 509 L292 505 L295 484 L289 469 L295 466 L290 462 L298 448 L296 446 L300 434 L302 434 L296 421 L302 428 L310 424 L315 417 L327 414 L345 423 L355 420 L360 423 L364 422 L371 415 L371 423 L367 425 L368 428 Z"><title>MS</title></path>
+<path data-uf="MG" d="M544 360 L552 362 L550 368 L556 371 L563 368 L583 377 L588 376 L596 383 L597 388 L608 386 L623 392 L623 398 L616 403 L616 409 L612 409 L610 418 L618 427 L617 429 L605 429 L607 432 L602 432 L600 435 L604 444 L598 445 L602 447 L604 456 L596 470 L589 470 L587 472 L588 478 L585 484 L582 484 L578 496 L579 498 L565 505 L552 504 L522 515 L517 514 L515 519 L505 520 L503 516 L504 513 L498 509 L502 493 L499 491 L493 493 L489 483 L491 478 L488 475 L488 469 L485 466 L477 466 L477 469 L470 467 L470 469 L460 469 L458 474 L457 469 L453 472 L452 466 L446 465 L430 462 L420 468 L419 460 L433 442 L447 438 L450 441 L458 435 L470 435 L476 439 L488 430 L486 426 L488 422 L483 418 L491 411 L485 401 L488 393 L497 390 L494 384 L496 380 L494 375 L502 375 L502 369 L506 373 L511 372 L510 379 L538 362 L544 360 Z"><title>MG</title></path>
+<path data-uf="PA" d="M494 111 L494 113 L496 111 L498 114 L500 112 L499 115 L504 113 L504 117 L506 117 L508 114 L506 119 L510 116 L509 128 L505 130 L508 131 L506 137 L503 139 L504 144 L499 147 L501 150 L491 168 L482 181 L461 196 L468 197 L472 201 L469 203 L471 207 L467 211 L468 215 L464 216 L463 220 L453 225 L453 231 L450 236 L454 241 L453 248 L438 269 L434 279 L315 271 L307 262 L300 259 L299 249 L283 221 L287 217 L320 142 L327 135 L316 138 L315 135 L307 129 L303 129 L293 123 L292 118 L289 120 L284 116 L276 104 L276 75 L283 74 L283 70 L286 68 L292 70 L292 67 L301 66 L305 60 L309 60 L314 63 L320 61 L329 63 L330 60 L326 55 L329 51 L340 53 L348 50 L351 57 L352 64 L360 65 L364 70 L376 74 L376 80 L382 85 L380 90 L385 100 L392 108 L394 117 L400 120 L407 117 L408 112 L416 99 L426 94 L430 86 L435 84 L437 91 L444 90 L449 97 L458 101 L467 102 L466 106 L475 110 L480 107 L484 111 L485 108 L490 110 L490 112 L491 109 L492 112 L494 111 Z"><title>PA</title></path>
+<path data-uf="PB" d="M672 209 L673 211 L669 214 L667 221 L671 221 L672 223 L679 221 L681 226 L685 223 L684 216 L687 213 L694 217 L713 217 L716 237 L711 234 L704 235 L703 238 L686 241 L683 247 L676 250 L672 244 L669 244 L676 235 L672 231 L656 242 L652 242 L651 239 L647 240 L644 238 L648 232 L644 226 L646 222 L647 215 L649 214 L655 218 L662 212 L672 209 Z"><title>PB</title></path>
+<path data-uf="PR" d="M401 513 L415 516 L425 521 L439 520 L443 524 L446 530 L445 537 L453 546 L451 552 L464 552 L465 560 L470 558 L471 562 L474 563 L464 577 L453 577 L446 581 L439 577 L432 579 L428 577 L425 581 L416 583 L416 588 L413 590 L411 588 L404 588 L398 585 L373 582 L368 576 L367 570 L363 570 L363 568 L357 571 L354 569 L361 547 L359 542 L363 539 L366 530 L370 527 L372 521 L384 514 L398 516 L401 513 Z"><title>PR</title></path>
+<path data-uf="PE" d="M673 232 L676 235 L669 244 L672 244 L676 250 L683 247 L686 241 L703 238 L704 235 L711 234 L715 236 L715 245 L710 262 L696 261 L690 266 L677 270 L662 261 L653 269 L649 261 L646 263 L632 255 L623 260 L622 264 L616 264 L615 270 L610 272 L607 272 L609 266 L604 260 L596 258 L610 247 L611 242 L608 235 L611 234 L627 232 L638 242 L644 238 L647 240 L651 239 L652 242 L656 242 L667 233 L673 232 Z"><title>PE</title></path>
+<path data-uf="PI" d="M589 149 L598 153 L595 159 L598 166 L598 172 L601 174 L598 187 L604 193 L604 209 L608 220 L614 223 L611 234 L608 235 L611 242 L610 247 L596 258 L587 268 L580 269 L570 275 L567 271 L561 271 L557 268 L551 273 L554 282 L546 293 L537 293 L531 299 L525 297 L519 284 L515 287 L512 286 L515 272 L511 262 L521 240 L523 237 L535 234 L547 222 L553 221 L559 224 L568 220 L569 214 L565 209 L564 201 L570 193 L566 175 L575 161 L581 161 L588 153 L587 148 L589 149 Z"><title>PI</title></path>
+<path data-uf="RJ" d="M539 527 L535 528 L532 526 L533 522 L543 518 L545 516 L536 514 L533 510 L552 504 L565 505 L579 498 L578 496 L582 484 L587 480 L590 482 L590 487 L603 490 L601 494 L603 503 L585 513 L585 516 L587 517 L584 522 L565 521 L565 516 L561 518 L563 521 L561 522 L553 523 L556 523 L551 520 L544 523 L542 520 L536 523 L535 526 L539 527 Z M544 523 L546 525 L542 526 L544 523 Z M551 523 L548 523 L551 523 Z"><title>RJ</title></path>
+<path data-uf="RN" d="M673 188 L681 191 L695 190 L703 192 L708 198 L713 217 L694 217 L687 213 L684 216 L685 223 L681 226 L679 221 L672 223 L671 221 L667 221 L673 209 L662 212 L655 218 L647 214 L649 210 L655 206 L664 188 L671 186 L673 188 Z"><title>RN</title></path>
+<path data-uf="RS" d="M401 680 L397 685 L400 691 L390 708 L376 720 L374 717 L376 709 L379 708 L381 702 L388 704 L391 697 L390 690 L382 700 L376 699 L372 695 L370 689 L363 686 L355 678 L343 674 L336 666 L329 671 L328 665 L314 653 L309 652 L306 656 L299 654 L321 634 L331 620 L334 622 L333 618 L346 611 L350 605 L360 604 L368 598 L372 599 L377 597 L378 599 L383 597 L384 600 L399 600 L404 605 L408 604 L419 611 L427 621 L443 622 L444 625 L439 627 L439 634 L435 637 L444 638 L424 671 L400 691 L400 685 L404 685 L412 681 L412 678 L416 678 L417 670 L425 665 L425 657 L428 660 L427 654 L421 659 L415 651 L415 656 L418 658 L415 659 L415 665 L413 663 L412 671 L409 672 L409 674 L403 675 L401 682 L401 680 Z"><title>RS</title></path>
+<path data-uf="RO" d="M138 279 L131 278 L137 275 L139 271 L147 271 L150 274 L160 268 L162 271 L167 263 L180 262 L180 259 L184 255 L184 251 L187 251 L189 244 L203 244 L209 252 L212 252 L217 260 L221 261 L224 258 L229 262 L226 268 L229 275 L226 285 L229 290 L227 300 L256 302 L257 308 L254 311 L254 316 L260 325 L254 330 L249 345 L243 350 L237 346 L222 347 L216 339 L205 337 L198 330 L195 331 L186 327 L177 328 L170 320 L164 319 L163 313 L159 313 L158 305 L160 300 L156 291 L159 286 L157 276 L154 279 L150 277 L138 279 Z"><title>RO</title></path>
+<path data-uf="RR" d="M257 39 L256 48 L257 54 L261 55 L260 63 L269 72 L276 74 L276 92 L255 92 L248 107 L250 110 L246 113 L242 113 L236 106 L230 109 L226 121 L229 126 L221 123 L218 118 L210 111 L214 109 L216 103 L209 88 L210 77 L204 68 L206 61 L194 57 L193 52 L182 51 L183 46 L178 40 L179 32 L167 19 L172 22 L180 21 L183 26 L188 25 L188 23 L192 26 L193 24 L197 24 L202 31 L206 29 L205 23 L209 23 L211 20 L220 22 L227 19 L231 14 L237 14 L245 6 L242 1 L252 0 L256 5 L253 14 L262 17 L261 20 L264 24 L258 31 L257 39 Z"><title>RR</title></path>
+<path data-uf="SC" d="M370 587 L372 582 L378 582 L382 584 L388 583 L404 588 L411 588 L413 590 L416 588 L416 583 L425 581 L428 577 L432 579 L439 577 L446 581 L453 577 L463 576 L466 581 L462 590 L464 598 L466 598 L464 600 L464 612 L461 623 L444 638 L439 636 L436 637 L437 639 L436 636 L439 635 L439 627 L444 625 L443 622 L427 621 L419 611 L408 604 L404 605 L399 600 L384 600 L383 597 L378 599 L377 597 L375 599 L368 599 L371 594 L370 587 Z M467 603 L464 611 L465 604 L467 603 Z"><title>SC</title></path>
+<path data-uf="SP" d="M509 537 L508 540 L504 540 L494 545 L473 564 L474 563 L471 562 L470 558 L464 559 L464 552 L451 552 L453 546 L445 537 L444 525 L439 520 L425 521 L415 516 L400 513 L398 516 L382 514 L394 506 L404 491 L404 487 L409 483 L409 478 L428 463 L452 466 L452 472 L457 469 L458 474 L460 469 L470 469 L470 467 L477 469 L477 466 L484 466 L489 470 L488 475 L491 478 L489 483 L493 493 L499 491 L502 493 L498 509 L504 513 L503 516 L505 517 L505 520 L515 519 L517 514 L522 515 L533 511 L536 514 L545 516 L543 518 L533 521 L532 526 L535 528 L531 528 L522 533 L522 537 L509 537 Z M524 539 L521 538 L524 535 L525 539 L524 539 Z"><title>SP</title></path>
+<path data-uf="SE" d="M658 273 L676 281 L687 291 L678 295 L666 310 L658 307 L658 304 L653 298 L654 295 L661 295 L660 290 L662 288 L661 282 L658 280 L658 273 Z"><title>SE</title></path>
+<path data-uf="TO" d="M492 263 L497 271 L501 272 L500 277 L505 285 L515 287 L517 285 L515 290 L508 294 L500 306 L503 310 L510 312 L506 312 L505 316 L508 317 L504 319 L505 325 L509 328 L506 329 L506 336 L509 336 L505 337 L504 334 L503 337 L498 337 L485 342 L482 339 L481 346 L478 343 L472 343 L472 340 L467 343 L466 339 L464 343 L464 338 L459 334 L457 336 L454 333 L452 335 L450 342 L433 334 L436 326 L429 335 L427 334 L425 309 L427 294 L438 269 L451 252 L454 241 L450 236 L453 231 L453 225 L463 220 L466 215 L468 215 L467 211 L471 207 L469 203 L472 201 L468 197 L461 196 L465 193 L476 194 L484 199 L486 213 L483 226 L479 230 L484 232 L482 235 L492 246 L500 243 L503 245 L502 250 L497 252 L492 263 Z"><title>TO</title></path>
+<line x1="489" y1="389" x2="512" y2="382" stroke="#7d91a6" stroke-width="1" aria-hidden="true"/>
+<circle cx="489" cy="389" r="2.5" fill="#e6edf5" aria-hidden="true"/>
+<text class="maplabel" x="66" y="283">AC</text>
+<text class="maplabel" x="684" y="275">AL</text>
+<text class="maplabel" x="393" y="64">AP</text>
+<text class="maplabel" x="151" y="149">AM</text>
+<text class="maplabel" x="587" y="345">BA</text>
+<text class="maplabel" x="629" y="197">CE</text>
+<text class="maplabel" x="516" y="386">DF</text>
+<text class="maplabel" x="605" y="467">ES</text>
+<text class="maplabel" x="455" y="393">GO</text>
+<text class="maplabel" x="522" y="183">MA</text>
+<text class="maplabel" x="319" y="368">MT</text>
+<text class="maplabel" x="340" y="476">MS</text>
+<text class="maplabel" x="533" y="442">MG</text>
+<text class="maplabel" x="399" y="119">PA</text>
+<text class="maplabel" x="676" y="233">PB</text>
+<text class="maplabel" x="417" y="564">PR</text>
+<text class="maplabel" x="662" y="255">PE</text>
+<text class="maplabel" x="564" y="233">PI</text>
+<text class="maplabel" x="561" y="515">RJ</text>
+<text class="maplabel" x="680" y="211">RN</text>
+<text class="maplabel" x="380" y="658">RS</text>
+<text class="maplabel" x="198" y="309">RO</text>
+<text class="maplabel" x="230" y="48">RR</text>
+<text class="maplabel" x="424" y="605">SC</text>
+<text class="maplabel" x="482" y="522">SP</text>
+<text class="maplabel" x="665" y="298">SE</text>
+<text class="maplabel" x="474" y="293">TO</text>
+</svg>
+    <div class="legenda" id="mapa-legenda"></div>
+  </section>
+
+<section class="panel" aria-live="polite">
+    <h2 id="mapa-detTitulo">Detalhe do estado</h2>
+    <p class="sub" id="mapa-detSub">Toque em um estado no mapa ou na tabela.</p>
+    <div class="grid" id="mapa-detStats"></div>
+  </section>
+
+<section class="panel" aria-live="polite">
+    <h2>Todos os estados</h2>
+    <p class="sub">Velocidade e latência médias por estado. O mínimo para um estado ser considerado confiável é 10 testes.</p>
+    <div class="tw">
+      <table id="mapa-tabEstados">
+        <thead><tr><th>Estado</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
+        <tbody id="mapa-tbEstados"></tbody>
+      </table>
+    </div>
+    <button class="btn" id="mapa-verTodos" type="button" style="margin-top:12px" hidden>Ver todos os 27 estados</button>
+    <div id="mapa-tabState"></div>
+  </section>
+
+<section class="panel" aria-live="polite">
+    <h2>Regiões do Brasil</h2>
+    <p class="sub">Download médio por região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por estado está na seção acima.</p>
+    <div class="grid" id="obs-regioes"></div>
+  </section>
+</div>
+
+<div id="mapaUS" hidden>
+  <div class="steps" id="usSteps" role="group" aria-label="Métrica do mapa">
+    <button class="step" data-m="d" aria-pressed="true">Download</button>
+    <button class="step" data-m="p" aria-pressed="false">Latência</button>
+  </div>
+
+<section class="panel" aria-live="polite">
+    <h2>Mapa dos Estados Unidos por estado</h2>
+    <p class="sub">Toque em um estado para ver o detalhe. A cor mostra a métrica selecionada; estados sem dados ou com poucos testes ficam em cinza.</p>
+    <div class="grid" id="us-stats"></div>
+    <div id="us-aviso"></div>
+    <svg class="usmap" viewBox="0 0 959 593" role="img" aria-label="Mapa dos Estados Unidos por estado">
+<path data-uf="AK" d="m 15.8,572 h 2.4 l .7,.7 -1,1.2 -1.9,.2 -2.5,1.3 -3.7,-.1 2.2,-.9 .3,-1.1 2.5,-.3 z m 8.3,-1.7 1.3,.5 h .9 l .5,1.2 .3,-.6 .9,.2 1.1,1.5 0,.5 -4.2,1.9 -2.4,-.1 -1,-.5 -1.1,.7 -2,0 -1.1,-1.4 4.7,-.5 z m 5.4,-.1 1,.1 .7,.7 v 1 l -1.3,.1 -.9,-1.1 z m 2.5,.3 1.3,-.1 -.1,1 -1.1,.6 z m .3,2.2 3.4,-.1 .2,1.1 -1.3,.1 -.3,-.5 -.8,.6 -.4,-.6 -.9,-.2 z m 166.3,7.6 2.1,.1 -1,1.9 -1.1,-.1 -.4,-.8 .5,-1.3 m -1.1,-2.9 .6,-1.3 -.2,-2.3 2.4,-.5 4.5,4.4 1.3,3.4 1.9,1.6 .3,5.1 -1.4,0 -1.3,-2.3 -3.1,-2.4 h -.6 l 1.1,2.8 1.7,.2 .2,2.1 -.9,.1 -4.1,-4.4 -.1,-.9 1.9,-1 0,-1 -.5,-.8 -1.6,-.6 -1.7,-1.3 1.4,.1 .5,-.4 -.6,-.9 -.6,.5 z m -3.6,-9.1 1.3,.1 2.4,2.5 -.2,.8 -.8,-.1 -.1,1.8 .5,.5 0,1.5 -.8,.3 -.4,1.2 -.8,-.4 -.4,-2.2 1.1,-1.4 -2.1,-2.2 .1,-1.2 z m 1.5,-1.5 1.9,.2 2.5,.1 3.4,3.2 -.2,.5 -1.1,.6 -1.1,-.2 -.1,-.7 -1.2,-1.6 -.3,.7 1,1.3 -.2,1.2 -.8,-.1 -1.3,.2 -.1,-1.7 -2.6,-2.8 z m -12.7,-8.9 .9,-.4 h 1.6 l .7,-.5 4.1,2.2 .1,1.5 -.5,.5 h -.8 l -1.4,-.7 1.1,1.3 1.8,0 .5,2 -.9,0 -2.2,-1.5 -1.1,-.2 .6,1.3 .1,.9 .8,-.6 1.7,1.2 1.3,-.1 -.2,.8 1.9,4.3 0,3.4 .4,2.1 -.8,.3 -1.2,-2 -.5,-1.5 -1.6,-1.6 -.2,-2.7 -.6,-1.7 h -.7 l .3,1.1 0,.5 -1.4,1 .1,-3.3 -1.6,-1.6 -1.3,-2.3 -1.2,-1.2 z m 7.2,-2.3 1.1,1.8 2.4,-.1 1,2.1 -.6,.6 2,3.2 v 1.3 l -1.2,.8 v .7 l -2,1.9 -.5,-1.4 -.1,-1.3 .6,-.7 v -1.1 l -1.5,-1.9 -.5,-3.7 -.9,-1.5 z m -56.7,-18.3 -4,4.1 v 1.6 l 2.1,-.8 .8,-1.9 2.2,-2.4 z m -31.6,16.6 0,.6 1.8,1.2 .2,-1.4 .6,.9 3.5,.1 .7,-.6 .2,-1.8 -.5,-.7 -1.4,0 0,-.8 .4,-.6 v -.4 l -1.5,-.3 -3.3,3.6 z m -8.1,6.2 1.5,5.8 h 2.1 l 2.4,-2.5 .3,1.2 6.3,-4 .7,-1 -1,-1.1 v -.7 l .5,-1.3 -.9,-.1 -2,1 0,-1.2 -2.7,-.6 -2.4,.3 -.2,3.4 -.8,-2 -1.5,-.1 -1,.6 z m -2.2,8.2 .1,-.7 2.1,-1.3 .6,.3 1.3,.2 1.3,1.2 -2.2,-.2 -.4,-.6 -1,.6 z m -5.2,3.3 -1.1,.8 1.5,1.4 .8,-.7 -.1,-1.3 z m -6.3,-7.9 1.4,.1 .4,.6 -1.8,.1 z m -13.9,11.9 v .5 l .7,.1 -.1,-.6 z m -.4,-3.2 -1,1 v .5 l .7,1.1 1,-1 -.7,-.1 z m -2,-.8 -.3,1 -1.3,.1 -.4,.2 0,1.3 -.5,.9 .6,0 .7,-.9 .8,-.1 .9,-1 .2,-1.3 z m -4.4,-2 -.2,1.8 1.4,.8 1.2,-.6 0,-1 1.7,-.3 -.1,-.6 -.9,-.2 -.7,.6 -.9,-.5 z m -4.9,-.1 1,.7 -.3,1.2 -1.4,-1.1 z m -4.2,1.3 1.4,.1 -.7,.8 z m -3.5,3 1.8,1.1 -1.7,.1 z m -25.4,-31.2 1.2,.6 -.8,.6 z m -.7,-6.3 .4,1.2 .8,-1.2 z m 24.3,-19.3 1.5,-.1 .9,.4 1.1,-.5 1.3,-.1 1.6,.8 .8,1.9 -.1,.9 -1.2,2 -2.4,-.2 -2.1,-1.8 -1,-.4 -1.1,-2 z m -21.1,-14.4 .1,1.9 2,2 v .5 l -.8,-.2 -1.7,-.8 -.3,-1.1 -.3,-1.6 z m 18.3,-23.3 v 1.2 l 1.9,1.8 h 2.3 l .6,1.1 v 1.6 l 2.1,1.9 1.8,1.2 -.1,.7 -.7,1.1 -1.4,-1.2 -2.1,.1 -.8,-.8 -.9,-2.1 -1.5,-2.2 -2.6,-.1 -1,-.7 1,-2.1 z m 16.8,-4.5 1,0 .1,1.1 h -1 z m 16.2,19.7 .9,.1 0,1.2 -1.7,-.5 z m 127.8,77.7 -1.2,.4 -.1,1.1 h 1.2 z m -157.6,-4.5 -1.3,-.4 -4.1,.6 -2.8,1.4 -.1,1.9 1.9,.7 1.5,-.9 1.7,-.1 4.7,1.4 .1,-1.3 -1.6,-1.1 z m 2.1,2.3 -.4,-1.4 1.2,.2 .1,1.4 1.8,0 .4,-2.5 .3,2.4 2.5,-.1 3.2,-3.3 .8,.1 -.7,1.3 1.4,.9 4.2,-.2 2.6,-1.2 1.4,-.1 .3,1.5 .6,-.5 .4,-1.4 5.9,.2 1.9,-1.6 -1.3,-1.1 .6,-1.2 2.6,.2 -.2,-1.2 2.5,.2 .7,-1.1 1.1,.2 4.6,-1.9 .2,-1.7 5.6,-2.4 2,-1.9 1.2,-.6 1.3,.8 2.3,-.9 1.1,-1.9 .5,-1.3 1.7,-.9 1.5,-.7 .4,-1.4 -1.1,-1.7 -2.2,-.2 -.2,-1.3 .8,-1.6 1.4,-.2 1.3,-1.5 1.9,-.1 3.4,-3.2 .4,-1.4 1.5,-2.3 3.8,-4.1 2.5,-.9 1.9,-.9 2.1,.8 1.4,2.6 -1.5,0 -1.4,-1.5 -3,2 -1.7,.1 -.2,3.1 -3.1,4.9 .6,2 2.3,0 -.6,1 -1.4,.1 -2.4,1.8 0,.9 1.9,1 3.4,-.6 1.4,-1.7 1.4,.1 3,-1.7 .5,-2.3 1.6,-.1 6.3,.8 1,-1.1 1,-4.5 -1.6,1.1 .6,-2.2 -1.6,-1.4 .8,-1.5 .1,1.5 3.4,0 .7,-1 1.6,-.1 -.3,1.7 1.9,.1 -1.9,1.3 4.1,1.1 -3.5,.4 -1.3,1.2 .9,1.4 4.6,-1.7 2.3,1.7 .7,-.9 .6,1.4 4,2.3 h 2.9 l 3.9,-.5 4.3,1.1 2,1.9 4.5,.4 1.8,-1.5 .8,2.4 -1.8,.7 1.2,1.2 7.4,3.8 1.4,2.5 5.4,4.1 3.3,-2 -.6,-2.2 -3.5,-2 3.1,1.2 .5,-.7 .9,1.3 0,2.7 2.1,-.6 2.1,1.8 -2.5,-9.8 1.2,1.3 1.4,6 2.2,2.5 2.4,-.4 1.8,3.5 h .9 l .6,5.6 3.4,.5 1.6,2.2 1.8,1.1 .4,2.8 -1.8,2.6 2.9,1.6 1.2,-2.4 -.2,3.1 -.8,.9 1.4,1.7 .7,-2.4 -.2,-1.2 .8,.2 .6,2.3 -1,1.4 .6,2.6 .5,.4 .3,-1.6 .7,.6 -.3,2 1.2,.2 -.4,.9 1.7,-.1 0,-1 h -1 l .1,-1.7 -.8,-.6 1.7,-.3 .5,-.8 0,-1.6 .5,1.3 -.6,1.8 1.2,3.9 1.8,.1 2.2,-4.2 .1,-1.9 -1.3,-4 -.1,-1.2 .5,-1.2 -.7,-.7 -1.7,.1 -2.5,-2 -1.7,0 -2,-1.4 -1.5,0 -.5,-1.6 -1.4,-.3 -.2,-1.5 -1,-.5 .1,-1.7 -5.1,-7.4 -1.8,-1.5 v -1.2 l -4.3,-3.5 -.7,-1.1 -1.6,-2 -1.9,-.6 0,-2.2 -1.2,-1.3 -1.7,-.7 -2.1,1.3 -1.6,2.1 -.4,2.4 -1.5,.1 -2.5,2.7 -.8,-.3 v -2.5 l -2.4,-2.2 -2.3,-2 -.5,-2 -2.5,-1.3 .2,-2.2 -2.8,-.1 -.7,1.1 -1.2,0 -.7,-.7 -1.2,.8 -1.8,-1.2 0,-85.8 -6.9,-4.1 -1.8,-.5 -2.2,1.1 -2.2,.1 -2.3,-1.6 -4.3,-.6 -5.8,-3.6 -5.7,-.4 -2,.5 -.2,-1.8 -1.8,-.7 1.1,-1 -.2,-.9 -3.2,-1.1 h -2.4 l -.4,.4 -.9,-.6 .1,-2.6 -.8,-.9 -2.5,2.9 -.8,-.1 v -.8 l 1.7,-.8 v -.8 l -1.9,-2.4 -1.1,-.1 -4.5,3.1 h -3.9 l .4,-.9 -1.8,-.1 -5.2,3.4 -1.8,0 -.6,-.8 -2.7,1.5 -3.6,3.7 -2.8,2.7 -1.5,1.2  -2.6,.1 -2.2,-.4 -2.3,-1.3 v 0 l -2.8,3.9 -.1,2.4 2.6,2.4 2.1,4.5 .2,5.3 2.9,2 3.4,.4 .7,.8 -1.5,2.3 .7,2.7 -1.7,-2.6 v -2.4 l -1.5,-.3 .1,1.2 .7,2.1 2.9,3.7 h -1.4 l -2.2,1.1 -6.2,-2.5 -.1,-2 1.4,-1.3 0,-1.4 -2.1,-.5 -2.3,.2 -4.8,.2 1.5,2.3 -1.9,-1.8 -8.4,1.2 -.8,1.5 4.9,4.7 -.8,1.4 -.3,2 -.7,.8 -.1,1.9 4.4,3.6 4.1,.2 4.6,1.9 h 2 l .8,-.6 3.8,.1 .1,-.8 1.2,1.1 .1,2 -2.5,-.1 .1,3.3 .5,3.2 -2.9,2.7 -1.9,-.1 -2,-.8 -1,.1 -3.1,2.1 -1.7,.2 -1.4,-2.8 -3.1,0 -2.2,2 -.5,1.8 -3.3,1.8 -5.3,4.3 -.3,3.1 .7,2.2 1,1.2 1,-.4 .9,1 -.8,.6 -1.5,.9 1.1,1.5 -2.6,1.1 .8,2.2 1.7,2.3 .8,4.1 4,1.5 2.6,-.8 1.7,-1.1 .5,2.1 .3,4.4 -1.9,1.4 0,4.4 -.6,.9 h -1.7 l 1.7,1.2 2.1,-.1 .4,-1 4.6,-.6 2,2.6 1.3,-.7 1.3,5.1 1,.5 1,-.7 .1,-2.4 .9,-1 .7,1.1 .2,1.6 1.6,.4 4.7,-1.2 .2,1.2 -2,1.1 -1.6,1.7 -2.8,7 -4.3,2 -1.4,1.5 -.3,1.4 -1,-.6 -9.3,3.3 -1.8,4.1 -1.3,-.4 .5,-1.1 -1.5,-1.4 -3.5,-.2 -5.3,3.2 -2.2,1.3 -2.3,0 -.5,2.4 z"><title>AK</title></path>
+<path data-uf="AL" d="m 643,467.4 .4,-7.3 -.9,-1.2 -1.7,-.7 -2.5,-2.8 .5,-2.9 48.8,-5.1 -.7,-2.2 -1.5,-1.5 -.5,-1.4 .6,-6.3 -2.4,-5.7 .5,-2.6 .3,-3.7 2.2,-3.8 -.2,-1.1 -1.7,-1 v -3.2 l -1.8,-1.9 -2.9,-6.1 -12.9,-45.8 -45.7,4 1.3,2 -1.3,67 4.4,33.2 .9,-.5 1.3,.1 .6,.4 .8,-.1 2,-3.8 v -2.3 l 1.1,-1.1 1.4,.5 3.4,6.4 v .9 l -3.3,2.2 3.5,-.4 4.9,-1.6 z"><title>AL</title></path>
+<path data-uf="AR" d="m 584.2,367 .9,-2.2 1.2,.5 .7,-1 -.8,-.7 .3,-1.5 -1.1,-.9 .6,-1 -.1,-1.5 -1.1,-.1 .8,-.8 1.3,.8 .3,-1.4 -.4,-1.1 .1,-.7 2,.6 -.4,-1.5 1.6,-1.3 -.5,-.9 -1.1,.1 -.6,-.9 .9,-.9 1.6,-.2 .5,-.8 1.4,-.2 -.1,-.8 -.9,-.9 v -.5 h 1.5 l .4,-.7 -1.4,-1 -.1,-.6 -11.2,.8 2.8,-5.1 1.7,-1.5 v -2.2 l -1.6,-2.5 -39.8,2 -39.1,.7 4.1,24.4 -.7,39 2.6,2.3 2.8,-1.3 3.2,.8 .2,11.9 52.3,-1.3 1.2,-1.5 .5,-3 -1.5,-2.3 -.5,-2.2 .9,-.7 v -.8 l -1.7,-1.1 -.1,-.7 1.6,-.9 -1.2,-1.1 1.7,-7.1 3.4,-1.6 v -.8 l -1.1,-1.4 2.9,-5.4 h 1.9 l 1.5,-1.2 -.3,-5.2 3.1,-4.5 1.8,-.6 -.5,-3.1 z"><title>AR</title></path>
+<path data-uf="AZ" d="m 139.6,387.6 3,-2.2 .8,-2.4 -1,-1.6 -1.8,-.2 -1.1,-1.6 1.1,-6.9 1.6,-.3 2.4,-3.2 1.6,-7 2.4,-3.6 4.8,-1.7 1.3,-1.3 -.4,-1.9 -2.3,-2.5 -1.2,-5.8 -1.4,-1.8 -1.3,-3.4 .9,-2.1 1.4,-3 .5,-2.9 -.5,-4.9 1,-13.6 3.5,-.6 3.7,1.4 1.2,2.7 h 2 l 2.4,-2.9 3.4,-17.5 46.2,8.2 40,6 -17.4,124.1 -37.3,-5.4 -64.2,-37.5 .5,-2.9 2,-1.8 z"><title>AZ</title></path>
+<path data-uf="CA" d="m 69.4,365.6 3.4,5.2 -1.4,.1 -1.8,-1.9 z m 1.9,-9.8 1.8,4.1 2.6,1 .7,-.6 -1.3,-2.5 -2.6,-2.4 z m -19.9,-19 v 2.4 l 2,1.2 4.4,-.2 1,-1 -3.1,-.2 z m -5.9,.1 3.3,.5 1.4,2.2 h -3.8 z m 47.9,45.5 -1,-3 .2,-3 -.4,-7.9 -1.8,-4.8 -1.2,-1.4 -.6,-1.5 -7,-8.6 -3.6,.1 -2,-1.9 1.1,-1.8 -.7,-3.7 -2.2,-1.2 -3.9,-.6 -2.8,-1.3 -1.5,-1.9 -4.5,-6.6 -2.7,-2.2 -3.7,-.5 -3.1,-2.3 -4.7,-1.5 -2.8,-.3 -2.5,-2.5 .2,-2.8 .8,-4.8 1.8,-5.1 -1.4,-1.6 -4,-9.4 -2.7,-3.7 -.4,-3 -1.6,-2.3 .2,-2.5 -2,-5 -2.9,-2.7 .6,-7.1 2.4,-.8 1.8,-3.1 -.4,-3.2 -1,-.9 h -2.5 l -2.5,-3.3 -1.5,-3.5 v -7.5 l 1.2,-4.2 .2,-2.1 2.5,.2 -.1,1.6 -.8,.7 v 2.5 l 3.7,3.2 v -4.7 l -1.4,-3.4 .5,-1.1 -1,-1.7 2.8,-1.5 -1.9,-3 -1.4,.5 -1.5,3.8 .5,1.3 -.8,1 -.9,-.1 -5.4,-6.1 .7,-5.6 -1.1,-3.9 -6.5,-12.8 .8,-10.7 2.3,-3.6 .2,-6.4 -5.5,-11.1 .3,-5.2 6.9,-7.5 1.7,-2.4 -.1,-1.4 4,-9.2 .1,-8.4 .9,-2.5 66.1,18.6 -16.4,63.1 1.1,3.5 70.4,105 -.9,2.1 1.3,3.4 1.4,1.8 1.2,5.8 2.3,2.5 .4,1.9 -1.3,1.3 -4.8,1.7 -2.4,3.6 -1.6,7 -2.4,3.2 -1.6,.3 -1.1,6.9 1.1,1.6 1.8,.2 1,1.6 -.8,2.4 -3,2.2 -2.2,-.1 z"><title>CA</title></path>
+<path data-uf="CO" d="m 374.6,323.3 -16.5,-1 -51.7,-4.8 -52.6,-6.5 11.5,-88.3 44.9,5.7 37.5,3.4 33.1,2.4 -1.4,22.1 z"><title>CO</title></path>
+<path data-uf="CT" d="m 873.5,178.9 .4,-1.1 -3.2,-12.3 -.1,-.3 -14.9,3.4 v .7 l -.9,.3 -.5,-.7 -10.5,2.4 2.8,16.3 1.8,1.5 -3.5,3.4 1.7,2.2 5.4,-4.5 1.7,-1.3 h .8 l 2.4,-3.1 1.4,.1 2.9,-1.1 h 2.1 l 5.3,-2.7 2.8,-.9 1,-1 1.5,.5 z"><title>CT</title></path>
+<path data-uf="DC" d="m 803.5,252 -2.6,-1.8 -1,1.7 .5,.4 .4,.1 .6,.5 .3,.7 -.1,.5 .2,.5 z"><title>DC</title></path>
+<path data-uf="DE" d="m 822.2,226.6 -1.6,.3 -1.5,1.1 -1.2,2.1 7.6,27.1 10.9,-2.3 -2.2,-7.6 -1.1,.5 -3.3,-2.6 -.5,-1.7 -1.8,-1 -.2,-3.7 -2.1,-2.2 -1.1,-.8 -1.2,-1.1 -.4,-3.2 .3,-2.1 1,-2.2 z"><title>DE</title></path>
+<path data-uf="FL" d="m 751.7,445.1 -4,-.7 -1.7,-.9 -2.2,1.4 v 2.5 l 1.4,2.1 -.5,4.3 -2.1,.6 -1,-1.1 -.6,-3.2 -50.1,3.3 -3.3,-6 -48.8,5.1 -.5,2.9 2.5,2.8 1.7,.7 .9,1.2 -.4,7.3 -1.1,.6 .5,.4 1,-.3 .7,-.8 10.5,-2.7 9.2,-.5 8.1,1.9 8.5,5 2.4,.8 2.2,2 -.1,2.7 h 2.4 l 1.9,-1 2.5,.1 2,-.8 2.9,-2 3.1,-2.9 1.1,-.4 .6,.5 h 1.4 l .5,-.8 -.5,-1.2 -.6,-.6 .2,-.8 2,-1.1 5,-.4 .8,1 1,.1 2.3,1 3,1.8 1.2,1.7 1.1,1.2 2.8,1.4 v 2.4 l 2.8,1.9 1,.1 1.6,1.4 .7,1.6 1,.2 .8,2.1 .7,.6 1,-1.1 2.9,.1 .5,1.4 1.1,.9 v 1.3 l 2.9,2.2 .2,9.6 -1.8,5.8 1,1.2 -.2,3.4 -.8,1.4 .7,1.2 2.3,2.3 .3,1.5 .8,1 -.4,-1.9 1.3,-.6 .8,-3.6 -3,-1.2 .1,-.6 2.6,-.4 .9,2.6 1.1,.6 .1,-2 1.1,.3 .6,.8 -.1,.7 -2.9,4.2 -.2,1.1 -1.7,1.9 v 1.1 l 3.7,3.8 5.3,7.9 1.8,2.1 v 1.8 l 2.8,4.6 2.3,.6 .7,-1.2 -2.1,.3 -3,-4.5 .2,-1.4 1.5,-.8 v -1.5 l -.6,-1.3 .9,-.9 .4,.9 .7,.5 v 4 l -1.2,-.6 -.8,.9 1.4,1.6 1,2.6 1.2,-.6 2.3,1.2 2.1,2.2 1.6,5.1 3.1,4.8 .8,-1.3 2.8,-.5 3.2,1.3 .3,1.7 3.3,3.8 .1,1.1 2.2,2.7 -.7,.5 v 2.7 l 2.7,1.4 h 1.5 l 2.7,-1.8 1.5,.3 1.1,.4 2.3,-1.7 .2,-.7 1.2,.3 2.4,-1.7 1.3,-2.3 -.7,-3.2 -.2,-1.3 1.1,-4 .6,-.2 .6,1.6 .8,-1.8 -.8,-7.2 -.4,-10.5 -1,-6.8 -.7,-1.7 -6.6,-11.1 -5.2,-9.1 -2.2,-3.3 -1.3,-3.6 -.2,-3.4 .9,-.3 v -.9 l -1.1,-2.2 -4,-4 -7.6,-9.7 -5.7,-10.4 -4.3,-10.7 -.6,-3.7 -1.2,-1 -.5,-3.8 z m 9.2,134.5 1.7,-.1 -.7,-1 z m 7.3,-1.1 v -.7 l 1.6,-.2 3.7,-3.3 1.5,-.6 2.4,-.9 .3,1.3 1.7,.8 -2.6,1.2 h -2.4 l -3.9,2.5 z m 17.2,-7.6 -3,1.4 -1,1.3 1.1,.1 z m 3.8,-2.9 -1.1,.3 -1.4,2 1.1,-.2 1.5,-1.6 z m 8.3,-15.7 -1.7,5.6 -.8,1 -1,2.6 -1.2,1.6 -.7,1.7 -1.9,2.2 v .9 l 2.7,-2.8 2.4,-3.5 .6,-2 2.1,-4.9 z"><title>FL</title></path>
+<path data-uf="GA" d="m 761.8,414.1 v 1.4 l -4.2,6.2 -1.2,.2 1.5,.5 v 2 l -.9,1.1 -.6,6 -2.3,6.2 .5,2 .7,5.1 -3.6,.3 -4,-.7 -1.7,-.9 -2.2,1.4 v 2.5 l 1.4,2.1 -.5,4.3 -2.1,.6 -1,-1.1 -.6,-3.2 -50.1,3.3 -3.3,-6 -.7,-2.2 -1.5,-1.5 -.5,-1.4 .6,-6.3 -2.4,-5.7 .5,-2.6 .3,-3.7 2.2,-3.8 -.2,-1.1 -1.7,-1 v -3.2 l -1.8,-1.9 -2.9,-6.1 -12.9,-45.8 22.9,-2.9 21.4,-3 -.1,1.9 -1.9,1 -1.4,3.2 .2,1.3 6.1,3.8 2.6,-.3 3.1,4 .4,1.7 4.2,5.1 2.6,1.7 1.4,.2 2.2,1.6 1.1,2.2 2,1.6 1.8,.5 2.7,2.7 .1,1.4 2.6,2.8 5,2.3 3.6,6.7 .3,2.7 3.9,2.1 2.5,4.8 .8,3.1 4.2,.4 z"><title>GA</title></path>
+<path data-uf="HI" d="m 317,553.7 -.2,3.2 1.7,1.9 .1,1.2 -4.8,4.5 -.1,1.2 1.9,3.2 1.7,4.2 v 2.6 l -.5,1.2 .1,3.4 4.1,2.1 1.1,1.1 1.2,-1.1 2.1,-3.6 4.5,-2.9 3.3,-.5 2.5,-1 1.7,-1.2 3.2,-3.5 -2.8,-1.1 -1.4,-1.4 .1,-1.7 -.5,-.6 h -2 l .2,-2.5 -.7,-1.2 -2.6,-2.3 -4.5,-1.9 -2.8,-.2 -3.3,-2.7 -1.2,-.6 z m -15.3,-17 -1.1,1.5 -.1,1.7 2.7,2.4 1.9,.5 .6,1 .4,3 3.6,.2 5.3,-2.6 -.1,-2.5 -1.4,-.5 -3.5,-2.6 -1.8,-.3 -2.9,1.3 -1.5,-2.7 z m -1.5,11.5 .9,-1.4 2.5,-.3 .6,1.8 z m -7,-8.7 1.7,4 3.1,-.6 .3,-2 -1.4,-1.5 z m -4.1,-6.7 -1.1,2.4 h 5 l 4.8,1.6 2.5,-1.6 .2,-1.5 -4.8,.2 z m -16,-10.6 -1.9,2.1 -2.9,.6 .8,2.2 2.2,2.8 .1,1 2.1,-.3 2.3,.1 1.7,1.2 3.5,-.8 v -.7 l -1,-.8 -.5,-2.1 -.8,-.3 -.5,1 -1.2,-1.3 .2,-1.4 -1.8,-3.3 -1.1,-.7 z m -31.8,-12.4 -4.2,2.9 .2,2.3 2.4,1.2 1.9,1.3 2.7,.4 2.6,-2.2 -.2,-1.9 .8,-1.7 v -1.4 l -1,-.9 z m -10.8,4.8 -.3,1.2 -1.9,.9 -.6,1.8 1,.8 1.1,-1.5 1.9,-.6 .4,-2.6 z"><title>HI</title></path>
+<path data-uf="IA" d="m 556.9,183 2.1,1.6 .6,1.1 -1.6,3.3 -.1,2.5 2,5.5 2.7,1.5 3.3,.7 1.3,2.8 -.5,.6 2.5,1.3 1.7,1.7 -.2,1.6 .9,1.1 h 1.2 l 2.8,3.5 .1,2.6 -1.3,3.2 -1.1,1.3 -.1,2.4 -1.7,2.2 -4.2,1.8 h -2.4 l -3,.8 -1,4 1.1,1.6 1,.3 .9,1.4 -.1,3.5 -.5,.5 -1.7,2.4 v 2.4 l -1,1.2 -.9,.3 -1.8,.6 -1,1.5 .7,.9 -.1,2.3 -.7,.7 -1.5,-.8 -1.1,-1.1 -.6,-1.6 -1.7,-1.3 -14.3,.8 -27.2,1.2 -25.9,-.1 -1.8,-4.4 .7,-2.2 -.8,-3.3 .2,-2.9 -1.3,-.7 -.4,-6.1 -2.8,-5 -.2,-3.7 -2.2,-4.3 -1.3,-3.7 v -1.4 l -.6,-1.7 v -2.3 l -.5,-.9 -.7,-1.7 -.3,-1.3 -1.3,-1.2 1,-4.3 1.7,-5.1 -.7,-2 -1.3,-.4 -.4,-1.6 1,-.5 .1,-1.1 -1.3,-1.5 .1,-1.6 2.2,.1 h 28.2 l 36.3,-.9 18.6,-.7 z"><title>IA</title></path>
+<path data-uf="ID" d="m 165.3,183.1 -24.4,-5.4 8.5,-37.3 2.9,-5.8 .4,-2.1 .8,-.9 -.9,-2 -2.9,-1.2 .2,-4.2 4,-5.8 2.5,-.8 1.6,-2.3 -.1,-1.6 1.8,-1.6 3.2,-5.5 4.2,-4.8 -.5,-3.2 -3.5,-3.1 -1.6,-3.6 1.1,-4.3 -.7,-4 12.7,-56.1 14.2,3 -4.8,22 3.7,7.4 -1.6,4.8 3.6,4.8 1.9,.7 3.9,8.3 v 2.1 l 2.3,3 h .9 l 1.4,2.1 h 3.2 v 1.6 l -7.1,17 -.5,4.1 1.4,.5 1.6,2.6 2.8,-1.4 3.6,-2.4 1.9,1.9 .5,2.5 -.5,3.2 2.5,9.7 2.6,3.5 2.3,1.4 .4,3 v 4.1 l 2.3,2.3 1.6,-2.3 6.9,1.6 2.1,-1.2 9,1.7 2.8,-3.3 1.8,-.6 1.2,1.8 1.6,4.1 .9,.1 -8.5,54.8 -47.9,-8.2 z"><title>ID</title></path>
+<path data-uf="IL" d="m 623.5,265.9 -1,5.2 v 2 l 2.4,3.5 v .7 l -.3,.9 .9,1.9 -.3,2.4 -1.6,1.8 -1.3,4.2 -3.8,5.3 -.1,7 h -1 l .9,1.9 v .9 l -2.2,2.7 .1,1.1 1.5,2.2 -.1,.9 -3.7,.6 -.6,1.2 -1.2,-.6 -1,.5 -.4,3.3 1.7,1.8 -.4,2.4 -1.5,.3 -6.9,-3 -4,3.7 .3,1.8 h -2.8 l -1.4,-1.5 -1.8,-3.8 v -1.9 l .8,-.6 .1,-1.3 -1.7,-1.9 -.9,-2.5 -2.7,-4.1 -4.8,-1.3 -7.4,-7.1 -.4,-2.4 2.8,-7.6 -.4,-1.9 1.2,-1.1 v -1.3 l -2.8,-1.5 -3,-.7 -3.4,1.2 -1.3,-2.3 .6,-1.9 -.7,-2.4 -8.6,-8.4 -2.2,-1.5 -2.5,-5.9 -1.2,-5.4 1.4,-3.7 .7,-.7 .1,-2.3 -.7,-.9 1,-1.5 1.8,-.6 .9,-.3 1,-1.2 v -2.4 l 1.7,-2.4 .5,-.5 .1,-3.5 -.9,-1.4 -1,-.3 -1.1,-1.6 1,-4 3,-.8 h 2.4 l 4.2,-1.8 1.7,-2.2 .1,-2.4 1.1,-1.3 1.3,-3.2 -.1,-2.6 -2.8,-3.5 h -1.2 l -.9,-1.1 .2,-1.6 -1.7,-1.7 -2.5,-1.3 .5,-.6 45.9,-2.8 .1,4.6 3.4,4.6 1.2,4.1 1.6,3.2 z"><title>IL</title></path>
+<path data-uf="IN" d="m 629.2,214.8 -5.1,2.3 -4.7,-1.4 4.1,50.2 -1,5.2 v 2 l 2.4,3.5 v .7 l -.3,.9 .9,1.9 -.3,2.4 -1.6,1.8 -1.3,4.2 -3.8,5.3 -.1,7 h -1 l .9,1.9 1.1,.8 .6,-1 -.7,-1.7 4.6,-.5 .2,1.2 1.1,.2 .4,-.9 -.6,-1.3 .3,-.8 1.3,.8 1.7,-.4 1.7,.6 3.4,2.1 1.8,-2.8 3.5,-2.2 3,3.3 1.6,-2.1 .3,-2.7 3.8,-2.3 .2,1.3 1.9,1.2 3,-.2 1.2,-.7 .1,-3.4 2.5,-3.7 4.6,-4.4 -.1,-1.7 1.2,-3.8 2.2,1 6.7,-4.5 -.4,-1.7 -1.5,-2.1 1,-1.9 -6.6,-57.2 -.1,-1.4 -32.4,3.4 z"><title>IN</title></path>
+<path data-uf="KS" d="m 459.1,259.5 -43.7,-1.2 -36,-2 -4.8,67 67.7,2.9 62,.1 -.5,-48.1 -3.2,-.7 -2.6,-4.7 -2.5,-2.5 .5,-2.3 2.7,-2.6 .1,-1.2 -1.5,-2.1 -.9,1 -2,-.6 -2.9,-3 z"><title>KS</title></path>
+<path data-uf="KY" d="m 692.1,322.5 -20.5,1.4 -5.2,.8 -17.4,1 -2.6,.8 -22.6,2 -.7,-.6 h -3.7 l 1.2,3.2 -.6,.9 -23.3,1.5 1,-2.7 1.4,.9 .7,-.4 1.2,-4.1 -1,-1 1,-2 .2,-.9 -1.3,-.8 -.3,-1.8 4,-3.7 6.9,3 1.5,-.3 .4,-2.4 -1.7,-1.8 .4,-3.3 1,-.5 1.2,.6 .6,-1.2 3.7,-.6 .1,-.9 -1.5,-2.2 -.1,-1.1 2.2,-2.7 0,-.9 1.1,.8 .6,-1 -.7,-1.7 4.6,-.5 .2,1.2 1.1,.2 .4,-.9 -.6,-1.3 .3,-.8 1.3,.8 1.7,-.4 1.7,.6 3.4,2.1 1.8,-2.8 3.5,-2.2 3,3.3 1.6,-2.1 .3,-2.7 3.8,-2.3 .2,1.3 1.9,1.2 3,-.2 1.2,-.7 .1,-3.4 2.5,-3.7 4.6,-4.4 -.1,-1.7 1.2,-3.8 2.2,1 6.7,-4.5 -.4,-1.7 -1.5,-2.1 1,-1.9 1.3,.5 2.2,.1 1.9,-.8 2.9,1.2 2.2,3.4 v 1 l 4.1,.7 2.3,-.2 1.9,2.1 2.2,.2 v -1 l 1.9,-.8 3,.8 1.2,.8 1.3,-.7 h .9 l .6,-1.7 3.4,-1.8 .5,.8 .8,2.9 3.5,1.4 1.2,2.1 -.1,1.1 .6,1 -.6,3.6 1.9,1.6 .8,1.1 1,.6 -.1,.9 4.4,5.6 h 1.4 l 1.5,1.8 1.2,.3 1.4,-.1 -4.9,6.6 -2.9,1 -3,3 -.4,2.2 -2.1,1.3 -.1,1.7 -1.4,1.4 -1.8,.5 -.5,1.9 -1,.4 -6.9,4.2 z m -98,11.3 -.7,-.7 .2,-1 h 1.1 l .7,.7 -.3,1 z"><title>KY</title></path>
+<path data-uf="LA" d="m 602.5,472.8 -1.2,-1.8 .3,-1.3 -4.8,-6.8 .9,-4.6 1,-1.4 .1,-1.4 -36,2 1.7,-11.9 2.4,-4.8 6,-8.4 -1.8,-2.5 h 2 v -3.3 l -2.4,-2.5 .5,-1.7 -1.2,-1 -1.6,-7.1 .6,-1.4 -52.3,1.3 .5,19.9 .7,3.4 2.6,2.8 .7,5.4 3.8,4.6 .8,4.3 h 1 l -.1,7.3 -3.3,6.4 1.3,2.3 -1.3,1.5 .7,3 -.1,4.3 -2.2,3.5 -.1,.8 -1.7,1.2 1,1.8 1.2,1.1 1.6,-1.3 5.3,-.9 6.1,-.1 9.6,3.8 8,1 1.5,-1.4 1.8,-.2 4.8,2.2 1.6,-.4 1.1,-1.5 -4.2,-1.8 -2.2,1 -1.1,-.2 -1.4,-2 3.3,-2.2 1.6,-.1 v 1.7 l 1.5,-.1 3.4,-.3 .4,2.3 1.1,.4 .6,1.9 4.8,1 1.7,1.6 v .7 h -1.2 l -1.5,1.7 1.7,1.2 5.4,1 2.7,2.8 4.4,-1 -3.7,.2 -.1,-.6 2.8,-.7 .2,-1.8 1.2,-.3 v -1.4 l 1.1,.1 v 1.6 l 2.5,.1 .8,-1.9 .9,.3 .2,2.5 1.2,.2 -1.8,2 2.6,-.9 2,-1.1 2.9,-3.3 h -.7 l -1.3,1.2 -.4,-.1 -.5,-.8 .9,-1.2 v -2.3 l 1.1,-.8 .7,.7 1,-.8 1,-.1 .6,1.3 -.6,1.9 h 2.4 l 5.1,1.7 .5,1.3 1.6,1.4 2.8,.1 1.3,.7 1.8,-1 .9,-1.7 v -1.7 h -1.4 l -1.2,-1.4 -1.1,-1.1 -3.2,-.9 -2.6,.2 -4.2,-2.4 v -2.3 l 1.3,-1 2.4,.6 -3.1,-1.6 .2,-.8 h 3.6 l 2.6,-3.5 -2.6,-1.8 .8,-1.5 -1.2,-.8 h -.8 l -2,2.1 v 2.1 l -.6,.7 -1.1,-.1 -1.6,-1.4 h -1.3 v -1.5 l .6,-.7 .8,.7 1.7,-1.6 .7,-1.6 .8,-.3 z m -10.3,-2.7 1.9,1 .8,1.1 2.5,.1 1.5,.8 .2,1.4 -.4,.6 -.9,-1.5 -1.4,1.2 -.9,1.4 -2.8,.8 -1.6,.1 -3.7,-1 .1,-1.7 2,-2 1.1,-2.4 z m -4.7,1.2 v 1.1 l -1.8,2 h -1.2 v -2.2 l 1.6,-1.5 z"><title>LA</title></path>
+<path data-uf="MA" d="m 899.9,174.2 h 3.4 l .9,-.6 .1,-1.3 -1.9,-1.8 .4,1 -1.5,1.5 h -2.3 l .1,.8 z m -9,1.8 -1.2,-.6 1,-.8 .6,-2.1 1.2,-1 .8,-.2 .6,.9 1.1,.2 .6,-.6 .5,1.9 -1.3,.3 -2.8,.7 z m -34.9,-23.4 18.4,-3.8 1,-1.5 .3,-1.7 1.9,-.6 .5,-1.1 1.7,-1.1 1.3,.3 1.7,3.3 1,.4 1.1,-1.3 .8,1.3 v 1.1 l -3,2.4 .2,.8 -.9,1 .4,.8 -1.3,.3 .9,1.2 -.8,.7 .6,1 .9,-.2 .3,-.8 1.1,.6 h 1.8 l 2.5,2.6 .2,2.6 1.8,.1 .8,1.1 .6,2 1,.7 h 1.9 l 1.9,-.1 .8,-.9 1.6,-1.2 1.1,-.3 -1.2,-2.1 -.3,.9 -1.5,-3.6 h -.8 l -.4,.9 -1.2,-1 1.3,-1.1 1.8,.4 2.3,2.1 1.3,2.7 1.2,3.3 -1,2.8 v -1.8 l -.7,-1 -3.5,2.3 -.9,-.3 -1.6,1 -.1,1.2 -2.2,1.2 -2,2.1 -2,1.9 h -1.2 l 3.3,-3.3 .5,-1.9 -.5,-.6 -.3,-1.3 -.9,-.1 -.1,1.3 -1,1.2 h -1.2 l -.3,1.1 .4,1.2 -1.2,1.1 -1.1,-.2 -.4,1 -1.4,-3 -1.3,-1.1 -2.6,-1.3 -.6,-2.2 h -.8 l -.7,-2.6 -6.5,2 -.1,-.3 -14.9,3.4 v .7 l -.9,.3 -.5,-.7 -10.5,2.4 -.7,-1 .5,-15 z"><title>MA</title></path>
+<path data-uf="MD" d="m 822.9,269.3 0,-1.7 h -.8 l 0,1.8 z m 11.8,-3.9 1.2,-2.2 .1,-2.5 -.6,-.6 -.7,.9 -.2,2.1 -.8,1.4 -.3,1.1 -4.6,1.6 -.7,.8 -1.3,.2 -.4,.9 -1.3,.6 -.3,-2.5 .4,-.7 -.8,-.5 .2,-1.5 -1.6,1 v -2 l 1.2,-.3 -1.9,-.4 -.7,-.8 .4,-1.3 -.8,-.6 -.7,1.6 .5,.8 -.7,.6 -1.1,.5 -2,-1 -.2,-1.2 -1,-1.1 -1.4,-1.7 1.5,-.8 -1,-.6 v -.9 l .6,-1 1.7,-.3 -1.4,-.6 -.1,-.7 -1.3,-.1 -.4,1.1 -.6,.3 .1,-3.4 1,-1 .8,.7 .1,-1.6 -1,-.9 -.9,1.1 -1,1.4 -.6,-1 .2,-2.4 .9,-1 .9,.9 1.2,-.7 -.4,-1.7 -1,1 -.9,-2.1 -.2,-1.7 1.1,-2.4 1.1,-1.4 1.4,-.2 -.5,-.8 .5,-.6 -.3,-.7 .2,-2.1 -1.5,.4 -.8,1.1 1,1.3 -2.6,3.6 -.9,-.4 -.7,.9 -.6,2.2 -1.8,.5 1.3,.6 1.3,1.3 -.2,.7 .9,1.2 -1.1,1 .5,.3 -.5,1.3 v 2.1 l -.5,1.3 .9,1.1 .7,3.4 1.3,1.4 1.6,1.4 .4,2.8 1.6,2 .4,1.4 v 1 h -.7 l -1.5,-1.2 -.4,.2 -1.2,-.2 -1.7,-1.4 -1.4,-.3 -1,.5 -1.2,-.3 -.4,.2 -1.7,-.8 -1,-1 -1,-1.3 -.6,-.2 -.8,.7 -1.6,1.3 -1.1,-.8 -.4,-2.3 .8,-2.1 -.3,-.5 .3,-.4 -.7,-1 1,-.1 1,-.9 .4,-1.8 1.7,-2.6 -2.6,-1.8 -1,1.7 -.6,-.6 h -1 l -.6,-.1 -.4,-.4 .1,-.5 -1.7,-.6 -.8,.3 -1.2,-.1 -.7,-.7 -.5,-.2 -.2,-.7 .6,-.8 v -.9 l -1.2,-.2 -1,-.9 -.9,.1 -1.6,-.3 -.9,-.4 .2,-1.6 -1,-.5 -.2,-.7 h -.7 l -.8,-1.2 .2,-1 -2.6,.4 -2.2,-1.6 -1.4,.3 -.9,1.4 h -1.3 l -1.7,2.9 -3.3,.4 -1.9,-1 -2.6,3.8 -2.2,-.3 -3.1,3.9 -.9,1.6 -1.8,1.6 -1.7,-11.4 60.5,-11.8 7.6,27.1 10.9,-2.3 0,5.3 -.1,3.1 -1,1.8 z m -13.4,-1.8 -1.3,.9 .8,1.8 1.7,.8 -.4,-1.6 z"><title>MD</title></path>
+<path data-uf="ME" d="m 875,128.7 .6,4 3.2,2 .8,2.2 2.3,1.4 1.4,-.3 1,-3 -.8,-2.9 1.6,-.9 .5,-2.8 -.6,-1.3 3.3,-1.9 -2.2,-2.3 .9,-2.4 1.4,-2.2 .5,3.2 1.6,-2 1.3,.9 1.2,-.8 v -1.7 l 3.2,-1.3 .3,-2.9 2.5,-.2 2.7,-3.7 v -.7 l -.9,-.5 -.1,-3.3 .6,-1.1 .2,1.6 1,-.5 -.2,-3.2 -.9,.3 -.1,1.2 -1.2,-1.4 .9,-1.4 .6,.1 1.1,-.4 .5,2.8 2,-.3 2.9,.7 v -1 l -1.1,-1.2 1.3,.1 .1,-2.3 .6,.8 .3,1.9 2.1,1.5 .2,-1 .9,-.2 -.3,-.8 .8,-.6 -.1,-1.6 -1.6,-.2 -2,.7 1.4,-1.6 .7,-.8 1.3,-.2 .4,1.3 1.7,1.6 .4,-2.1 2.3,-1.2 -.9,-1.3 .1,-1.7 1.1,.5 h .7 l 1.7,-1.4 .4,-2.3 2.2,.3 .1,-.7 .2,-1.6 .5,1.4 1.5,-1 2.3,-4.1 -.1,-2.2 -1.4,-2 -3,-3.2 h -1.9 l -.8,2.2 -2.9,-3 .3,-.8 v -1.5 l -1.6,-4.5 -.8,-.2 -.7,.4 h -4.8 l -.3,-3.6 -8.1,-26 -7.3,-3.7 -2.9,-.1 -6.7,6.6 -2.7,-1 -1,-3.9 h -2.7 l -6.9,19.5 .7,6.2 -1.7,2.4 -.4,4.6 1.3,3.7 .8,.2 v 1.6 l -1.6,4.5 -1.5,1.4 -1.3,2.2 -.4,7.8 -2.4,-1 -1.5,.4 z m 34.6,-24.7 -1,.8 v 1.3 l .7,-.8 .9,.8 .4,-.5 1.1,.2 -1,-.8 .4,-.8 z m -1.7,2.6 -1,1.1 .5,.4 -.1,1 h 1.1 v -1.8 z m -3,-1.6 .9,1.3 1,.5 .3,-1 v -1.8 l -1.3,-.7 -.4,1.2 z m -1,5 -1.7,-1.7 1.6,-2.4 .8,.3 .2,1.1 1,.8 v 1.1 l -1,1 z"><title>ME</title></path>
+<path data-uf="MI" d="m 663.3,209.8 .1,1.4 21.4,-3.5 .5,-1.2 3.9,-5.9 v -4.3 l .8,-2.1 2.2,-.8 2,-7.8 1,-.5 1,.6 -.2,.6 -1.1,.8 .3,.9 .8,.4 1.9,-1.4 .4,-9.8 -1.6,-2.3 -1.2,-3.7 v -2.5 l -2.3,-4.4 v -1.8 l -1.2,-3.3 -2.3,-3 -2.9,-1 -4.8,3 -2.5,4.6 -.2,.9 -3,3.5 -1.5,-.2 -2.9,-2.8 -.1,-3.4 1.5,-1.9 2,-.2 1.2,-1.7 .2,-4 .8,-.8 1.1,-.1 .9,-1.7 -.2,-9.6 -.3,-1.3 -1.2,-1.2 -1.7,-1 -.1,-1.8 .7,-.6 1.8,.8 -.3,-1.7 -1.9,-2.7 -.7,-1.6 -1.1,-1.1 h -2.2 l -8.1,-2.9 -1.4,-1.7 -3.1,-.3 -1.2,.3 -4.4,-2.3 h -1.4 l .5,1 -2.7,-.1 .1,.6 .6,.6 -2.5,2.1 .1,1.8 1.5,2.3 1.5,.2 v .6 l -1.5,.5 -2.1,-.1 -2.8,2.5 .1,2.5 .4,5.8 -2.2,3.4 .8,-4.5 -.8,-.6 -.9,5.3 -1,-2.3 .5,-2.3 -.5,-1 .6,-1.3 -.6,-1.1 1,-1 v -1.2 l -1.3,.6 -1.3,3.1 -.7,.7 -1.3,2.4 -1.7,-.2 -.1,1.2 h -1.6 l .2,1.5 .2,2 -3,1.2 .1,1.3 1,1.7 -.1,5.2 -1.3,4.4 -1.7,2.5 1.2,1.4 .8,3.5 -1,2.5 -.2,2.1 1.7,3.4 2.5,4.9 1.2,1.9 1.6,6.9 -.1,8.8 -.9,3.9 -2,3.2 -.9,3.7 -2,3 -1.2,1 z m -95.8,-96.8 3,3.8 17,3.8 1.4,1 4,.8 .7,.5 2.8,-.2 4.9,.8 1.4,1.5 -1,1 .8,.8 3.8,.7 1.2,1.2 .1,4.4 -1.3,2.8 2,.1 1,-.8 .9,.8 -1.1,3.1 1,1.6 1.2,.3 .8,-1.8 2.9,-4.6 1.6,-6 2.3,-2 -.5,-1.6 .5,-.9 1,1.6 -.3,2.2 2.9,-2.2 .2,-2.3 2.1,.6 .8,-1.6 .7,.6 -.7,1.5 -1,.5 -1,2 1.4,1.8 1.1,-.5 -.5,-.7 1,-1.5 1.9,-1.7 h .8 l .2,-2.6 2,-1.8 7.9,-.5 1.9,-3.1 3.8,-.3 3.8,1.2 4.2,2.7 .7,-.2 -.2,-3.5 .7,-.2 4.5,1.1 1.5,-.2 2.9,-.7 1.7,.4 1.8,.1 v -1.1 l -.7,-.9 -1.5,-.2 -1.1,-.8 .5,-1.4 -.8,-.3 -2.6,.1 -.1,-1 1.1,-.8 .6,.8 .5,-1.8 -.7,-.7 .7,-.2 -1.4,-1.3 .3,-1.3 .1,-1.9 h -1.3 l -1.5,1 -1.9,.1 -.5,1.8 -1.9,.2 -.3,-1.2 -2.2,.1 -1,1.2 -.7,-.1 -.2,-.8 -2.6,.4 -.1,-4.8 1,-2 -.7,-.1 -1.8,1.1 h -2.2 l -3.8,2.7 -6.2,.3 -4.1,.8 -1.9,1.5 -1.4,1.3 -2.5,1.7 -.3,.8 -.6,-1.7 -1.3,-.6 v .6 l .7,.7 v 1.3 l -1.5,-.6 h -.6 l -.3,1.2 -2,-1.9 -1.3,-.2 -1.3,1.5 -3.2,-.1 -.5,-1.4 -2,-1.9 -1.3,-1.6 v -.7 l -1.1,-1.4 -2.6,-1.2 -3.3,-.1 -1.1,-.9 h -1.4 l -.7,.4 -2.2,2.2 -.7,1.1 -1,-.7 .2,-1 .8,-2.1 3.2,-5 .8,-.2 1.7,-1.9 .7,-1.6 3,-.6 .8,-.6 -.1,-1 -.5,-.5 -4.5,.2 -2,.5 -2.6,1.2 -1.2,1.2 -1.7,2.2 -1.8,1 -3.3,3.4 -.4,1.6 -7.4,4.6 -4,.5 -1.8,.4 -2.3,3 -1.8,.7 -4.4,2.3 z m 100.7,3.8 3.8,.1 .6,-.5 -.2,-2 -1.7,-1.8 -1.9,.1 -.1,.5 1.1,.4 -1.6,.8 -.3,1 -.6,-.6 -.4,.8 z m -75.1,-41.9 -2.3,.2 -2.7,1.9 -7.1,5.3 .8,1 1.8,.3 2.8,-2 -1.1,-.5 2.3,-1.6 h 1 l 3,-1.9 -.1,-.9 z m 41.1,62.8 v 1 l 2.1,1.6 -.2,-2.4 z m -.7,2.8 1.1,.1 v .9 h -1 z m 21.4,-21.3 v .9 l .8,-.2 v -.5 z m 4.7,3.1 -.1,-1.1 -1.6,-.2 -.6,-.4 h -.9 l -.4,.3 .9,.4 1.1,1.1 z m -18,1.2 -.1,1.1 -.3,.7 .2,2.2 .4,.3 .7,.1 .5,-.9 .1,-1.6 -.3,-.6 -.1,-1.1 z"><title>MI</title></path>
+<path data-uf="MN" d="m 464.7,68.6 -1.1,2.8 .8,1.4 -.3,5.1 -.5,1.1 2.7,9.1 1.3,2.5 .7,14 1,2.7 -.4,5.8 2.9,7.4 .3,5.8 -.1,2.1 -.1,2.2 -.9,2 -3.1,1.9 -.3,1.2 1.7,2.5 .4,1.8 2.6,.6 1.5,1.9 -.2,39.5 h 28.2 l 36.3,-.9 18.6,-.7 -1.1,-4.5 -.2,-3 -2.2,-3 -2.8,-.7 -5.2,-3.6 -.6,-3.3 -6.3,-3.1 -.2,-1.3 h -3.3 l -2.2,-2.6 -2,-1.3 .7,-5.1 -.9,-1.6 .5,-5.4 1,-1.8 -.3,-2.7 -1.2,-1.3 -1.8,-.3 v -1.7 l 2.8,-5.8 5.9,-3.9 -.4,-13 .9,.4 .6,-.5 .1,-1.1 .9,-.6 1.4,1.2 .7,-.1 v 0 l -1.2,-2.2 4.3,-3.1 3.1,-3.7 1.6,-.8 4.7,-5.9 6.3,-5.8 3.9,-2.1 6.3,-2.7 7.6,-4.5 -.6,-.4 -3.7,.7 -2.8,.1 -1,-1.6 -1.4,-.9 -9.8,1.2 -1,-2.8 -1.6,-.1 -1.7,.8 -3.7,3.1 h -4.1 l -2.1,-1 -.3,-1.7 -3.9,-.8 -.6,-1.6 -.7,-1.3 -1,.9 -2.6,.1 -9.9,-5.5 h -2.9 l -.8,-.7 -3.1,1.3 -.8,1.3 -3.3,.8 -1.3,-.2 v -1.7 l -.7,-.9 h -5.9 l -.4,-1.4 h -2.6 l -1.1,.4 -2.4,-1.7 .3,-1.4 -.6,-2.4 -.7,-1.1 -.2,-3 -1,-3.1 -2.1,-1.6 h -2.9 l .1,8 -30.9,-.4 z"><title>MN</title></path>
+<path data-uf="MO" d="m 555.3,248.9 -1.1,-1.1 -.6,-1.6 -1.7,-1.3 -14.3,.8 -27.2,1.2 -25.9,-.1 1.3,1.3 -.3,1.4 2.1,3.7 3.9,6.3 2.9,3 2,.6 .9,-1 1.5,2.1 -.1,1.2 -2.7,2.6 -.5,2.3 2.5,2.5 2.6,4.7 3.2,.7 .5,48.1 .2,10.8 39.1,-.7 39.8,-2 1.6,2.5 v 2.2 l -1.7,1.5 -2.8,5.1 11.2,-.8 1,-2 1.2,-.5 v -.7 l -1.2,-1.1 -.6,-1 1.7,.2 .8,-.7 -1.4,-1.5 1.4,-.5 .1,-1 -.6,-1 v -1.3 l -.7,-.7 .2,-1 h 1.1 l .7,.7 -.3,1 .8,.7 .8,-1 1,-2.7 1.4,.9 .7,-.4 1.2,-4.1 -1,-1 1,-2 .2,-.9 -1.3,-.8 h -2.8 l -1.4,-1.5 -1.8,-3.8 v -1.9 l .8,-.6 .1,-1.3 -1.7,-1.9 -.9,-2.5 -2.7,-4.1 -4.8,-1.3 -7.4,-7.1 -.4,-2.4 2.8,-7.6 -.4,-1.9 1.2,-1.1 v -1.3 l -2.8,-1.5 -3,-.7 -3.4,1.2 -1.3,-2.3 .6,-1.9 -.7,-2.4 -8.6,-8.4 -2.2,-1.5 -2.5,-5.9 -1.2,-5.4 1.4,-3.7 z"><title>MO</title></path>
+<path data-uf="MS" d="m 623.8,468.6 -5,.1 -2.4,-1.5 -7.9,2.5 -.9,-.7 -.5,.2 -.1,1.6 -.6,.1 -2.6,2.7 -.7,-.1 -.6,-.7 -1.2,-1.8 .3,-1.3 -4.8,-6.8 .9,-4.6 1,-1.4 .1,-1.4 -36,2 1.7,-11.9 2.4,-4.8 6,-8.4 -1.8,-2.5 h 2 v -3.3 l -2.4,-2.5 .5,-1.7 -1.2,-1 -1.6,-7.1 .6,-1.4 1.2,-1.5 .5,-3 -1.5,-2.3 -.5,-2.2 .9,-.7 v -.8 l -1.7,-1.1 -.1,-.7 1.6,-.9 -1.2,-1.1 1.7,-7.1 3.4,-1.6 v -.8 l -1.1,-1.4 2.9,-5.4 h 1.9 l 1.5,-1.2 -.3,-5.2 3.1,-4.5 1.8,-.6 -.5,-3.1 38.3,-2.6 1.3,2 -1.3,67 4.4,33.2 z"><title>MS</title></path>
+<path data-uf="MT" d="m 247,130.5 57.3,7.9 51,5.3 2,-20.7 5.2,-66.7 -53.5,-5.6 -54.3,-7.7 -65.9,-12.5 -4.8,22 3.7,7.4 -1.6,4.8 3.6,4.8 1.9,.7 3.9,8.3 v 2.1 l 2.3,3 h .9 l 1.4,2.1 h 3.2 v 1.6 l -7.1,17 -.5,4.1 1.4,.5 1.6,2.6 2.8,-1.4 3.6,-2.4 1.9,1.9 .5,2.5 -.5,3.2 2.5,9.7 2.6,3.5 2.3,1.4 .4,3 v 4.1 l 2.3,2.3 1.6,-2.3 6.9,1.6 2.1,-1.2 9,1.7 2.8,-3.3 1.8,-.6 1.2,1.8 1.6,4.1 .9,.1 z"><title>MT</title></path>
+<path data-uf="NC" d="m 829,300.1 -29.1,6.1 -39.4,7.3 -29.4,3.5 v 5.2 l -1.5,-.1 -1.4,1.2 -2.4,5.2 -2.6,-1.1 -3.5,2.5 -.7,2.1 -1.5,1.2 -.8,-.8 -.1,-1.5 -.8,-.2 -4,3.3 -.6,3.4 -4.7,2.4 -.5,1.2 -3.2,2.6 -3.6,.5 -4.6,3 -.8,4.1 -1.3,.9 -1.5,-.1 -1.4,1.3 -.1,4.9 21.4,-3 4.4,-1.9 1.3,-.1 7.3,-4.3 23.2,-2.2 .4,.5 -.2,1.4 .7,.3 1.2,-1.5 3.3,3 .1,2.6 19.7,-2.8 24.5,17.1 4,-2.2 3,-.7 h 1.7 l 1.1,1.1 .8,-2 .6,-5 1.7,-3.9 5.4,-6.1 4.1,-3.5 5.4,-2.3 2.5,-.4 1.3,.4 .7,1.1 3.3,-6.6 3.3,-5.3 -.7,-.3 -4.4,6.8 -.5,-.8 2,-2.2 -.4,-1.5 -2,-.5 1,1.3 -1.2,.1 -1.2,-1.8 -1.2,2 -1.6,.2 1,-2.7 .7,-1.7 -.2,-2.9 -2.2,-.1 .9,-.9 1.1,.3 2.7,.1 .8,-.5 h 2.3 l 2,-1.9 .2,-3.2 1.3,-1.4 1.2,-.2 1.3,-1 -.5,-3.7 -2.2,-3.8 -2.7,-.2 -.9,1.6 -.5,-1 -2.7,.2 -1.2,.4 -1.9,1.2 -.3,-.4 h -.9 l -1.8,1.2 -2.6,.5 v -1.3 l .8,-1 1,.7 h 1 l 1.7,-2.1 3.7,-1.7 2,-2.2 h 2.4 l .8,1.3 1.7,.8 -.5,-1.5 -.3,-1.6 -2.8,-3.1 -.3,-1.4 -.4,1 -.9,-1.3 z m 7,31 2.7,-2.5 4.6,-3.3 v -3.7 l -.4,-3.1 -1.7,-4.2 1.5,1.4 1,3.2 .4,7.6 -1.7,.4 -3.1,2.4 -3.2,3.2 z m 1.9,-19.3 -.9,-.2 v 1 l 2.5,2.2 -.2,-1.4 z m 2.9,2.1 -1.4,-2.8 -2.2,-3.4 -2.4,-3 -2.2,-4.3 -.8,-.7 2.2,4.3 .3,1.3 3.4,5.5 1.8,2.1 z"><title>NC</title></path>
+<path data-uf="ND" d="m 464.7,68.6 -1.1,2.8 .8,1.4 -.3,5.1 -.5,1.1 2.7,9.1 1.3,2.5 .7,14 1,2.7 -.4,5.8 2.9,7.4 .3,5.8 -.1,2.1 -29.5,-.4 -46,-2.1 -39.2,-2.9 5.2,-66.7 44.5,3.4 55.3,1.6 z"><title>ND</title></path>
+<path data-uf="NE" d="m 402.5,191.1 38,1.6 3.4,3.2 1.7,.2 2.1,2 1.8,-.1 1.8,-2 1.5,.6 1,-.7 .7,.5 .9,-.4 .7,.4 .9,-.4 1,.5 1.4,-.6 2,.6 .6,1.1 6.1,2.2 1.2,1.3 .9,2.6 1.8,.7 1.5,-.2 .5,.9 v 2.3 l .6,1.7 v 1.4 l 1.3,3.7 2.2,4.3 .2,3.7 2.8,5 .4,6.1 1.3,.7 -.2,2.9 .8,3.3 -.7,2.2 1.8,4.4 1.3,1.3 -.3,1.4 2.1,3.7 3.9,6.3 h -32.4 l -43.7,-1.2 -36,-2 1.4,-22.1 -33.1,-2.4 3.7,-44.2 z"><title>NE</title></path>
+<path data-uf="NH" d="m 862.6,93.6 -1.3,.1 -1,-1.1 -1.9,1.4 -.5,6.1 1.2,2.3 -1.1,3.5 2.1,2.8 -.4,1.7 .1,1.3 -1.1,2.1 -1.4,.4 -.6,1.3 -2.1,1 -.7,1.5 1.4,3.4 -.5,2.5 .5,1.5 -1,1.9 .4,1.9 -1.3,1.9 .2,2.2 -.7,1.1 .7,4.5 .7,1.5 -.5,2.6 .9,1.8 -.2,2.5 -.5,1.3 -.1,1.4 2.1,2.6 18.4,-3.8 1,-1.5 .3,-1.7 1.9,-.6 .5,-1.1 1.7,-1.1 1.3,.3 .8,-4.8 -2.3,-1.4 -.8,-2.2 -3.2,-2 -.6,-4 -11.9,-36.8 z"><title>NH</title></path>
+<path data-uf="NJ" d="m 842.5,195.4 -14.6,-4.9 -1.8,2.5 .1,2.2 -3,5.4 1.5,1.8 -.7,2 -1,1 .5,3.6 2.7,.9 1,2.8 2.1,1.1 4.2,3.2 -3.3,2.6 -1.6,2.3 -1.8,3 -1.6,.6 -1.4,1.7 -1,2.2 -.3,2.1 .8,.9 .4,2.3 1.2,.6 2.4,1.5 1.8,.8 1.6,.8 .1,1.1 .8,.1 1.1,-1.2 .8,.4 2.1,.2 -.2,2.9 .2,2.5 1.8,-.7 1.5,-3.9 1.6,-4.8 2.9,-2.8 .6,-3.5 -.6,-1.2 1.7,-2.9 v -1.2 l -.7,-1.1 1.2,-2.7 -.3,-3.6 -.6,-8.2 -1.2,-1.4 v 1.4 l .5,.6 h -1.1 l -.6,-.4 -1.3,-.2 -.9,.6 -1.2,-1.6 .7,-1.7 v -1 l 1.7,-.7 .8,-2.1 z"><title>NJ</title></path>
+<path data-uf="NM" d="m 357.5,332.9 h -.8 l -7.9,99.3 -31.8,-2.6 -34.4,-3.6 -.3,3 2,2.2 -30.8,-4.1 -1.4,10.2 -15.7,-2.2 17.4,-124.1 52.6,6.5 51.7,4.8 z"><title>NM</title></path>
+<path data-uf="NV" d="m 167.6,296.8 -3.4,17.5 -2.4,2.9 h -2 l -1.2,-2.7 -3.7,-1.4 -3.5,.6 -1,13.6 .5,4.9 -.5,2.9 -1.4,3 -70.4,-105 -1.1,-3.5 16.4,-63.1 47,11.2 24.4,5.4 23.3,4.7 z"><title>NV</title></path>
+<path data-uf="NY" d="m 872.9,181.6 -1.3,.1 -.5,1 z m -30.6,22.7 .7,.6 1.3,-.3 1.1,.3 .9,-1.3 h 1.9 l 2.4,-.9 5.1,-2.1 -.5,-.5 -1.9,.8 -2,.9 .2,-.8 2.6,-1.1 .8,-1 1.2,.1 4.1,-2.3 v .7 l -4.2,3 4.5,-2.8 1.7,-2.2 1.5,-.1 4.5,-3.1 3.2,-3.1 3,-2.3 1,-1.2 -1.7,-.1 -1,1.2 -.2,.7 -.9,.7 -.8,-1.1 -1.7,1 -.1,.9 -.9,-.2 .5,-.9 -1.2,-.7 -.6,.9 .9,.3 .2,.5 -.3,.5 -1.4,2.6 h -1.9 l .9,-1.8 .9,-.6 .3,-1.7 1.4,-1.6 .9,-.8 1.5,-.7 -1.2,-.2 -.7,.9 h -.7 l -1.1,.8 -.2,1 -2.2,2.1 -.4,.9 -1.4,.9 -7.7,1.9 .2,.9 -.9,.7 -2,.3 -1,-.6 -.2,1.1 -1.1,-.4 .1,1 -1.2,-.1 -1.2,.5 -.2,1.1 h -1 l .2,1 h -.7 l .2,1 -1.8,.4 -1.5,2.3 z m -.8,-.4 -1.6,.4 v 1 l -.7,1.6 .6,.7 2.4,-2.3 -.1,-.9 z m -10.1,-95.2 -.6,1.9 1.4,.9 -.4,1.5 .5,3.2 2.2,2.3 -.4,2.2 .6,2 -.4,1 -.3,3.8 3.1,6.7 -.8,1.8 .9,2.2 .9,-1.6 1.9,1.5 3,14.2 -.5,2 1.1,1 -.5,15 .7,1 2.8,16.3 1.8,1.5 -3.5,3.4 1.7,2.2 -1.3,3.3 -1.5,1.7 -1.5,2.3 -.2,-.7 .4,-5.9 -14.6,-4.9 -1.6,-1.1 -1.9,.3 -3,-2.2 -3,-5.8 h -2 l -.4,-1.5 -1.7,-1.1 -70.5,13.9 -.8,-6 4.3,-3.9 .6,-1.7 3.9,-2.5 .6,-2.4 2.3,-2 .8,-1.1 -1.7,-3.3 -1.7,-.5 -1.8,-3 -.2,-3.2 7.6,-3.9 8.2,-1.6 h 4.4 l 3.2,1.6 .9,-.1 1.8,-1.6 3.4,-.7 h 3 l 2.6,-1.3 2.5,-2.6 2.4,-3.1 1.9,-.4 1.1,-.5 .4,-3.2 -1.4,-2.7 -1.2,-.7 2,-1.3 -.1,-1.8 h -1.5 l -2.3,-1.4 -.1,-3.1 6.2,-6.1 .7,-2.4 3.7,-6.3 5.9,-6.4 2.1,-1.7 2.5,.1 20.6,-5.2 z"><title>NY</title></path>
+<path data-uf="OH" d="m 685.7,208.8 1.9,-.4 3,1.3 2.1,.6 .7,.9 h 1 l 1,-1.5 1.3,.8 h 1.5 l -.1,1 -3.1,.5 -2,1.1 1.9,.8 1.6,-1.5 2.4,-.4 2.2,1.5 1.5,-.1 2.5,-1.7 3.6,-2.1 5.2,-.3 4.9,-5.9 3.8,-3.1 9.3,-5.1 4.9,29.9 -2.2,1.2 1.4,2.1 -.1,2.2 .6,2 -1.1,3.4 -.1,5.4 -1,3.6 .5,1.1 -.4,2.2 -1.1,.5 -2,3.3 -1.8,2 h -.6 l -1.8,1.7 -1.3,-1.2 -1.5,1.8 -.3,1.2 h -1.3 l -1.3,2.2 .1,2.1 -1,.5 1.4,1.1 v 1.9 l -1,.2 -.7,.8 -1,.5 -.6,-2.1 -1.6,-.5 -1,2.3 -.3,2.2 -1.1,1.3 1.3,3.6 -1.5,.8 -.4,3.5 h -1.5 l -3.2,1.4 -1.2,-2.1 -3.5,-1.4 -.8,-2.9 -.5,-.8 -3.4,1.8 -.6,1.7 h -.9 l -1.3,.7 -1.2,-.8 -3,-.8 -1.9,.8 v 1 l -2.2,-.2 -1.9,-2.1 -2.3,.2 -4.1,-.7 v -1 l -2.2,-3.4 -2.9,-1.2 -1.9,.8 -2.2,-.1 -1.3,-.5 -6.6,-57.2 21.4,-3.5 z"><title>OH</title></path>
+<path data-uf="OK" d="m 501.5,398.6 -4.6,-3.8 -2.2,-.9 -.5,1.6 -5.1,.3 -.6,-1.5 -5,2.5 -1.6,-.7 -3.7,.3 -.6,1.7 -3.6,.9 -1.3,-1.2 -1.2,.1 -2,-1.8 -2.1,.7 -2,-.5 -1.8,-2 -2.5,4.2 -1.2,.8 -1,-1.8 .3,-2 -1.2,-.7 -2.3,2.5 -1.7,-1.2 -.1,-1.5 -1.3,.5 -2.6,-1.7 -3,2.6 -2.3,-1.1 .7,-2.1 -2.3,.1 -1.9,-3 -3.5,-1.1 -2,2.3 -2.3,-2.2 -1.4,.4 -2,.1 -3.5,-1.9 -2.3,.1 -1.2,-.7 -.5,-2.9 -2.3,-1.7 -1.1,1.5 -1.4,-1 -1.2,-.4 -1.1,1 -1.5,-.3 -2.5,-3 -2.7,-1.3 1.4,-42.7 -52.6,-3.2 .6,-10.6 16.5,1 67.7,2.9 62,.1 .2,10.8 4.1,24.4 -.7,39 z"><title>OK</title></path>
+<path data-uf="OR" d="m 93.9,166.5 47,11.2 8.5,-37.3 2.9,-5.8 .4,-2.1 .8,-.9 -.9,-2 -2.9,-1.2 .2,-4.2 4,-5.8 2.5,-.8 1.6,-2.3 -.1,-1.6 1.8,-1.6 3.2,-5.5 4.2,-4.8 -.5,-3.2 -3.5,-3.1 -1.6,-3.6 -30.3,-7.3 -2.8,1 -5.4,-.9 -1.8,-.9 -1.5,1.2 -3.3,-.4 -4.5,.5 -.9,.7 -4.2,-.4 -.8,-1.6 -1.2,-.2 -4.4,1.3 -1.6,-1.1 -2.2,.8 -.2,-1.8 -2.3,-1.2 -1.5,-.2 -1,-1.1 -3,.3 -1.2,-.8 h -1.2 l -1.2,.9 -5.5,.7 -6.6,-4.2 1.1,-5.6 -.4,-4.1 -3.2,-3.7 -3.7,.1 -.4,-1.1 .4,-1.2 -.7,-.8 -1,.1 -1.1,1.3 -1.5,-.2 -.5,-1.1 -1,-.1 -.7,.6 -2,-1.9 v 4.3 l -1.3,1.3 -1.1,3.5 -.1,2.3 -4.5,12.3 -13.2,31.3 -3.2,4.6 -1.6,-.1 .1,2.1 -5.2,7.1 -.3,3.3 1,1.3 .1,2.4 -1.2,1.1 -1.2,3 .1,5.7 1.2,2.9 z"><title>OR</title></path>
+<path data-uf="PA" d="m 826.3,189.4 -1.9,.3 -3,-2.2 -3,-5.8 h -2 l -.4,-1.5 -1.7,-1.1 -70.5,13.9 -.8,-6 -4.2,3.4 -.9,.1 -2.7,3 -3.3,1.7 4.9,29.9 3.2,19.7 17.4,-2.9 60.5,-11.8 1.2,-2.1 1.5,-1.1 1.6,-.3 1.6,.6 1.4,-1.7 1.6,-.6 1.8,-3 1.6,-2.3 3.3,-2.6 -4.2,-3.2 -2.1,-1.1 -1,-2.8 -2.7,-.9 -.5,-3.6 1,-1 .7,-2 -1.5,-1.8 3,-5.4 -.1,-2.2 1.8,-2.5 z"><title>PA</title></path>
+<path data-uf="RI" d="m 883.2,170.7 -1.3,-1.1 -2.6,-1.3 -.6,-2.2 h -.8 l -.7,-2.6 -6.5,2 3.2,12.3 -.4,1.1 .4,1.8 5.6,-3.6 .1,-3 -.8,-.8 .4,-.6 -.1,-1.3 -.9,-.7 1.2,-.4 -.9,-1.6 1.8,.7 .3,1.4 .7,1.2 -1.4,-.8 1.1,1.7 -.3,1.2 -.6,-1.1 v 2.5 l .6,-.9 .4,.9 1.3,-1.5 -.2,-2.5 1.4,3.1 1,-.9 z m -4.7,12.2 h .9 l .5,-.6 -.8,-1.3 -.7,.7 z"><title>RI</title></path>
+<path data-uf="SC" d="m 772.3,350.2 -19.7,2.8 -.1,-2.6 -3.3,-3 -1.2,1.5 -.7,-.3 .2,-1.4 -.4,-.5 -23.2,2.2 -7.3,4.3 -1.3,.1 -4.4,1.9 -.1,1.9 -1.9,1 -1.4,3.2 .2,1.3 6.1,3.8 2.6,-.3 3.1,4 .4,1.7 4.2,5.1 2.6,1.7 1.4,.2 2.2,1.6 1.1,2.2 2,1.6 1.8,.5 2.7,2.7 .1,1.4 2.6,2.8 5,2.3 3.6,6.7 .3,2.7 3.9,2.1 2.5,4.8 .8,3.1 4.2,.4 .8,-1.5 h .6 l 1.8,-1.5 .5,-2 3.2,-2.1 .3,-2.4 -1.2,-.9 .8,-.7 .8,.4 1.3,-.4 1.8,-2.1 3.8,-1.8 1.6,-2.4 .1,-.7 4.8,-4.4 -.1,-.5 -.9,-.8 1.1,-1.5 h .8 l .4,.5 .7,-.8 h 1.3 l .6,-1.5 2.3,-2.1 -.3,-5.4 .8,-2.3 3.6,-6.2 2.4,-2.2 2.2,-1.1 z"><title>SC</title></path>
+<path data-uf="SD" d="m 396.5,125.9 46,2.1 29.5,.4 -.1,2.2 -.9,2 -3.1,1.9 -.3,1.2 1.7,2.5 .4,1.8 2.6,.6 1.5,1.9 -.2,39.5 -2.2,-.1 -.1,1.6 1.3,1.5 -.1,1.1 -1,.5 .4,1.6 1.3,.4 .7,2 -1.7,5.1 -1,4.3 1.3,1.2 .3,1.3 .7,1.7 -1.5,.2 -1.8,-.7 -.9,-2.6 -1.2,-1.3 -6.1,-2.2 -.6,-1.1 -2,-.6 -1.4,.6 -1,-.5 -.9,.4 -.7,-.4 -.9,.4 -.7,-.5 -1,.7 -1.5,-.6 -1.8,2 -1.8,.1 -2.1,-2 -1.7,-.2 -3.4,-3.2 -38,-1.6 -51.1,-3.5 3.9,-43.9 2,-20.7 z"><title>SD</title></path>
+<path data-uf="TN" d="m 620.9,365.1 45.7,-4 22.9,-2.9 .1,-4.9 1.4,-1.3 1.5,.1 1.3,-.9 .8,-4.1 4.6,-3 3.6,-.5 3.2,-2.6 .5,-1.2 4.7,-2.4 .6,-3.4 4,-3.3 .8,.2 .1,1.5 .8,.8 1.5,-1.2 .7,-2.1 3.5,-2.5 2.6,1.1 2.4,-5.2 1.4,-1.2 1.5,.1 0,-5.2 .3,-.7 -4.6,.5 -.2,1 -28.9,3.3 -5.6,1.4 -20.5,1.4 -5.2,.8 -17.4,1 -2.6,.8 -22.6,2 -.7,-.6 h -3.7 l 1.2,3.2 -.6,.9 -23.3,1.5 -.8,1 -.8,-.7 h -1 v 1.3 l .6,1 -.1,1 -1.4,.5 1.4,1.5 -.8,.7 -1.7,-.2 .6,1 1.2,1.1 v .7 l -1.2,.5 -1,2 .1,.6 1.4,1 -.4,.7 h -1.5 v .5 l .9,.9 .1,.8 -1.4,.2 -.5,.8 -1.6,.2 -.9,.9 .6,.9 1.1,-.1 .5,.9 -1.6,1.3 .4,1.5 -2,-.6 -.1,.7 .4,1.1 -.3,1.4 -1.3,-.8 -.8,.8 1.1,.1 .1,1.5 -.6,1 1.1,.9 -.3,1.5 .8,.7 -.7,1 -1.2,-.5 -.9,2.2 -1.6,.7 z"><title>TN</title></path>
+<path data-uf="TX" d="m 282.3,429 .3,-3 34.4,3.6 31.8,2.6 7.9,-99.3 .8,0 52.6,3.2 -1.4,42.7 2.7,1.3 2.5,3 1.5,.3 1.1,-1 1.2,.4 1.4,1 1.1,-1.5 2.3,1.7 .5,2.9 1.2,.7 2.3,-.1 3.5,1.9 2,-.1 1.4,-.4 2.3,2.2 2,-2.3 3.5,1.1 1.9,3 2.3,-.1 -.7,2.1 2.3,1.1 3,-2.6 2.6,1.7 1.3,-.5 .1,1.5 1.7,1.2 2.3,-2.5 1.2,.7 -.3,2 1,1.8 1.2,-.8 2.5,-4.2 1.8,2 2,.5 2.1,-.7 2,1.8 1.2,-.1 1.3,1.2 3.6,-.9 .6,-1.7 3.7,-.3 1.6,.7 5,-2.5 .6,1.5 5.1,-.3 .5,-1.6 2.2,.9 4.6,3.8 6.4,1.9 2.6,2.3 2.8,-1.3 3.2,.8 .2,11.9 .5,19.9 .7,3.4 2.6,2.8 .7,5.4 3.8,4.6 .8,4.3 h 1 l -.1,7.3 -3.3,6.4 1.3,2.3 -1.3,1.5 .7,3 -.1,4.3 -2.2,3.5 -.1,.8 -1.7,1.2 1,1.8 1.2,1.1 -3.5,.3 -8.4,3.9 -3.5,1.4 -1.8,1.8 -.7,-.5 2.1,-2.3 1.8,-.7 .5,-.9 -2.9,-.1 -.7,-.8 .8,-2 -.9,-1.8 h -.6 l -2.4,1.3 -1.9,2.6 .3,1.7 3.3,3.4 1.3,.3 v .8 l -2.3,1.6 -4.9,4 -4,3.9 -3.2,1.4 -5,3 -3.7,2 -4.5,1.9 -4.1,2.5 3.2,-3 v -1.1 l .6,-.8 -.2,-1.8 -1.5,-.1 -1.1,1.5 -2.6,1.3 -1.8,-1.2 -.3,-1.7 h -1.5 l .8,2.2 1.4,.7 1.2,.9 1.8,1.6 -.7,.8 -3.9,1.7 -1.7,.1 -1.2,-1.2 -.5,2.1 .5,1.1 -2.7,2 -1.5,.2 -.8,.7 -.4,1.7 -1.8,3.3 -1.6,.7 -1.6,-.6 -1.8,1.1 .3,1.4 1.3,.8 1,.8 -1.8,3.5 -.3,2.8 -1,1.7 -1.4,1 -2.9,.4 1.8,.6 1.9,-.6 -.4,3.2 -1.1,-.1 .2,1.2 .3,1.4 -1.3,.9 v 3.1 l 1.6,1.4 .6,3.1 -.4,2.2 -1,.4 .4,1.5 1.1,.4 .8,1.7 v 2.6 l 1.1,2.1 2.2,2.6 -.1,.7 -2.2,-.2 -1.6,1.4 .2,1.4 -.9,-.3 -1.4,-.2 -3.4,-3.7 -2.3,-.6 h -7.1 l -2.8,-.8 -3.6,-3 -1.7,-1 -2.1,.1 -3.2,-2.6 -5.4,-1.6 v -1.3 l -1.4,-1.8 -.9,-4.7 -1.1,-1.7 -1.7,-1.4 v -1.6 l -1.4,-.6 .6,-2.6 -.3,-2.2 -1.3,-1.4 .7,-3 -.8,-3.2 -1.7,-1.4 h -1.1 l -4,-3.5 .1,-1.9 -.8,-1.7 -.8,-.2 -.9,-2.4 -2,-1.6 -2.9,-2.5 -.2,-2.1 -1,-.7 .2,-1.6 .5,-.7 -1.4,-1.5 .1,-.7 -2,-2.2 .1,-2.1 -2.7,-4.9 -.1,-1.7 -1.8,-3.1 -5.1,-4.8 v -1.1 l -3.3,-1.7 -.1,-1.8 -1.2,-.4 v -.7 l -.8,-.2 -2.1,-2.8 h -.8 l -.7,-.6 -1.3,1.1 h -2.2 l -2.6,-1.1 h -4.6 l -4.2,-2.1 -1.3,1.9 -2.2,-.6 -3.3,1.2 -1.7,2.8 -2,3.2 -1.1,4.4 -1.4,1.2 -1.1,.1 -.9,1.6 -1.3,.6 -.1,1.8 -2.9,.1 -1.8,-1.5 h -1 l -2,-2.9 -3.6,-.5 -1.7,-2.3 -1.3,-.2 -2.1,-.8 -3.4,-3.4 .2,-.8 -1.6,-1.2 -1,-.1 -3.4,-3.1 -.1,-2 -2.3,-4 .2,-1.6 -.7,-1.3 .8,-1.5 -.1,-2.4 -2.6,-4.1 -.6,-4.2 -1.6,-1.6 v -1 l -1.2,-.2 -.7,-1.1 -2.4,-1.7 -.9,-.1 -1.9,-1.6 v -1.1 l -2.9,-1.8 -.6,-2.1 -2.6,-2.3 -3.2,-4.4 -3,-1.3 -2.1,-1.8 .2,-1.2 -1.3,-1.4 -1.7,-3.7 -2.4,-1 z m 174.9,138.3 .8,.1 -.6,-4.8 -3.5,-12.3 -.2,-8.1 4.9,-10.5 6.1,-8.2 7.2,-5.1 v -.7 h -.8 l -2.6,1 -3.6,2.3 -.7,1.5 -8.2,11.6 -2.8,7.9 v 8.8 l 3.6,12 z"><title>TX</title></path>
+<path data-uf="UT" d="m 233.2,217.9 3.3,-21.9 -47.9,-8.2 -21,109 46.2,8.2 40,6 11.5,-88.3 z"><title>UT</title></path>
+<path data-uf="VA" d="m 834.7,265.4 -1.1,2.8 .5,1.1 .4,-1.1 .8,-3.1 z m -34.6,-7 -.7,-1 1,-.1 1,-.9 .4,-1.8 -.2,-.5 .1,-.5 -.3,-.7 -.6,-.5 -.4,-.1 -.5,-.4 -.6,-.6 h -1 l -.6,-.1 -.4,-.4 .1,-.5 -1.7,-.6 -.8,.3 -1.2,-.1 -.7,-.7 -.5,-.2 -.2,-.7 .6,-.8 v -.9 l -1.2,-.2 -1,-.9 -.9,.1 -1.6,-.3 -.4,.7 -.4,1.6 -.5,2.3 -10,-5.2 -.2,.9 .9,1.6 -.8,2.3 .1,2.9 -1.2,.8 -.5,2.1 -.9,.8 -1.4,1.8 -.9,.8 -1,2.5 -2.4,-1.1 -2.3,8.5 -1.3,1.6 -2.8,-.5 -1.3,-1.9 -2.3,-.7 -.1,4.7 -1.4,1.7 .4,1.5 -2.1,2.2 .4,1.9 -3.7,6.3 -1,3.3 1.5,1.2 -1.5,1.9 .1,1.4 -2.3,2 -.7,-1.1 -4.3,3.1 -1.5,-1 -.6,1.4 .8,.5 -.5,.9 -5.5,2.4 -3,-1.8 -.8,1.7 -1.9,1.8 -2.3,.1 -4.4,-2.3 -.1,-1.5 -1.5,-.7 .8,-1.2 -.7,-.6 -4.9,6.6 -2.9,1 -3,3 -.4,2.2 -2.1,1.3 -.1,1.7 -1.4,1.4 -1.8,.5 -.5,1.9 -1,.4 -6.9,4.2 28.9,-3.3 .2,-1 4.6,-.5 -.3,.7 29.4,-3.5 39.4,-7.3 29.1,-6.1 -.6,-1.2 .4,-.1 .9,.9 -.1,-1.4 -.3,-1.9 1.6,1.2 .9,2.1 v -1.3 l -3.4,-5.5 v -1.2 l -.7,-.8 -1.3,.7 .5,1.4 h -.8 l -.4,-1 -.6,.9 -.9,-1.1 -2.1,-.1 -.2,.7 1.5,2.1 -1.4,-.7 -.5,-1 -.4,.8 -.8,.1 -1.5,1.7 .3,-1.6 v -1.4 l -1.5,-.7 -1.8,-.5 -.2,-1.7 -.6,-1.3 -.6,1.1 -1.7,-1 -2,.3 .2,-.9 1.5,-.2 .9,.5 1.7,-.8 .9,.4 .5,1 v .7 l 1.9,.4 .3,.9 .9,.4 .9,1.2 1.4,-1.6 h .6 l -.1,-2.1 -1.3,1 -.6,-.9 1.5,-.2 -1.2,-.9 -1.2,.6 -.1,-1.7 -1.7,.2 -2.2,-1.1 -1.8,-2.2 3.6,2.2 .9,.3 1.7,-.8 -1.7,-.9 .6,-.6 -1,-.5 .8,-.2 -.3,-.9 1.1,.9 .4,-.8 .4,1.3 1.2,.8 .6,-.5 -.5,-.6 -.1,-2.5 -1.1,-.1 -1.6,-.8 .9,-1.1 -2,-.1 -.4,-.5 -1.4,.6 -1.4,-.8 -.5,-1.2 -2.1,-1.2 -2.1,-1.8 -2.2,-1.9 3,1.3 .9,1.2 2.1,.7 2.3,2.5 .2,-1.7 .6,1.3 2.3,.5 v -4 l -.8,-1.1 1.1,.4 .1,-1.6 -3.1,-1.4 -1.6,-.2 -1.3,-.2 .3,-1.2 -1.5,-.3 -.1,-.6 h -1.8 l -.2,.8 -.7,-1 h -2.7 l -1,-.4 -.2,-1 -1.2,-.6 -.4,-1.5 -.6,-.4 -.7,1.1 -.9,.2 -.9,.7 h -1.5 l -.9,-1.3 .4,-3.1 .5,-2.4 .6,.5 z m 21.9,11.6 .9,-.1 0,-.6 -.8,.1 z m 7.5,14.2 -1,2.7 1.2,-1.3 z m -1.8,-15.3 .7,.3 -.2,1.9 -.5,-.5 -1.3,1 1,.4 -1.8,4.4 .1,8.1 1.9,3.1 .5,-1.5 .4,-2.7 -.3,-2.3 .7,-.9 -.2,-1.4 1.2,-.6 -.6,-.5 .5,-.7 .8,1.1 -.2,1.1 -.4,3.9 1.1,-2.2 .4,-3.1 .1,-3 -.3,-2 .6,-2.3 1.1,-1.8 .1,-2.2 .3,-.9 -4.6,1.6 -.7,.8 z"><title>VA</title></path>
+<path data-uf="VT" d="m 859.1,102.4 -1.1,3.5 2.1,2.8 -.4,1.7 .1,1.3 -1.1,2.1 -1.4,.4 -.6,1.3 -2.1,1 -.7,1.5 1.4,3.4 -.5,2.5 .5,1.5 -1,1.9 .4,1.9 -1.3,1.9 .2,2.2 -.7,1.1 .7,4.5 .7,1.5 -.5,2.6 .9,1.8 -.2,2.5 -.5,1.3 -.1,1.4 2.1,2.6 -12.4,2.7 -1.1,-1 .5,-2 -3,-14.2 -1.9,-1.5 -.9,1.6 -.9,-2.2 .8,-1.8 -3.1,-6.7 .3,-3.8 .4,-1 -.6,-2 .4,-2.2 -2.2,-2.3 -.5,-3.2 .4,-1.5 -1.4,-.9 .6,-1.9 -.8,-1.7 27.3,-6.9 z"><title>VT</title></path>
+<path data-uf="WA" d="m 161.9,83.6 .7,4 -1.1,4.3 -30.3,-7.3 -2.8,1 -5.4,-.9 -1.8,-.9 -1.5,1.2 -3.3,-.4 -4.5,.5 -.9,.7 -4.2,-.4 -.8,-1.6 -1.2,-.2 -4.4,1.3 -1.6,-1.1 -2.2,.8 -.2,-1.8 -2.3,-1.2 -1.5,-.2 -1,-1.1 -3,.3 -1.2,-.8 h -1.2 l -1.2,.9 -5.5,.7 -6.6,-4.2 1.1,-5.6 -.4,-4.1 -3.2,-3.7 -3.7,.1 -.4,-1.1 .4,-1.2 -.7,-.8 -1,.1 -2.1,-1.5 -1.2,.4 -2,-.1 -.7,-1.5 -1.6,-.3 2.5,-7.5 -.7,6 .5,.5 v -2 l .8,-.2 1.1,2.3 -.5,-2.2 1.2,-4.2 1.8,.4 -1.1,-2 -1,.3 -1.5,-.4 .2,-4.2 .2,1.5 .9,.5 .6,-1.6 h 3.2 l -2.2,-1.2 -1.7,-1.9 -1.4,1.6 1.2,-3.1 -.3,-4.6 -.2,-3.6 .9,-6.1 -.5,-2 -1.4,-2.1 .1,-4 .4,-2.7 2,-2.3 -.7,-1.4 .2,-.6 .9,.1 7.8,7.6 4.7,1.9 5.1,2.5 3.2,-.1 .2,3 1,-1.6 h .7 l .6,2.7 .5,-2.6 1.4,-.2 .5,.7 -1.1,.6 .1,1.6 .7,-1.5 h 1.1 l -.4,2.6 -1.1,-.8 .4,1.4 -.1,1.5 -.8,.7 -2.5,2.9 1.2,-3.4 -1.6,.4 -.4,2.1 -3.8,2.8 -.4,1 -2.1,2.2 -.1,1 h 2.2 l 2.4,-.2 .5,-.9 -3.9,.5 v -.6 l 2.6,-2.8 1.8,-.8 1.9,-.2 1,-1.6 3,-2.3 v -1.4 h 1.1 l .1,4 h -1.5 l -.6,.8 -1.1,-.9 .3,1.1 v 1.7 l -.7,.7 -.3,-1.6 -.8,.8 .7,.6 -.9,1.1 h 1.3 l .7,-.5 .1,2 -1,1.9 -.9,1 -.1,1.8 -1,-.2 -.2,-1.4 .9,-1.1 -.8,-.5 -.8,.7 -.7,2.2 -.8,.9 -.1,-2 .8,-1.1 -.2,-1.1 -1.2,1.2 .1,2.2 -.6,.4 -2.1,-.4 -1.3,1.2 2.2,-.6 -.2,2.2 1,-1.8 .4,1.4 .5,-1 .7,1.8 h .7 l .7,-.8 .6,-.1 2,-1.9 .2,-1.2 .8,.6 .3,.9 .7,-.3 .1,-1.2 h 1.3 l .2,-2.9 -.1,-2.7 .9,.3 -.7,-2.1 1.4,-.8 .2,-2.4 2.3,-2.2 1,.1 .3,-1.4 -1.2,-1.4 -.1,-3.5 -.8,.9 .7,2.9 -.6,.1 -.6,-1.9 -.6,-.5 .3,-2.3 1.8,-.1 .3,.7 .3,-1.6 -1.6,-1.7 -.6,-1.6 -.2,2 .9,1.1 -.7,.4 -1,-.8 -1.8,1.3 1.5,.5 .2,2.4 -.3,1.8 .9,-1.3 1.4,2.3 -.4,1.9 h -1.5 v -1.2 l -1.5,-1.2 .5,-3 -1.9,-2.6 2.7,-3 .6,-4.1 h .9 l 1.4,3.2 v -2.6 l 1.2,.3 v -3.3 l -.9,-.8 -1.2,2.5 -1,-3 1.3,-.1 -1.5,-4.9 1.9,-.6 25.4,7.5 31.7,8 23.6,5.5 z m -78.7,-39.4 h .5 l .1,.8 -.5,.3 .1,.6 -.7,.4 -.2,-.9 .5,-.4 z m 5,-4.3 -1.2,1.9 -.1,.8 .4,.2 .5,-.6 1.1,.1 z m -.4,-21.6 .5,.6 1.3,-.3 .2,-1 1.2,-1.8 -1,-.4 -.7,1.6 -.1,-1.6 -1.1,.2 -.7,1.4 z m 3.2,-5.5 .7,1.5 -.9,.2 -.8,.4 -.2,-2.4 z m -2.7,-1.6 -1.1,-.2 .5,1.4 z m -1,2.5 .8,.4 -.4,1.1 1.7,-.5 -.2,-2.2 -.9,-.2 z m -2.7,-.4 .3,2.7 1.6,1.3 .6,-1.9 -1.1,-2.2 z m 1.9,-1.1 -1.1,-1 -.9,.1 1.8,1.5 z m 3.2,-7 h -1.2 v .8 l 1.2,.6 z m -.9,32.5 .4,-2.7 h -1.1 l -.2,1.9 z"><title>WA</title></path>
+<path data-uf="WI" d="m 611,144 -2.9,.8 .2,2.3 -2.4,3.4 -.2,3.1 .6,.7 .8,-.7 .5,-1.6 2,-1.1 1.6,-4.2 3.5,-1.1 .8,-3.3 .7,-.9 .4,-2.1 1.8,-1.1 v -1.5 l 1,-.9 1.4,.1 v 2 l -1,.1 .5,1.2 -.7,2.2 -.6,.1 -1.2,4.5 -.7,.5 -2.8,7.2 -.3,4.2 .6,2 .1,1.3 -2.4,1.9 .3,1.9 -.9,3.1 .3,1.6 .4,3.7 -1.1,4.1 -1.5,5 1,1.5 -.3,.3 .8,1.7 -.5,1.1 1.1,.9 v 2.7 l 1.3,1.5 -.4,3 .3,4 -45.9,2.8 -1.3,-2.8 -3.3,-.7 -2.7,-1.5 -2,-5.5 .1,-2.5 1.6,-3.3 -.6,-1.1 -2.1,-1.6 -.2,-2.6 -1.1,-4.5 -.2,-3 -2.2,-3 -2.8,-.7 -5.2,-3.6 -.6,-3.3 -6.3,-3.1 -.2,-1.3 h -3.3 l -2.2,-2.6 -2,-1.3 .7,-5.1 -.9,-1.6 .5,-5.4 1,-1.8 -.3,-2.7 -1.2,-1.3 -1.8,-.3 v -1.7 l 2.8,-5.8 5.9,-3.9 -.4,-13 .9,.4 .6,-.5 .1,-1.1 .9,-.6 1.4,1.2 .7,-.1 h 2.6 l 6.8,-2.6 .3,-1 h 1.2 l .7,-1.2 .4,.8 1.8,-.9 1.8,-1.7 .3,.5 1,-1 2.2,1.6 -.8,1.6 -1.2,1.4 .5,1.5 -1.4,1.6 .4,.9 2.3,-1.1 v -1.4 l 3.3,1.9 1.9,.7 1.9,.7 3,3.8 17,3.8 1.4,1 4,.8 .7,.5 2.8,-.2 4.9,.8 1.4,1.5 -1,1 .8,.8 3.8,.7 1.2,1.2 .1,4.4 -1.3,2.8 2,.1 1,-.8 .9,.8 -1.1,3.1 1,1.6 1.2,.3 z m -49.5,-37.3 -.5,.1 -1.5,1.6 .2,.5 1.5,-.6 v -.6 l .9,-.3 z m 1.6,-1.1 -1,.3 -.2,.7 .9,-.1 z m -1.3,-1.6 -.2,.9 h 1.7 l .6,-.4 .1,-1 z m 2.8,-3 -.3,1.9 1.2,-.5 .1,-1.4 z m 58.3,31.9 -2,.3 -.4,1.3 1.3,1.7 z"><title>WI</title></path>
+<path data-uf="WV" d="m 723.4,297.5 -.8,1.2 1.5,.7 .1,1.5 4.4,2.3 2.3,-.1 1.9,-1.8 .8,-1.7 3,1.8 5.5,-2.4 .5,-.9 -.8,-.5 .6,-1.4 1.5,1 4.3,-3.1 .7,1.1 2.3,-2 -.1,-1.4 1.5,-1.9 -1.5,-1.2 1,-3.3 3.7,-6.3 -.4,-1.9 2.1,-2.2 -.4,-1.5 1.4,-1.7 .1,-4.7 2.3,.7 1.3,1.9 2.8,.5 1.3,-1.6 2.3,-8.5 2.4,1.1 1,-2.5 .9,-.8 1.4,-1.8 .9,-.8 .5,-2.1 1.2,-.8 -.1,-2.9 .8,-2.3 -.9,-1.6 .2,-.9 10,5.2 .5,-2.3 .4,-1.6 .4,-.7 -.9,-.4 .2,-1.6 -1,-.5 -.2,-.7 h -.7 l -.8,-1.2 .2,-1 -2.6,.4 -2.2,-1.6 -1.4,.3 -.9,1.4 h -1.3 l -1.7,2.9 -3.3,.4 -1.9,-1 -2.6,3.8 -2.2,-.3 -3.1,3.9 -.9,1.6 -1.8,1.6 -1.7,-11.4 -17.4,2.9 -3.2,-19.7 -2.2,1.2 1.4,2.1 -.1,2.2 .6,2 -1.1,3.4 -.1,5.4 -1,3.6 .5,1.1 -.4,2.2 -1.1,.5 -2,3.3 -1.8,2 h -.6 l -1.8,1.7 -1.3,-1.2 -1.5,1.8 -.3,1.2 h -1.3 l -1.3,2.2 .1,2.1 -1,.5 1.4,1.1 v 1.9 l -1,.2 -.7,.8 -1,.5 -.6,-2.1 -1.6,-.5 -1,2.3 -.3,2.2 -1.1,1.3 1.3,3.6 -1.5,.8 -.4,3.5 h -1.5 l -3.2,1.4 -.1,1.1 .6,1 -.6,3.6 1.9,1.6 .8,1.1 1,.6 -.1,.9 4.4,5.6 h 1.4 l 1.5,1.8 1.2,.3 1.4,-.1 z"><title>WV</title></path>
+<path data-uf="WY" d="m 355.3,143.7 -51,-5.3 -57.3,-7.9 -2,10.7 -8.5,54.8 -3.3,21.9 32.1,4.8 44.9,5.7 37.5,3.4 3.7,-44.2 z"><title>WY</title></path>
+<circle class="dc-circle" data-uf="DC" cx="801.6" cy="252.1" r="5"><title>DC</title></circle>
+<line x1="878" y1="173" x2="909" y2="165" stroke="#7d91a6" stroke-width="1" aria-hidden="true"/>
+<circle cx="878" cy="173" r="2.5" fill="#e6edf5" aria-hidden="true"/>
+<line x1="860" y1="181" x2="897" y2="197" stroke="#7d91a6" stroke-width="1" aria-hidden="true"/>
+<circle cx="860" cy="181" r="2.5" fill="#e6edf5" aria-hidden="true"/>
+<line x1="803" y1="253" x2="843" y2="272" stroke="#7d91a6" stroke-width="1" aria-hidden="true"/>
+<circle cx="803" cy="253" r="2.5" fill="#e6edf5" aria-hidden="true"/>
+<text class="maplabel" x="114" y="510">AK</text>
+<text class="maplabel" x="654" y="416">AL</text>
+<text class="maplabel" x="549" y="374">AR</text>
+<text class="maplabel" x="194" y="366">AZ</text>
+<text class="maplabel" x="84" y="268">CA</text>
+<text class="maplabel" x="317" y="273">CO</text>
+<text class="maplabel" x="900" y="200">CT</text>
+<text class="maplabel" x="846" y="276">DC</text>
+<text class="maplabel" x="827" y="242">DE</text>
+<text class="maplabel" x="718" y="512">FL</text>
+<text class="maplabel" x="714" y="405">GA</text>
+<text class="maplabel" x="284" y="547">HI</text>
+<text class="maplabel" x="523" y="215">IA</text>
+<text class="maplabel" x="193" y="112">ID</text>
+<text class="maplabel" x="590" y="261">IL</text>
+<text class="maplabel" x="644" y="257">IN</text>
+<text class="maplabel" x="439" y="291">KS</text>
+<text class="maplabel" x="658" y="301">KY</text>
+<text class="maplabel" x="566" y="456">LA</text>
+<text class="maplabel" x="874" y="159">MA</text>
+<text class="maplabel" x="797" y="250">MD</text>
+<text class="maplabel" x="895" y="87">ME</text>
+<text class="maplabel" x="632" y="144">MI</text>
+<text class="maplabel" x="520" y="118">MN</text>
+<text class="maplabel" x="543" y="295">MO</text>
+<text class="maplabel" x="594" y="419">MS</text>
+<text class="maplabel" x="273" y="87">MT</text>
+<text class="maplabel" x="767" y="334">NC</text>
+<text class="maplabel" x="415" y="92">ND</text>
+<text class="maplabel" x="420" y="224">NE</text>
+<text class="maplabel" x="867" y="122">NH</text>
+<text class="maplabel" x="834" y="217">NJ</text>
+<text class="maplabel" x="297" y="374">NM</text>
+<text class="maplabel" x="133" y="252">NV</text>
+<text class="maplabel" x="809" y="157">NY</text>
+<text class="maplabel" x="700" y="237">OH</text>
+<text class="maplabel" x="433" y="361">OK</text>
+<text class="maplabel" x="97" y="119">OR</text>
+<text class="maplabel" x="783" y="212">PA</text>
+<text class="maplabel" x="912" y="168">RI</text>
+<text class="maplabel" x="752" y="380">SC</text>
+<text class="maplabel" x="413" y="164">SD</text>
+<text class="maplabel" x="657" y="342">TN</text>
+<text class="maplabel" x="405" y="452">TX</text>
+<text class="maplabel" x="216" y="249">UT</text>
+<text class="maplabel" x="766" y="283">VA</text>
+<text class="maplabel" x="845" y="128">VT</text>
+<text class="maplabel" x="116" y="49">WA</text>
+<text class="maplabel" x="576" y="152">WI</text>
+<text class="maplabel" x="749" y="264">WV</text>
+<text class="maplabel" x="294" y="181">WY</text>
+</svg>
+    <div class="legenda" id="us-legenda"></div>
+  </section>
+
+<section class="panel" aria-live="polite">
+    <h2 id="us-detTitulo">Detalhe do estado</h2>
+    <p class="sub" id="us-detSub">Toque em um estado no mapa ou na tabela.</p>
+    <div class="grid" id="us-detStats"></div>
+  </section>
+
+<section class="panel" aria-live="polite">
+    <h2>Todos os estados</h2>
+    <p class="sub">Velocidade e latência médias por estado. O mínimo para um estado ser considerado confiável é 10 testes.</p>
+    <div class="tw">
+      <table id="us-tabEstados">
+        <thead><tr><th>Estado</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
+        <tbody id="us-tbEstados"></tbody>
+      </table>
+    </div>
+    <button class="btn" id="us-verTodos" type="button" style="margin-top:12px" hidden>Ver todos os 51 estados</button>
+    <div id="us-tabState"></div>
+  </section>
+
+<section class="panel" aria-live="polite">
+    <h2>Regiões dos Estados Unidos</h2>
+    <p class="sub">Download médio por região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por estado está na seção acima.</p>
+    <div class="grid" id="us-regioes"></div>
+  </section>
+</div>
+
+  <section class="panel" id="distribuicoes" aria-live="polite">
+    <h2>Medições por dia</h2>
+    <p class="sub">Quantidade de testes feitos em cada dia (últimos 14 dias com medições)</p>
+    <div class="evo" id="perDay"></div>
+    <p class="hint" id="perDayHint"></p>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2>Países</h2>
+    <p class="sub">De onde vieram as medições</p>
+    <div id="byCountry"></div>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2>Navegadores</h2>
+    <p class="sub">Com qual navegador os testes foram feitos</p>
+    <div id="byBrowser"></div>
+  </section>
+
+  <section class="panel" aria-live="polite">
+    <h2>Dispositivos</h2>
+    <p class="sub">Com qual dispositivo os testes foram feitos</p>
+    <div id="byDevice"></div>
+  </section>
+
+  <details class="panel method" id="metodologia">
+    <summary>Metodologia do mapa</summary>
+    <h3>De onde vem o estado de cada teste</h3>
+    <p>O estado (só a sigla de 2 letras — UF no Brasil, por exemplo RS ou SP; estado americano nos Estados Unidos, por exemplo CA ou TX) é identificado a partir do endereço IP do teste ou do GPS do aparelho, quando o usuário permite a localização. Testes feitos antes de 11 de dezembro de 2026 não têm estado registrado e aparecem como “não identificado” — por isso os mapas nascem quase vazios e vão se preenchendo com os testes novos.</p>
+    <h3>Quantidade mínima de amostras</h3>
+    <p>Um estado só é considerado confiável quando tem pelo menos 10 testes no período. Com menos que isso, ele aparece como “amostra insuficiente”: os valores são mostrados, mas não são usados para destacar o melhor estado nem para colorir o mapa com a cor cheia. Regiões seguem o mesmo mínimo de 10 testes.</p>
+    <h3>O que as cores significam</h3>
+    <p>No modo download, a cor vai do vermelho (menos de 10 Mbps) ao verde (100 Mbps ou mais), passando por laranja e verde-claro. No modo latência, a cor vai do verde (menos de 20 ms) ao vermelho (100 ms ou mais). Estados sem nenhum teste ficam em cinza escuro; estados com poucos testes ficam em cinza intermediário.</p>
+    <h3>O que não aparece aqui</h3>
+    <p>O mapa mostra só agregados por estado e por região. Municípios não aparecem no mapa público: a cidade de cada teste fica só no registro privado de pesquisa, visível apenas para o dono do site. Nenhum dado individual é exibido: sem IP, sem coordenadas, sem cidade e sem informações que permitam identificar quem fez cada teste.</p>
+    <h3>O que estes dados representam</h3>
+    <p>Os resultados representam as medições coletadas por esta plataforma, feitas por quem usou o teste de velocidade do site. Eles não representam necessariamente toda a qualidade da internet de cada estado ou região, nem todo o Brasil.</p>
+  </details>
+
+
+  <details class="panel method">
+    <summary>Sobre o Observatório</summary>
+    <h3>O que é</h3>
+    <p>O Observatório da Internet é o painel público desta plataforma independente de medição e análise estatística da qualidade da internet. Ele agrega as medições feitas por quem usa o teste de velocidade do site e as apresenta por dimensão: velocidade, latência, operadoras e regiões.</p>
+    <h3>Fontes e fórmulas</h3>
+    <p>Todos os números vêm do histórico público de testes, sem nenhuma estimativa: médias aritméticas simples, percentis calculados sobre os testes reais (P50, P90 e P95 do download) e contagens diretas. A nota geral das operadoras segue a fórmula do ranking de provedores. O detalhe de cada fórmula está na <a href="/sobre/#metodologia">metodologia do teste</a>.</p>
+    <h3>Limites e representatividade</h3>
+    <p>A amostra é o conjunto de testes feitos neste site — pequena e concentrada no começo. Grupos com poucos testes aparecem como “amostra insuficiente” e nunca são apresentados como conclusões. O estado (UF no Brasil e estado americano nos Estados Unidos) só passou a ser registrado em 11 de dezembro de 2026, então as regiões nascem vazias e se preenchem com os testes novos. Nenhum dado pessoal é exibido: só estatísticas agregadas, sem IP, sem coordenadas, sem cidade e sem informações que permitam identificar quem fez cada teste.</p>
+  </details>
+
+  <p class="note">Todos os valores são calculados a partir das medições reais guardadas no banco de dados. Nenhum dado pessoal é exibido.</p>
+  <p class="note"><a href="/provedores/">Ver o comparativo de provedores →</a></p>
+  <p class="note"><a href="/medicoes/">Ver o histórico de medições →</a></p>
+  <footer class="foot">
+    <nav aria-label="Navegação do site">
+      <div class="fgroup"><span>Principal</span><a href="/">Teste de velocidade</a><a href="/provedores/">Provedores</a><a href="/medicoes/">Medições</a></div>
+      <div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/servidores/">Servidores</a></div>
+      <div class="fgroup"><span>Institucional</span><a href="/sobre/">Sobre</a><a href="/suporte/">Suporte</a><a href="/avaliacao/">Avalie o site</a><a href="/termos-de-uso/">Termos de Uso</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="/politica-de-cookies/">Política de Cookies</a></div>
+    </nav>
+    <p class="copy">© 2026 • Todos os direitos reservados.</p>
+  </footer>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){var CFG={apiKey:"AIzaSyCAs2Y3hTpd-iopoaiCdtF3AM1YAiJXZ3w",authDomain:"monitor-site-staging.firebaseapp.com",databaseURL:"https://monitor-site-staging-default-rtdb.firebaseio.com",projectId:"monitor-site-staging",storageBucket:"monitor-site-staging.firebasestorage.app",messagingSenderId:"525096099962",appId:"1:525096099962:web:aaa8cb18ef181459a9dbc3"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["private/visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["internal/writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=v=>v<10?v.toFixed(1):String(Math.round(v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeTxt=s=>String(s||"").replace(/[^A-Za-z0-9 .\-à-úÀ-Ú]/g,"").slice(0,40);
+const safeCC=s=>String(s||"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,2);
+const safeUF=s=>String(s||"").toUpperCase().replace(/[^A-Z]/g,"").slice(0,2);
+function friendlyISP(o){
+  if(!o)return o;
+  var u=String(o).toUpperCase();
+  if(u.indexOf("TELEF")>=0||u.indexOf("VIVO")>=0)return"Vivo";
+  if(u.indexOf("BRISANET")>=0)return"Brisanet";
+  if(u.indexOf("UNIFIQUE")>=0)return"Unifique";
+  if(u.indexOf("COPEL")>=0)return"Copel";
+  if(u.indexOf("DESKTOP")>=0)return"Desktop";
+  if(u.indexOf("VERO")>=0)return"Vero";
+  if(u.indexOf("SKY")>=0)return"Sky";
+  if(u.indexOf("SURF")>=0)return"Surf";
+  if(u.indexOf("DATORA")>=0)return"Datora";
+  if(u.indexOf("AMERICANET")>=0)return"Americanet";
+  if(u.indexOf("MHNET")>=0)return"Mhnet";
+  if(u.indexOf("ALGAR")>=0)return"Algar";
+  if(u.indexOf("CLARO")>=0||u.indexOf("NEXTEL")>=0||u.indexOf("EMBRATEL")>=0||u.indexOf("NET SERV")>=0)return"Claro";
+  if(u.indexOf("TIM")>=0)return"TIM";
+  if(u.indexOf("OI S.A")>=0||u.indexOf("OI MOVEL")>=0||u.indexOf("OI MÓVEL")>=0||u.indexOf("BRASIL TELECOM")>=0||u.indexOf("TELEMAR")>=0)return"Oi";
+  if(u.indexOf("CLOUDFLARE")>=0)return"Cloudflare";
+  return o;
+}
+function shortName(name){
+  if(!name) return name;
+  var n = name.replace(/\s*\b(LTDA\.?|ME|EPP|S\.?A\.?|TECNOLOGIA|TELECOM|TELECOMUNICACOES|TELECOMUNICAÇÕES|SERVICOS|SERVIÇOS|INTERNET)\b/gi, "").replace(/\s+/g, " ").trim();
+  if(!n) n = name;
+  if(n === n.toUpperCase()) n = n.toLowerCase().replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+  return n;
+}
+function normHist(list){
+  if(!Array.isArray(list))return[];
+  return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp),dev:safeTxt(r.dev),uf:safeUF(r.uf),us:safeUF(r.us)})).filter(r=>r.at>0).slice(0,200);
+}
+let hist=[], fbReady=false, histState="loading";
+let periodDays=0, paisSel="BR";
+const PAIS_NOME={BR:"Brasil",US:"Estados Unidos"};
+function paisNome(){return PAIS_NOME[paisSel];}
+function semTestesPais(){return "Nenhuma medição "+(paisSel==="US"?"dos Estados Unidos":"do Brasil")+" neste período.";}
+function atualizarAvisoPais(){var a=$("avisoPais");if(a)a.innerHTML="<b>O que este painel representa.</b> Os números abaixo são as medições feitas por quem usou o teste de velocidade neste site, só do país selecionado ("+paisNome()+"). Eles descrevem os testes coletados aqui — não são uma amostra representativa "+(paisSel==="US"?"dos Estados Unidos":"do Brasil")+" nem de toda a base de clientes de nenhuma operadora.";}
+const MIN_SAMPLES=5, MIN_REGIAO=10, MIN_ESTADO=10;
+const REGIOES={"Norte":["AC","AP","AM","PA","RO","RR","TO"],"Nordeste":["AL","BA","CE","MA","PB","PE","PI","RN","SE"],"Centro-Oeste":["DF","GO","MT","MS"],"Sudeste":["ES","MG","RJ","SP"],"Sul":["PR","RS","SC"]};
+const ESTADOS={"AC":"Acre","AL":"Alagoas","AP":"Amapá","AM":"Amazonas","BA":"Bahia","CE":"Ceará","DF":"Distrito Federal","ES":"Espírito Santo","GO":"Goiás","MA":"Maranhão","MT":"Mato Grosso","MS":"Mato Grosso do Sul","MG":"Minas Gerais","PA":"Pará","PB":"Paraíba","PR":"Paraná","PE":"Pernambuco","PI":"Piauí","RJ":"Rio de Janeiro","RN":"Rio Grande do Norte","RS":"Rio Grande do Sul","RO":"Rondônia","RR":"Roraima","SC":"Santa Catarina","SP":"São Paulo","SE":"Sergipe","TO":"Tocantins"};
+let mapaBYUF={}, mapaBYREG={}, mapaSelUF=null, mapaCur="d";
+const ESTADOS_US={"AL":"Alabama","AK":"Alasca","AZ":"Arizona","AR":"Arkansas","CA":"Califórnia","CO":"Colorado","CT":"Connecticut","DE":"Delaware","DC":"Distrito de Colúmbia","FL":"Flórida","GA":"Geórgia","HI":"Havaí","ID":"Idaho","IL":"Illinois","IN":"Indiana","IA":"Iowa","KS":"Kansas","KY":"Kentucky","LA":"Luisiana","ME":"Maine","MD":"Maryland","MA":"Massachusetts","MI":"Michigan","MN":"Minnesota","MS":"Mississippi","MO":"Missouri","MT":"Montana","NE":"Nebraska","NV":"Nevada","NH":"Nova Hampshire","NJ":"Nova Jersey","NM":"Novo México","NY":"Nova York","NC":"Carolina do Norte","ND":"Dakota do Norte","OH":"Ohio","OK":"Oklahoma","OR":"Oregon","PA":"Pensilvânia","RI":"Rhode Island","SC":"Carolina do Sul","SD":"Dakota do Sul","TN":"Tennessee","TX":"Texas","UT":"Utah","VT":"Vermont","VA":"Virgínia","WA":"Washington","WV":"Virgínia Ocidental","WI":"Wisconsin","WY":"Wyoming"};
+const REGIOES_US={"Nordeste":["CT","ME","MA","NH","RI","VT","NJ","NY","PA"],"Centro-Oeste":["IL","IN","MI","OH","WI","IA","KS","MN","MO","NE","ND","SD"],"Sul":["DE","FL","GA","MD","NC","SC","VA","WV","DC","AL","KY","MS","TN","AR","LA","OK","TX"],"Oeste":["AZ","CO","ID","MT","NV","NM","UT","WY","AK","CA","HI","OR","WA"]};
+let usBYUF={}, usSelUF=null, usCur="d";
+const dtFmt=t=>new Date(t).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+const dFmt=t=>new Date(t).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"});
+const f=(v,m)=>m==="p"?Math.round(v):(v>=10?Math.round(v):v.toFixed(1)).toString().replace(".",",");
+function stat(lbl,val,unit,sub,c){return `<div class="stat" style="--c:${c}"><span>${lbl}</span><b>${val} <small>${unit}</small></b><i>${sub}</i></div>`}
+function barRows(items,max,label){
+  if(!items.length)return '<p class="empty">Sem dados suficientes.</p>';
+  return items.map(function(it){
+    var w=Math.max(3,it.n/max*100);
+    var pos=w<15?' style="left:calc('+w+'% + 8px)"':"";
+    return `<div class="row"><div class="nm">${esc(it.name)}<small>${it.n.toLocaleString("pt-BR")} ${it.n===1?"teste":"testes"}</small></div><div class="track" style="--c:${it.c||"var(--dl)"}"><div class="fill" style="width:${w}%"></div><span class="val"${pos}>${it.n.toLocaleString("pt-BR")}</span></div></div>`;
+  }).join("");
+}
+function skelStats(){var s="";for(var i=0;i<9;i++){s+='<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>';}return s;}
+function skelEvo(){var h=[62,88,48,104,74,96,58,110,82,66,92,54,78,100],s="";for(var i=0;i<14;i++){s+='<div class="evo-day"><div class="evo-bars"><div class="sk" style="width:22px;height:'+h[i]+'px;border-radius:6px 6px 0 0"></div></div><span class="sk" style="width:30px;height:10px"></span></div>';}return s;}
+function skelRows(){var nw=[72,54,88,63,47],fw=[78,56,88,64,42],s="";for(var i=0;i<5;i++){s+='<div class="row"><div class="nm"><span class="sk" style="width:'+nw[i]+'%;height:12px"></span><span class="sk" style="width:40%;height:10px;margin-top:6px"></span></div><div class="track"><div class="sk" style="width:'+fw[i]+'%;height:100%;border-radius:12px"></div></div></div>';}return s;}
+function periodFiltered(){
+  var cut=periodDays?Date.now()-periodDays*86400000:0;
+  return hist.filter(function(r){return r.cc===paisSel&&r.at>=cut});
+}
+function aggr(tests){
+  if(!tests.length)return null;
+  var avg=function(k){return tests.reduce(function(s,r){return s+r[k]},0)/tests.length};
+  var jits=tests.filter(function(r){return r.jit>0});
+  var avgJ=jits.length?jits.reduce(function(s,r){return s+r.jit},0)/jits.length:0;
+  var ds=tests.map(function(r){return r.d}).sort(function(a,b){return a-b});
+  var pct=function(p){return ds[Math.min(ds.length-1,Math.floor(p*ds.length))]||0};
+  return {n:tests.length,avgD:avg("d"),avgU:avg("u"),avgP:avg("p"),avgJ:avgJ,p50:pct(0.5),p90:pct(0.9),p95:pct(0.95),last:Math.max.apply(null,tests.map(function(r){return r.at}))};
+}
+function render(fh){
+  if(!fh.length){
+    $("perDayHint").textContent="";
+    if(histState==="loading"){
+      $("periodLine").textContent="";
+      $("stats").innerHTML=skelStats();
+      $("perDay").innerHTML=skelEvo();
+      $("byCountry").innerHTML=skelRows();$("byBrowser").innerHTML=skelRows();$("byDevice").innerHTML=skelRows();
+      return;
+    }
+    if(histState!=="erro"){
+      $("stats").innerHTML=stat("Medições","0","","no período","var(--dl)")+stat("Operadoras","0","","identificadas","var(--dl)")+stat("Países","0","","com medições","var(--dl)")+stat("Download médio","–","Mbps","sem dados","var(--dl)")+stat("Upload médio","–","Mbps","sem dados","var(--ul)")+stat("Ping médio","–","ms","sem dados","var(--png)")+stat("Jitter médio","–","ms","sem dados","var(--ok)")+stat("Última atualização","–","","nenhuma medição","var(--ok)")+stat("Maior download","–","Mbps","sem dados","var(--dl)");
+      $("periodLine").textContent=semTestesPais();
+      $("perDay").innerHTML='<p class="empty">'+semTestesPais()+'</p>';
+      $("byCountry").innerHTML=barRows([],1);$("byBrowser").innerHTML=barRows([],1);$("byDevice").innerHTML=barRows([],1);
+      return;
+    }
+    $("periodLine").textContent="";
+    $("stats").innerHTML="";
+    var msg=histState==="erro"?"Não consegui carregar as estatísticas. Verifique sua conexão e recarregue a página.":"Nenhuma medição ainda.";
+    $("perDay").innerHTML='<p class="empty">'+msg+'</p>';
+    $("byCountry").innerHTML="";$("byBrowser").innerHTML="";$("byDevice").innerHTML="";
+    return;
+  }
+  var avg=function(k){return fh.reduce(function(s,r){return s+r[k]},0)/fh.length};
+  var last=Math.max.apply(null,fh.map(function(r){return r.at}));
+  var first=Math.min.apply(null,fh.map(function(r){return r.at}));
+  var isps={};
+  fh.forEach(function(r){var n=shortName(friendlyISP(r.isp||""))||"Não identificado";isps[n]=(isps[n]||0)+1;});
+  var ispList=Object.keys(isps).map(function(k){return {name:k,n:isps[k]};}).sort(function(a,b){return b.n-a.n;});
+  var countries={};
+  fh.forEach(function(r){var c=r.cc||"–";countries[c]=(countries[c]||0)+1;});
+  var ccList=Object.keys(countries).map(function(k){return {name:k,n:countries[k]};}).sort(function(a,b){return b.n-a.n;});
+  var jits=fh.filter(function(r){return r.jit>0});
+  var avgJ=jits.length?jits.reduce(function(s,r){return s+r.jit},0)/jits.length:0;
+  $("stats").innerHTML=
+    stat("Medições",fh.length.toLocaleString("pt-BR"),"","no período","var(--dl)")+
+    stat("Operadoras",ispList.length.toLocaleString("pt-BR"),"","identificadas","var(--dl)")+
+    stat("Países",ccList.length.toLocaleString("pt-BR"),"","com medições","var(--dl)")+
+    stat("Download médio",f(avg("d"),"d"),"Mbps","geral","var(--dl)")+
+    stat("Upload médio",f(avg("u"),"u"),"Mbps","geral","var(--ul)")+
+    stat("Ping médio",f(avg("p"),"p"),"ms","geral","var(--png)")+
+    stat("Jitter médio",avgJ?f(avgJ,"p"):"–","ms","geral","var(--ok)")+
+    stat("Última atualização",dtFmt(last),"","última medição","var(--ok)")+
+    stat("Maior download",f(Math.max.apply(null,fh.map(function(r){return r.d})),"d"),"Mbps","em um só teste","var(--dl)");
+  $("periodLine").textContent=paisNome()+" · Período analisado: "+dFmt(first)+" a "+dFmt(last)+" · "+fh.length.toLocaleString("pt-BR")+" medições · "+fh.filter(function(r){return paisSel==="US"?r.us:r.uf}).length.toLocaleString("pt-BR")+" com estado registrado.";
+  var days={};
+  fh.forEach(function(r){
+    var d=new Date(r.at);
+    var k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    if(!days[k])days[k]={n:0,label:d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})};
+    days[k].n++;
+  });
+  var ks=Object.keys(days).sort().slice(-14);
+  var maxDay=Math.max.apply(null,ks.map(function(k){return days[k].n}))||1;
+  $("perDay").innerHTML=ks.map(function(k){
+    var g=days[k];
+    var h=Math.max(3,g.n/maxDay*110);
+    return '<div class="evo-day"><div class="evo-bars"><div class="ebar d" style="height:'+h+'px" title="'+g.label+': '+g.n+' testes"></div></div><span>'+g.label+'</span></div>';
+  }).join("");
+  $("perDayHint").textContent="Passe o cursor sobre uma barra para ver a quantidade de testes daquele dia.";
+  var maxCc=Math.max.apply(null,ccList.map(function(x){return x.n}))||1;
+  $("byCountry").innerHTML=barRows(ccList.map(function(x){return {name:PAIS_NOME[x.name]||x.name,n:x.n,c:"var(--png)"};}),maxCc);
+  var brws={},devs={};
+  fh.forEach(function(r){
+    var b=r.brw||"–";brws[b]=(brws[b]||0)+1;
+    var d=r.dev||"–";devs[d]=(devs[d]||0)+1;
+  });
+  var brwList=Object.keys(brws).map(function(k){return {name:k,n:brws[k]};}).sort(function(a,b){return b.n-a.n;}).slice(0,8);
+  var maxBrw=Math.max.apply(null,brwList.map(function(x){return x.n}))||1;
+  $("byBrowser").innerHTML=barRows(brwList.map(function(x){return {name:x.name,n:x.n,c:"var(--dl)"};}),maxBrw);
+  var devList=Object.keys(devs).map(function(k){return {name:k,n:devs[k]};}).sort(function(a,b){return b.n-a.n;}).slice(0,8);
+  var maxDev=Math.max.apply(null,devList.map(function(x){return x.n}))||1;
+  $("byDevice").innerHTML=barRows(devList.map(function(x){return {name:x.name,n:x.n,c:"var(--ul)"};}),maxDev);
+}
+function obsRenderDesempenho(fh){
+  if(!fh.length){
+    if(histState==="loading"){$("obs-desempenho").innerHTML=Array.from({length:6},function(){return '<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>'}).join("");return;}
+    $("obs-desempenho").innerHTML=stat("Download P50","–","Mbps","sem dados","var(--dl)")+stat("Download P90","–","Mbps","sem dados","var(--dl)")+stat("Download P95","–","Mbps","sem dados","var(--dl)")+stat("Download máximo","–","Mbps","sem dados","var(--dl)")+stat("Ping mínimo","–","ms","sem dados","var(--png)")+stat("Ping máximo","–","ms","sem dados","var(--png)");return;
+  }
+  var g=aggr(fh);
+  $("obs-desempenho").innerHTML=
+    stat("Download P50",f(g.p50,"d"),"Mbps","metade dos testes ficou abaixo","var(--dl)")+
+    stat("Download P90",f(g.p90,"d"),"Mbps","90% dos testes ficaram abaixo","var(--dl)")+
+    stat("Download P95",f(g.p95,"d"),"Mbps","95% dos testes ficaram abaixo","var(--dl)")+
+    stat("Download máximo",f(Math.max.apply(null,fh.map(function(r){return r.d})),"d"),"Mbps","maior teste do período","var(--dl)")+
+    stat("Ping mínimo",f(Math.min.apply(null,fh.map(function(r){return r.p})),"p"),"ms","menor latência do período","var(--png)")+
+    stat("Ping máximo",f(Math.max.apply(null,fh.map(function(r){return r.p})),"p"),"ms","maior latência do período","var(--png)");
+}
+const OBS_OPS_PALETTE=["#38bdf8","#818cf8","#34d399","#f59e0b","#f472b6","#22d3ee","#a3e635","#fb7185"];
+let obsOpsCur="d";
+const OBS_OPS_M={
+  d:{t:"Download médio por operadora",u:"Mbps",s:"Quanto maior, melhor"},
+  n:{t:"Testes por operadora",u:"testes",s:"Quantidade de testes no período"}
+};
+function obsRenderOperadoras(fh){
+  if(!fh.length){
+    if(histState==="loading"){
+      $("obs-opsTitle").innerHTML='<span class="sk" style="width:55%;height:18px"></span>';
+      $("obs-opsSub").textContent="";$("obs-donut").innerHTML="";$("obs-donutCenter").innerHTML='<span class="sk" style="width:90px;height:90px;border-radius:50%"></span>';$("obs-donutLegend").innerHTML='<div class="leg-row"><span class="sk" style="width:60%;height:12px"></span></div><div class="leg-row"><span class="sk" style="width:50%;height:12px"></span></div>';$("obs-opsHint").textContent="";return;
+    }
+    $("obs-opsTitle").textContent=histState==="erro"?"Não consegui carregar os testes.":semTestesPais();
+    $("obs-opsSub").textContent="";$("obs-donut").innerHTML="";$("obs-donutCenter").innerHTML="";$("obs-donutLegend").innerHTML="";$("obs-opsHint").textContent="";return;
+  }
+  var groups={};
+  fh.forEach(function(r){
+    var name=shortName(friendlyISP(r.isp||""))||"Não identificado";
+    if(name==="Cloudflare"||name==="Não identificado")return;
+    if(!groups[name])groups[name]=[];
+    groups[name].push(r);
+  });
+  var arr=Object.keys(groups).map(function(k){var g=aggr(groups[k]);g.name=k;return g;});
+  if(obsOpsCur==="d")arr=arr.filter(function(g){return g.n>=MIN_SAMPLES;}).sort(function(a,b){return b.avgD-a.avgD;});
+  else arr.sort(function(a,b){return b.n-a.n;});
+  if(!arr.length){
+    $("obs-opsTitle").textContent=obsOpsCur==="d"?"Ainda não há operadoras com amostra suficiente.":"Nenhuma operadora neste período.";
+    $("obs-opsSub").textContent="";$("obs-donut").innerHTML="";$("obs-donutCenter").innerHTML="";$("obs-donutLegend").innerHTML="";
+    $("obs-opsHint").textContent=obsOpsCur==="d"?"Ainda não há operadoras com amostra suficiente (5+ testes) neste período.":"";
+    return;
+  }
+  const m=OBS_OPS_M[obsOpsCur],key=obsOpsCur==="d"?"avgD":"n";
+  var items=arr.map(function(g){return {name:g.name,val:key==="avgD"?g.avgD:g.n,n:g.n,avgD:g.avgD};});
+  var shown=items.slice(0,7),rest=items.slice(7);
+  if(rest.length){
+    var oVal=rest.reduce(function(a,g){return a+g.val;},0);
+    var oN=rest.reduce(function(a,g){return a+g.n;},0);
+    var oAvgD=rest.reduce(function(a,g){return a+g.avgD*g.n;},0)/oN;
+    shown.push({name:"Outras",val:oVal,n:oN,avgD:oAvgD,outras:rest.length});
+  }
+  const tot=shown.reduce(function(a,g){return a+g.val;},0)||1;
+  const best=shown[0];
+  const R=80,C=2*Math.PI*R;
+  let acc=0;
+  $("obs-opsTitle").textContent=m.t;
+  $("obs-opsSub").textContent=m.s+" · em "+m.u;
+  $("obs-donut").innerHTML=shown.map(function(r,i){
+    const frac=r.val/tot;
+    const len=Math.max(0,frac*C-2);
+    const tip=obsOpsCur==="d"?esc(r.name)+": "+f(r.val,"d")+" Mbps · "+r.n+" testes":esc(r.name)+": "+r.val.toLocaleString("pt-BR")+" testes";
+    const el=`<circle class="slice" cx="100" cy="100" r="${R}" stroke="${OBS_OPS_PALETTE[i%OBS_OPS_PALETTE.length]}" stroke-dasharray="${len.toFixed(1)} ${(C-len).toFixed(1)}" stroke-dashoffset="${(-acc).toFixed(1)}"><title>${tip}</title></circle>`;
+    acc+=frac*C;
+    return el;
+  }).join("");
+  $("obs-donutCenter").innerHTML=obsOpsCur==="d"
+    ?"<b>"+f(best.val,"d")+" Mbps</b><span>maior download médio</span><small>"+esc(best.name)+"</small>"
+    :"<b>"+best.val.toLocaleString("pt-BR")+" testes</b><span>mais testes</span><small>"+esc(best.name)+"</small>";
+  $("obs-donutLegend").innerHTML=shown.map(function(r,i){
+    const isBest=r===best;
+    const valTxt=obsOpsCur==="d"?f(r.val,"d")+" Mbps":r.val.toLocaleString("pt-BR")+" testes";
+    const subTxt=r.outras?r.outras+" operadoras":(obsOpsCur==="d"?r.n.toLocaleString("pt-BR")+" "+(r.n===1?"teste":"testes"):"download médio "+f(r.avgD,"d")+" Mbps");
+    return '<div class="leg-row"><span class="leg-dot" style="background:'+OBS_OPS_PALETTE[i%OBS_OPS_PALETTE.length]+'"></span><span class="nm">'+esc(r.name)+'</span><span class="vl'+(isBest?" best":"")+'">'+valTxt+'</span><small>'+subTxt+'</small></div>';
+  }).join("");
+  $("obs-opsHint").textContent="Cada fatia é a parte da operadora no total da métrica entre as exibidas. O valor em verde é o melhor."+(obsOpsCur==="d"?" No download médio, só entram operadoras com pelo menos "+MIN_SAMPLES+" testes.":"");
+  document.querySelectorAll("#obsOpsSteps .step").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===obsOpsCur));
+}
+function obsRenderEvolucao(fh){
+  var days={};
+  fh.forEach(function(r){
+    var d=new Date(r.at);
+    var k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+    if(!days[k])days[k]={d:[],u:[],n:0,label:d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})};
+    days[k].d.push(r.d);days[k].u.push(r.u);days[k].n++;
+  });
+  var ks=Object.keys(days).sort();
+  if(ks.length<2){
+    if(!fh.length&&histState==="loading"){
+      var h=[62,88,48,104,74,96,58,110,82,66,92,54,78,100],s="";
+      for(var i=0;i<14;i++){s+='<div class="evo-day"><div class="evo-bars"><div class="sk" style="width:22px;height:'+h[i]+'px;border-radius:6px 6px 0 0"></div><div class="sk" style="width:22px;height:'+Math.round(h[i]*0.6)+'px;border-radius:6px 6px 0 0"></div></div><span class="sk" style="width:30px;height:10px"></span></div>';}
+      $("obs-evo").innerHTML=s;$("obs-evoHint").textContent="";return;
+    }
+    $("obs-evo").innerHTML="";
+    $("obs-evoHint").textContent=ks.length===1?"Ainda há medições em apenas 1 dia. A evolução aparece quando houver medições em pelo menos 2 dias diferentes.":"Sem dados suficientes para mostrar a evolução.";
+    return;
+  }
+  var avg=function(a){return a.reduce(function(s,v){return s+v},0)/a.length};
+  var maxD=Math.max.apply(null,ks.map(function(k){return avg(days[k].d)}))||1;
+  $("obs-evo").innerHTML=ks.map(function(k){
+    var g=days[k],ad=avg(g.d),au=avg(g.u);
+    var hd=Math.max(3,ad/maxD*110),hu=Math.max(3,au/maxD*110);
+    return '<div class="evo-day"><div class="evo-bars"><div class="ebar d" style="height:'+hd+'px" title="'+g.label+': download '+f(ad,"d")+' Mbps ('+g.n+' testes)"></div><div class="ebar u" style="height:'+hu+'px" title="'+g.label+': upload '+f(au,"u")+' Mbps ('+g.n+' testes)"></div></div><span>'+g.label+'</span></div>';
+  }).join("");
+  $("obs-evoHint").textContent="Cada dia mostra a média de download (azul) e upload (laranja) das medições daquele dia. Passe o cursor sobre uma barra para ver o valor exato e a quantidade de testes.";
+}
+function obsRenderRegioes(fh){
+  if(!fh.length){
+    if(histState==="loading"){$("obs-regioes").innerHTML=Array.from({length:5},function(){return '<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>'}).join("");return;}
+    /* sem testes: os cartões abaixo mostram "sem dados" */
+  }
+  $("obs-regioes").innerHTML=Object.keys(REGIOES).map(function(reg){
+    var tests=[];
+    REGIOES[reg].forEach(function(uf){fh.forEach(function(r){if(r.uf===uf)tests.push(r);});});
+    var g=aggr(tests);
+    if(!g)return '<div class="regiao"><b>'+reg+'</b><span>Sem dados neste período.</span><span>O estado (UF) só passou a ser registrado em 11 de dezembro de 2026.</span></div>';
+    var conf=g.n>=MIN_REGIAO;
+    return '<div class="regiao"><b>'+reg+'</b><span class="rv">'+f(g.avgD,"d")+' Mbps</span><span>Download médio · '+g.n.toLocaleString("pt-BR")+' testes · ping '+f(g.avgP,"p")+' ms</span><span>'+(conf?"":"Amostra insuficiente (mínimo de "+MIN_REGIAO+" testes)")+'</span></div>';
+  }).join("");
+}
+/* faixas absolutas de cor: download (maior é melhor) e latência (menor é melhor) */
+function corDownload(v){if(v<10)return"#ef4444";if(v<50)return"#f59e0b";if(v<100)return"#84cc16";return"#22c55e";}
+function corLatencia(v){if(v<20)return"#22c55e";if(v<50)return"#84cc16";if(v<100)return"#f59e0b";return"#ef4444";}
+function mapaRenderStats(fh){
+  if(!fh.length){
+    if(histState==="loading"){$("mapa-stats").innerHTML=Array.from({length:3},function(){return '<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>'}).join("");return;}
+    $("mapa-stats").innerHTML=stat("Estados com dados","0","","de 27 estados","var(--dl)")+stat("Testes com UF","0","","de 0 no período","var(--dl)")+stat("Última atualização","–","","nenhuma medição","var(--ok)");return;
+  }
+  var comUF=fh.filter(function(r){return r.uf});
+  var ufs=Object.keys(mapaBYUF).length;
+  var last=Math.max.apply(null,fh.map(function(r){return r.at}));
+  var first=Math.min.apply(null,fh.map(function(r){return r.at}));
+  $("mapa-stats").innerHTML=
+    stat("Estados com dados",ufs,"","de 27 estados","var(--dl)")+
+    stat("Testes com UF",comUF.length.toLocaleString("pt-BR"),"","de "+fh.length.toLocaleString("pt-BR")+" no período","var(--dl)")+
+    stat("Última atualização",dtFmt(last),"","última medição registrada","var(--ok)");
+  
+}
+function mapaRenderMapa(){
+  var aviso=$("mapa-aviso");
+  var comUF=periodFiltered().filter(function(r){return r.uf}).length;
+  if(histState==="loading"){
+    aviso.innerHTML='<p class="empty"><span class="sk" style="width:70%;height:13px"></span></p>';return;
+  }
+  if(histState==="erro"){
+    aviso.innerHTML='<p class="empty">Não consegui carregar os testes. Verifique sua conexão e recarregue a página.</p>';return;
+  }
+  if(!comUF){
+    aviso.innerHTML='<p class="empty"><b>Sem dados ainda.</b> Nenhum teste do Brasil com estado registrado neste período — os testes novos passam a alimentar o mapa. Volte em alguns dias.</p>';
+  }else{
+    aviso.innerHTML="";
+  }
+  var legenda=$("mapa-legenda");
+  if(mapaCur==="d"){
+    legenda.innerHTML='<span><i style="background:#ef4444"></i>menos de 10 Mbps</span><span><i style="background:#f59e0b"></i>10 a 50 Mbps</span><span><i style="background:#84cc16"></i>50 a 100 Mbps</span><span><i style="background:#22c55e"></i>100 Mbps ou mais</span><span><i style="background:#2a3b4d"></i>amostra insuficiente (menos de '+MIN_ESTADO+' testes)</span><span><i style="background:#1a2635"></i>sem dados</span>';
+  }else{
+    legenda.innerHTML='<span><i style="background:#22c55e"></i>menos de 20 ms</span><span><i style="background:#84cc16"></i>20 a 50 ms</span><span><i style="background:#f59e0b"></i>50 a 100 ms</span><span><i style="background:#ef4444"></i>100 ms ou mais</span><span><i style="background:#2a3b4d"></i>amostra insuficiente (menos de '+MIN_ESTADO+' testes)</span><span><i style="background:#1a2635"></i>sem dados</span>';
+  }
+  document.querySelectorAll(".brmap path").forEach(function(p){
+    var uf=p.getAttribute("data-uf");
+    var g=mapaBYUF[uf];
+    p.classList.remove("sem","insuf");
+    p.classList.toggle("sel",uf===mapaSelUF);
+    if(!g){p.classList.add("sem");p.style.fill="";p.setAttribute("title",ESTADOS[uf]+" — sem dados");return;}
+    if(g.n<MIN_ESTADO){p.classList.add("insuf");p.style.fill="";p.setAttribute("title",ESTADOS[uf]+" — amostra insuficiente ("+g.n+" testes)");return;}
+    var v=mapaCur==="d"?g.avgD:g.avgP;
+    p.style.fill=mapaCur==="d"?corDownload(v):corLatencia(v);
+    p.setAttribute("title",ESTADOS[uf]+" — "+(mapaCur==="d"?f(g.avgD,"d")+" Mbps":f(g.avgP,"p")+" ms")+" · "+g.n+" testes");
+  });
+  document.querySelectorAll("#mapaSteps .step").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===mapaCur));
+}
+function mapaRenderDetalhe(){
+  if(!mapaSelUF){
+    $("mapa-detTitulo").textContent="Detalhe do estado";
+    $("mapa-detSub").textContent="Toque em um estado no mapa ou na tabela.";
+    $("mapa-detStats").innerHTML="";return;
+  }
+  var g=mapaBYUF[mapaSelUF];
+  var nome=ESTADOS[mapaSelUF]+" ("+mapaSelUF+")";
+  $("mapa-detTitulo").textContent=nome;
+  if(!g){
+    $("mapa-detSub").textContent="Sem dados neste período.";
+    $("mapa-detStats").innerHTML="";return;
+  }
+  var conf=g.n>=MIN_ESTADO;
+  $("mapa-detSub").textContent=conf?"Médias de "+g.n+" testes no período.":"Amostra insuficiente: apenas "+g.n+" teste"+(g.n===1?"":"s")+" — os valores abaixo não são confiáveis para comparar.";
+  $("mapa-detStats").innerHTML=
+    stat("Download",f(g.avgD,"d"),"Mbps","média","var(--dl)")+
+    stat("Upload",f(g.avgU,"u"),"Mbps","média","var(--ul)")+
+    stat("Ping",f(g.avgP,"p"),"ms","média","var(--png)")+
+    stat("Jitter",g.avgJ?f(g.avgJ,"p"):"–","ms","variação da latência","var(--ok)")+
+    stat("Testes",g.n.toLocaleString("pt-BR"),"","neste estado","var(--dl)")+
+    stat("Status",conf?"Confiável":"Amostra insuficiente","","mínimo de "+MIN_ESTADO+" testes",conf?"var(--ok)":"var(--ul)");
+}
+function mapaRenderTabela(){
+  if(!hist.length){
+    $("mapa-verTodos").hidden=true;
+    $("mapa-tabEstados").classList.remove("expandido");
+    if(histState==="loading"){
+      $("mapa-tbEstados").innerHTML='<tr><td colspan="7"><span class="sk" style="width:70%;height:13px"></span></td></tr><tr><td colspan="7"><span class="sk" style="width:55%;height:13px"></span></td></tr><tr><td colspan="7"><span class="sk" style="width:62%;height:13px"></span></td></tr>';
+      $("mapa-tabState").innerHTML="";return;
+    }
+    $("mapa-tbEstados").innerHTML="";
+    $("mapa-tabState").innerHTML='<p class="empty">'+(histState==="erro"?"Não consegui carregar os testes. Verifique sua conexão e recarregue a página.":"Nenhum teste neste período.")+'</p>';
+    return;
+  }
+  $("mapa-tabState").innerHTML="";
+  var rows=Object.keys(ESTADOS).map(function(uf){
+    var g=mapaBYUF[uf];
+    return {uf:uf,nome:ESTADOS[uf],g:g||null};
+  });
+  rows.sort(function(a,b){
+    if((a.g?a.g.n:0)===0&&(b.g?b.g.n:0)===0)return a.nome.localeCompare(b.nome,"pt-BR");
+    if((a.g?a.g.n:0)===0)return 1;
+    if((b.g?b.g.n:0)===0)return -1;
+    return b.g.avgD-a.g.avgD;
+  });
+  var comDados=rows.filter(function(r){return r.g&&r.g.n>0});
+  var semDados=rows.length-comDados.length;
+  $("mapa-tbEstados").innerHTML=rows.map(function(r){
+    var g=r.g;
+    var extra=(g&&g.n>0)?"":' class="extra"';
+    var status=!g?'<span class="badge">sem dados</span>':(g.n>=MIN_ESTADO?'<span class="badge lead">confiável</span>':'<span class="badge warn">amostra insuficiente</span>');
+    return '<tr data-uf="'+r.uf+'"'+extra+' style="cursor:pointer">'+
+      '<td data-label="Estado">'+esc(r.nome)+' ('+r.uf+')</td>'+
+      '<td data-label="Testes">'+(g?g.n.toLocaleString("pt-BR"):"0")+'</td>'+
+      '<td data-label="Download">'+(g?f(g.avgD,"d")+" Mbps":"–")+'</td>'+
+      '<td data-label="Upload">'+(g?f(g.avgU,"u")+" Mbps":"–")+'</td>'+
+      '<td data-label="Ping">'+(g?f(g.avgP,"p")+" ms":"–")+'</td>'+
+      '<td data-label="Jitter">'+(g&&g.avgJ?f(g.avgJ,"p")+" ms":"–")+'</td>'+
+      '<td data-label="Status">'+status+'</td></tr>';
+  }).join("");
+  var bt=$("mapa-verTodos");
+  if(semDados>0){
+    bt.hidden=false;
+  }else{
+    bt.hidden=true;
+    $("mapa-tabEstados").classList.remove("expandido");
+    bt.textContent="Ver todos os 27 estados";
+  }
+}
+function mapaRefresh(fh){
+  mapaBYUF={};mapaBYREG={};
+  fh.forEach(function(r){
+    if(!r.uf)return;
+    if(!mapaBYUF[r.uf])mapaBYUF[r.uf]={tests:[]};
+    mapaBYUF[r.uf].tests.push(r);
+  });
+  Object.keys(mapaBYUF).forEach(function(uf){mapaBYUF[uf]=aggr(mapaBYUF[uf].tests);});
+  Object.keys(REGIOES).forEach(function(reg){
+    var tests=[];
+    REGIOES[reg].forEach(function(uf){
+      fh.forEach(function(r){if(r.uf===uf)tests.push(r);});
+    });
+    mapaBYREG[reg]=aggr(tests);
+  });
+  if(mapaSelUF&&!mapaBYUF[mapaSelUF])mapaSelUF=null;
+  mapaRenderStats(fh);
+  mapaRenderMapa();
+  mapaRenderDetalhe();
+  
+  mapaRenderTabela();
+}
+/* mapa dos Estados Unidos (mesmo padrão do Brasil) */
+function usRenderStats(fh){
+  if(!fh.length){
+    if(histState==="loading"){$("us-stats").innerHTML=Array.from({length:3},function(){return '<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>'}).join("");return;}
+    $("us-stats").innerHTML=stat("Estados com dados","0","","de 51 estados","var(--dl)")+stat("Testes com estado","0","","de 0 no período","var(--dl)")+stat("Última atualização","–","","nenhuma medição","var(--ok)");return;
+  }
+  var comUS=fh.filter(function(r){return r.us});
+  var ufs=Object.keys(usBYUF).length;
+  var last=Math.max.apply(null,fh.map(function(r){return r.at}));
+  $("us-stats").innerHTML=
+    stat("Estados com dados",ufs,"","de 51 estados","var(--dl)")+
+    stat("Testes com estado",comUS.length.toLocaleString("pt-BR"),"","de "+fh.length.toLocaleString("pt-BR")+" no período","var(--dl)")+
+    stat("Última atualização",dtFmt(last),"","última medição registrada","var(--ok)");
+}
+function usRenderMapa(){
+  var aviso=$("us-aviso");
+  var comUS=periodFiltered().filter(function(r){return r.us}).length;
+  if(histState==="loading"){
+    aviso.innerHTML='<p class="empty"><span class="sk" style="width:70%;height:13px"></span></p>';return;
+  }
+  if(histState==="erro"){
+    aviso.innerHTML='<p class="empty">Não consegui carregar os testes. Verifique sua conexão e recarregue a página.</p>';return;
+  }
+  if(!comUS){
+    aviso.innerHTML='<p class="empty"><b>Sem dados ainda.</b> Nenhum teste dos Estados Unidos com estado registrado neste período — os testes novos passam a alimentar o mapa. Volte em alguns dias.</p>';
+  }else{
+    aviso.innerHTML="";
+  }
+  var legenda=$("us-legenda");
+  if(usCur==="d"){
+    legenda.innerHTML='<span><i style="background:#ef4444"></i>menos de 10 Mbps</span><span><i style="background:#f59e0b"></i>10 a 50 Mbps</span><span><i style="background:#84cc16"></i>50 a 100 Mbps</span><span><i style="background:#22c55e"></i>100 Mbps ou mais</span><span><i style="background:#2a3b4d"></i>amostra insuficiente (menos de '+MIN_ESTADO+' testes)</span><span><i style="background:#1a2635"></i>sem dados</span>';
+  }else{
+    legenda.innerHTML='<span><i style="background:#22c55e"></i>menos de 20 ms</span><span><i style="background:#84cc16"></i>20 a 50 ms</span><span><i style="background:#f59e0b"></i>50 a 100 ms</span><span><i style="background:#ef4444"></i>100 ms ou mais</span><span><i style="background:#2a3b4d"></i>amostra insuficiente (menos de '+MIN_ESTADO+' testes)</span><span><i style="background:#1a2635"></i>sem dados</span>';
+  }
+  document.querySelectorAll(".usmap [data-uf]").forEach(function(p){
+    var uf=p.getAttribute("data-uf");
+    var g=usBYUF[uf];
+    p.classList.remove("sem","insuf");
+    p.classList.toggle("sel",uf===usSelUF);
+    if(!g){p.classList.add("sem");p.style.fill="";p.setAttribute("title",ESTADOS_US[uf]+" — sem dados");return;}
+    if(g.n<MIN_ESTADO){p.classList.add("insuf");p.style.fill="";p.setAttribute("title",ESTADOS_US[uf]+" — amostra insuficiente ("+g.n+" testes)");return;}
+    var v=usCur==="d"?g.avgD:g.avgP;
+    p.style.fill=usCur==="d"?corDownload(v):corLatencia(v);
+    p.setAttribute("title",ESTADOS_US[uf]+" — "+(usCur==="d"?f(g.avgD,"d")+" Mbps":f(g.avgP,"p")+" ms")+" · "+g.n+" testes)");
+  });
+  document.querySelectorAll("#usSteps .step").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===usCur));
+}
+function usRenderDetalhe(){
+  if(!usSelUF){
+    $("us-detTitulo").textContent="Detalhe do estado";
+    $("us-detSub").textContent="Toque em um estado no mapa ou na tabela.";
+    $("us-detStats").innerHTML="";return;
+  }
+  var g=usBYUF[usSelUF];
+  var nome=ESTADOS_US[usSelUF]+" ("+usSelUF+")";
+  $("us-detTitulo").textContent=nome;
+  if(!g){
+    $("us-detSub").textContent="Sem dados neste período.";
+    $("us-detStats").innerHTML="";return;
+  }
+  var conf=g.n>=MIN_ESTADO;
+  $("us-detSub").textContent=conf?"Médias de "+g.n+" testes no período.":"Amostra insuficiente: apenas "+g.n+" teste"+(g.n===1?"":"s")+" — os valores abaixo não são confiáveis para comparar.";
+  $("us-detStats").innerHTML=
+    stat("Download",f(g.avgD,"d"),"Mbps","média","var(--dl)")+
+    stat("Upload",f(g.avgU,"u"),"Mbps","média","var(--ul)")+
+    stat("Ping",f(g.avgP,"p"),"ms","média","var(--png)")+
+    stat("Jitter",g.avgJ?f(g.avgJ,"p"):"–","ms","variação da latência","var(--ok)")+
+    stat("Testes",g.n.toLocaleString("pt-BR"),"","neste estado","var(--dl)")+
+    stat("Status",conf?"Confiável":"Amostra insuficiente","","mínimo de "+MIN_ESTADO+" testes",conf?"var(--ok)":"var(--ul)");
+}
+function usRenderTabela(){
+  if(!hist.length){
+    $("us-verTodos").hidden=true;
+    $("us-tabEstados").classList.remove("expandido");
+    if(histState==="loading"){
+      $("us-tbEstados").innerHTML='<tr><td colspan="7"><span class="sk" style="width:70%;height:13px"></span></td></tr><tr><td colspan="7"><span class="sk" style="width:55%;height:13px"></span></td></tr><tr><td colspan="7"><span class="sk" style="width:62%;height:13px"></span></td></tr>';
+      $("us-tabState").innerHTML="";return;
+    }
+    $("us-tbEstados").innerHTML="";
+    $("us-tabState").innerHTML='<p class="empty">'+(histState==="erro"?"Não consegui carregar os testes. Verifique sua conexão e recarregue a página.":"Nenhum teste neste período.")+'</p>';
+    return;
+  }
+  $("us-tabState").innerHTML="";
+  var rows=Object.keys(ESTADOS_US).map(function(uf){
+    var g=usBYUF[uf];
+    return {uf:uf,nome:ESTADOS_US[uf],g:g||null};
+  });
+  rows.sort(function(a,b){
+    if((a.g?a.g.n:0)===0&&(b.g?b.g.n:0)===0)return a.nome.localeCompare(b.nome,"pt-BR");
+    if((a.g?a.g.n:0)===0)return 1;
+    if((b.g?b.g.n:0)===0)return -1;
+    return b.g.avgD-a.g.avgD;
+  });
+  var comDados=rows.filter(function(r){return r.g&&r.g.n>0});
+  var semDados=rows.length-comDados.length;
+  $("us-tbEstados").innerHTML=rows.map(function(r){
+    var g=r.g;
+    var extra=(g&&g.n>0)?"":' class="extra"';
+    var status=!g?'<span class="badge">sem dados</span>':(g.n>=MIN_ESTADO?'<span class="badge lead">confiável</span>':'<span class="badge warn">amostra insuficiente</span>');
+    return '<tr data-uf="'+r.uf+'"'+extra+' style="cursor:pointer">'+
+      '<td data-label="Estado">'+esc(r.nome)+' ('+r.uf+')</td>'+
+      '<td data-label="Testes">'+(g?g.n.toLocaleString("pt-BR"):"0")+'</td>'+
+      '<td data-label="Download">'+(g?f(g.avgD,"d")+" Mbps":"–")+'</td>'+
+      '<td data-label="Upload">'+(g?f(g.avgU,"u")+" Mbps":"–")+'</td>'+
+      '<td data-label="Ping">'+(g?f(g.avgP,"p")+" ms":"–")+'</td>'+
+      '<td data-label="Jitter">'+(g&&g.avgJ?f(g.avgJ,"p")+" ms":"–")+'</td>'+
+      '<td data-label="Status">'+status+'</td></tr>';
+  }).join("");
+  var bt=$("us-verTodos");
+  if(semDados>0){
+    bt.hidden=false;
+  }else{
+    bt.hidden=true;
+    $("us-tabEstados").classList.remove("expandido");
+    bt.textContent="Ver todos os 51 estados";
+  }
+}
+function usRenderRegioes(fh){
+  if(!fh.length){
+    if(histState==="loading"){$("us-regioes").innerHTML=Array.from({length:4},function(){return '<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>'}).join("");return;}
+    /* sem testes: os cartões abaixo mostram "sem dados" */
+  }
+  $("us-regioes").innerHTML=Object.keys(REGIOES_US).map(function(reg){
+    var tests=[];
+    REGIOES_US[reg].forEach(function(uf){fh.forEach(function(r){if(r.us===uf)tests.push(r);});});
+    var g=aggr(tests);
+    if(!g)return '<div class="regiao"><b>'+reg+'</b><span>Sem dados neste período.</span><span>O estado americano só passou a ser registrado em 11 de dezembro de 2026.</span></div>';
+    var conf=g.n>=MIN_REGIAO;
+    return '<div class="regiao"><b>'+reg+'</b><span class="rv">'+f(g.avgD,"d")+' Mbps</span><span>Download médio · '+g.n.toLocaleString("pt-BR")+' testes · ping '+f(g.avgP,"p")+' ms</span><span>'+(conf?"":"Amostra insuficiente (mínimo de "+MIN_REGIAO+" testes)")+'</span></div>';
+  }).join("");
+}
+function usRefresh(fh){
+  usBYUF={};
+  fh.forEach(function(r){
+    if(!r.us||!ESTADOS_US[r.us])return;
+    if(!usBYUF[r.us])usBYUF[r.us]={tests:[]};
+    usBYUF[r.us].tests.push(r);
+  });
+  Object.keys(usBYUF).forEach(function(uf){usBYUF[uf]=aggr(usBYUF[uf].tests);});
+  if(usSelUF&&!usBYUF[usSelUF])usSelUF=null;
+  usRenderStats(fh);
+  usRenderMapa();
+  usRenderDetalhe();
+  usRenderTabela();
+  usRenderRegioes(fh);
+}
+function aplicarPais(c){
+  paisSel=c;
+  $("mapaBR").hidden=c==="US";$("mapaUS").hidden=c!=="US";
+  document.querySelectorAll("#mapaPaisSteps .step").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===c));
+}
+function refresh(){
+  atualizarAvisoPais();
+  var fh=periodFiltered();
+  render(fh);
+  obsRenderDesempenho(fh);
+  obsRenderOperadoras(fh);
+  obsRenderEvolucao(fh);
+  obsRenderRegioes(fh);
+  mapaRefresh(fh);
+  usRefresh(fh);
+}
+$("period").addEventListener("change",function(){periodDays=+this.value;refresh();});
+$("clearFilters").addEventListener("click",function(){$("period").value="0";periodDays=0;aplicarPais("BR");refresh();});
+document.querySelectorAll("#mapaSteps .step").forEach(b=>b.onclick=()=>{mapaCur=b.dataset.m;mapaRenderMapa();});
+$("mapa-verTodos").addEventListener("click",function(){
+  var t=$("mapa-tabEstados");
+  var exp=t.classList.toggle("expandido");
+  this.textContent=exp?"Mostrar menos":"Ver todos os 27 estados";
+});
+document.querySelectorAll("#obsOpsSteps .step").forEach(b=>b.onclick=()=>{obsOpsCur=b.dataset.m;obsRenderOperadoras(periodFiltered());});
+document.querySelector(".brmap").addEventListener("click",function(e){
+  var p=e.target.closest("path");if(!p)return;
+  mapaSelUF=p.getAttribute("data-uf");
+  mapaRenderMapa();mapaRenderDetalhe();
+  var det=$("mapa-detTitulo");if(det)det.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("mapa-tbEstados").addEventListener("click",function(e){
+  var tr=e.target.closest("tr[data-uf]");if(!tr)return;
+  mapaSelUF=tr.getAttribute("data-uf");
+  mapaRenderMapa();mapaRenderDetalhe();
+  var det=$("mapa-detTitulo");if(det)det.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+document.querySelectorAll("#mapaPaisSteps .step").forEach(b=>b.onclick=()=>{
+  aplicarPais(b.dataset.c);
+  refresh();
+});
+document.querySelectorAll("#usSteps .step").forEach(b=>b.onclick=()=>{usCur=b.dataset.m;usRenderMapa();});
+$("us-verTodos").addEventListener("click",function(){
+  var t=$("us-tabEstados");
+  var exp=t.classList.toggle("expandido");
+  this.textContent=exp?"Mostrar menos":"Ver todos os 51 estados";
+});
+document.querySelector(".usmap").addEventListener("click",function(e){
+  var p=e.target.closest("[data-uf]");if(!p)return;
+  usSelUF=p.getAttribute("data-uf");
+  usRenderMapa();usRenderDetalhe();
+  var det=$("us-detTitulo");if(det)det.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("us-tbEstados").addEventListener("click",function(e){
+  var tr=e.target.closest("tr[data-uf]");if(!tr)return;
+  usSelUF=tr.getAttribute("data-uf");
+  usRenderMapa();usRenderDetalhe();
+  var det=$("us-detTitulo");if(det)det.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+function aplicarGlobal(v){
+  if(!v){histState="empty";hist=[];refresh();return;}
+  var list=Object.keys(v).map(function(k){return v[k]});
+  list.sort(function(a,b){return (b.at||0)-(a.at||0)});
+  hist=normHist(list);
+  histState=hist.length?"ok":"empty";
+  refresh();
+}
+function loadHistRest(){
+  fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200")
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+    .then(function(v){aplicarGlobal(v);})
+    .catch(function(){if(!hist.length){histState="erro";refresh();}});
+}
+var restTimer=null;
+function startRestPoll(){if(restTimer)return;restTimer=setInterval(function(){if(!fbReady)loadHistRest();},10000);}
+function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null;}}
+setTimeout(function(){if(!hist.length&&histState==="loading"){loadHistRest();startRestPoll();}},3000);
+var globalOk=false;
+function loadGlobal(){
+  if(globalOk)return;globalOk=true;
+  try{
+    var ref=firebase.database().ref("public/history").orderByChild("at").limitToLast(200);
+    ref.once("value").then(function(snap){aplicarGlobal(snap.val());}).catch(function(){});
+    ref.on("value",function(snap){aplicarGlobal(snap.val());});
+  }catch(e){}
+}
+refresh();
+window.addEventListener("fb-ready",function(){fbReady=true;stopRestPoll();loadGlobal()});
+</script>
+<script src="/footer.js"></script>
+</body>
+</html>

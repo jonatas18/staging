@@ -1,0 +1,18 @@
+[package]
+name = "velocidade-calc"
+version = "0.1.0"
+edition = "2021"
+description = "Motor de calculo do teste de velocidade (estatisticas e qualidade da conexao), compilado para WebAssembly"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+
+[profile.release]
+opt-level = 3
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = false

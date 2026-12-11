@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Teste de Velocidade">
+<meta name="theme-color" content="#080d14">
+<link rel="apple-touch-icon" href="https://jonatasnapivosk.com.br/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://jonatasnapivosk.com.br/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Suporte — Teste de velocidade</title>
+<meta name="description" content="Central de suporte do teste de velocidade: perguntas frequentes e como falar conosco.">
+<link rel="canonical" href="https://staging.jonatasnapivosk.com.br/suporte/">
+<link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/suporte/">
+<link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/suporte/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-FSyDL/7xCd+Am/kuLVOvytdbaJwSXKC4i7VAScIMrSI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="/loading.css">
+<script src="/loading.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--edge:#1c2a3a;--edge2:#142030}
+*{box-sizing:border-box}
+body{background:transparent;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+main{width:100%;max-width:860px;display:flex;flex-direction:column;gap:12px}
+a{color:var(--dl);text-decoration:none}
+a:hover{text-decoration:underline}
+header h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}
+.top .back{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.85rem}
+.top .back:hover{color:var(--ink)}
+.panel{background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;border:1px solid transparent;border-radius:18px;padding:14px;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
+.panel h2{font-size:1.05rem;margin:0 0 10px}
+.panel p{color:var(--ink);font-size:.92rem;line-height:1.55;margin:0 0 10px}
+.panel p:last-child{margin-bottom:0}
+.note{color:var(--muted);font-size:.78rem;line-height:1.5;margin:0}
+details{background:var(--panel);border:1px solid var(--edge2);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:600;font-size:.95rem;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:" +";color:var(--muted);float:right}
+details[open ] summary::after{content:" −"}
+details p{color:var(--ink);font-size:.9rem;line-height:1.55;margin:10px 0 0}
+details p a{color:var(--dl)}
+.btn{display:inline-block;padding:13px 20px;border-radius:12px;background:linear-gradient(90deg,#0369a1,#4338ca);color:#fff;font-weight:600;font-size:1rem;text-decoration:none}
+.btn:hover{text-decoration:none;opacity:.92}
+form label{display:block;color:var(--muted);font-size:.82rem;margin:12px 0 4px}
+form input,form select,form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:1rem}
+form textarea{resize:vertical;min-height:110px}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid var(--dl);outline-offset:1px}
+form .btn{width:100%;border:0;cursor:pointer;margin-top:14px}
+.err{color:#fca5a5;font-size:.85rem;min-height:1.2em;margin:10px 0 0}
+.foot{margin-top:6px;padding-top:14px;border-top:1px solid var(--edge2)}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.foot a{color:var(--muted);font-size:.78rem;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.foot a:hover{color:var(--ink);border-bottom-color:#38bdf866}
+.foot .copy{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.72rem}
+@media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
+/* barra de rolagem: ver /loading.css (compartilhado) */
+.foot nav{align-items:flex-start}
+.fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
+.fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
+@media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:6px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
+
+html{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
+header{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,#121d2b,#0d1520);box-shadow:0 1px 0 #ffffff0d inset,0 10px 30px -12px #000c}.logo{width:44px;height:44px;flex:none}
+header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
+</style>
+<link rel="stylesheet" href="/staging.css">
+</head>
+<body>
+<div class="staging-banner" role="note">AMBIENTE DE TESTE (staging)</div>
+<main>
+  <div class="top"><a class="back" href="/">← Teste de velocidade</a></div>
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1722"/><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><path d="M32 42 42 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>
+    <div><h1>Suporte</h1><p>Ajuda com o teste de velocidade, respostas para as dúvidas mais comuns e como falar conosco.</p></div>
+  </header>
+
+  <section class="panel">
+    <h2>Perguntas frequentes</h2>
+    <details>
+      <summary>Como funciona o teste?</summary>
+      <p>O teste mede a velocidade da sua conexão em cerca de 20 segundos — ping, download, upload, jitter, perda de pacotes e estabilidade. Cada fase de velocidade — download e upload — dura 8 segundos. Ele escolhe automaticamente o melhor servidor entre Cloudflare e Measurement Lab (M-Lab), de preferência um servidor no seu país. Ao final, o resultado entra no <a href="/medicoes/">histórico em tempo real</a>, junto com os testes de todos os visitantes, sem nome nem endereço IP.</p>
+    </details>
+    <details>
+      <summary>Por que minha velocidade é diferente da contratada?</summary>
+      <p>O teste mede a velocidade real naquele momento. A velocidade contratada é o máximo do plano, não uma garantia. O resultado pode ficar abaixo por causa do Wi-Fi (sinal fraco ou rede de 2,4 GHz), de outros aparelhos usando a rede ao mesmo tempo, do cabo, do roteador ou de congestionamento momentâneo. Para um resultado mais fiel, faça o teste perto do roteador, com poucos aparelhos conectados e, se possível, por cabo.</p>
+    </details>
+    <details>
+      <summary>Por que o upload aparece baixo ou zerado?</summary>
+      <p>Muitas conexões são assimétricas: o upload é bem menor que o download por decisão da operadora. Se o upload aparecer zerado, pode ser uma falha momentânea da medição ou da conexão. Tente rodar o teste de novo; se continuar zerado em várias tentativas, teste em outra rede ou outro navegador e nos avise pelo formulário abaixo.</p>
+    </details>
+    <details>
+      <summary>Por que os resultados variam entre um teste e outro?</summary>
+      <p>A internet varia o tempo todo: o servidor escolhido, a carga da rede, o sinal do Wi-Fi e outros aparelhos usando a conexão mudam o resultado. Por isso, faça o teste mais de uma vez e considere a média, não um único resultado.</p>
+    </details>
+    <details>
+      <summary>Meus dados são guardados?</summary>
+      <p>Os resultados dos testes (download, upload, ping, país, navegador, provedor e dispositivo) são guardados e exibidos no histórico público, sem nome nem endereço IP. O endereço IP e a localização aproximada ficam só em registros privados, visíveis apenas para o dono do site. Veja os detalhes na <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
+    </details>
+    <details>
+      <summary>Como peço a remoção de um resultado do histórico?</summary>
+      <p>Use o formulário abaixo (assunto "Remoção de resultado") e informe a data, a hora e os valores do teste. Como o histórico é global e anônimo, precisamos desses dados para localizar o resultado.</p>
+    </details>
+    <details>
+      <summary>O teste não carrega ou não funciona. O que fazer?</summary>
+      <p>Primeiro, confirme que a internet está funcionando em outros sites. Depois, recarregue a página e tente de novo. Se não resolver, tente em outro navegador ou desative temporariamente VPN e bloqueador de anúncios, que podem interferir no teste. Se o problema continuar, use o formulário abaixo contando o que aparece na tela.</p>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2>Fale conosco</h2>
+    <p>Não achou a resposta? Preencha o formulário. Responderemos assim que possível.</p>
+    <form id="cform" novalidate>
+      <label for="cnome">Seu nome</label>
+      <input id="cnome" type="text" autocomplete="name" required>
+      <label for="cemail">Seu e-mail</label>
+      <input id="cemail" type="email" autocomplete="email" required>
+      <label for="cassunto">Assunto</label>
+      <select id="cassunto">
+        <option>Dúvida sobre o teste</option>
+        <option>Problema no teste</option>
+        <option>Remoção de resultado</option>
+        <option>Outro</option>
+      </select>
+      <label for="cmsg">Mensagem</label>
+      <textarea id="cmsg" rows="5" required></textarea>
+      <p class="err" id="cerr"></p>
+      <button class="btn" id="cbtn" type="submit">Enviar mensagem</button>
+    </form>
+    <p class="note" style="margin-top:12px">Descreva o que aconteceu, em qual aparelho e navegador. Se for sobre um teste, informe a data e a hora aproximadas. Sua mensagem será respondida assim que possível.</p>
+  </section>
+
+  <footer class="foot">
+    <nav aria-label="Navegação do site">
+      <div class="fgroup"><span>Principal</span><a href="/">Teste de velocidade</a><a href="/provedores/">Provedores</a><a href="/medicoes/">Medições</a></div>
+      <div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/servidores/">Servidores</a></div>
+      <div class="fgroup"><span>Institucional</span><a href="/sobre/">Sobre</a><a href="/suporte/">Suporte</a><a href="/avaliacao/">Avalie o site</a><a href="/termos-de-uso/">Termos de Uso</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="/politica-de-cookies/">Política de Cookies</a></div>
+    </nav>
+    <p class="copy">© 2026 • Todos os direitos reservados.</p>
+  </footer>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+var authReady=false;
+function whenAuth(fn){
+  if(authReady){fn();return;}
+  if(window.firebase&&firebase.auth&&firebase.auth().currentUser){authReady=true;fn();return;}
+  var done=false;
+  function go(){if(done)return;done=true;authReady=true;fn();}
+  window.addEventListener("fb-ready",go);
+  if(window.firebase&&firebase.auth)firebase.auth().onAuthStateChanged(function(u){if(u)go();});
+  setTimeout(go,8000);
+}
+function gerarProtocolo(){
+  var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="";
+  for(var i=0;i<6;i++)s+=c[Math.floor(Math.random()*c.length)];
+  return "AT-"+s;
+}
+document.getElementById("cform").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nome=document.getElementById("cnome").value.trim();
+  var email=document.getElementById("cemail").value.trim();
+  var assunto=document.getElementById("cassunto").value;
+  var msg=document.getElementById("cmsg").value.trim();
+  var err=document.getElementById("cerr");
+  var btn=document.getElementById("cbtn");
+  err.textContent="";err.style.color="";
+  if(!nome){err.textContent="Informe seu nome.";document.getElementById("cnome").focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent="Informe um e-mail válido.";document.getElementById("cemail").focus();return;}
+  if(!assunto){err.textContent="Escolha um assunto.";document.getElementById("cassunto").focus();return;}
+  if(!msg){err.textContent="Escreva sua mensagem.";document.getElementById("cmsg").focus();return;}
+  if(msg.length>2000){err.textContent="A mensagem deve ter no máximo 2000 caracteres.";document.getElementById("cmsg").focus();return;}
+  if(window.Loading)Loading.dotOn(btn,"Enviando");else{btn.disabled=true;btn.textContent="Enviando…";}
+  whenAuth(function(){
+    function fail(){
+      if(window.Loading)Loading.dotOff(btn,"Enviar mensagem");else{btn.disabled=false;btn.textContent="Enviar mensagem";}
+      err.style.color="";err.textContent="Não foi possível enviar. Verifique sua conexão e tente de novo.";
+    }
+    try{
+      if(!window.firebase||!firebase.database)throw new Error("firebase indisponível");
+      var protocolo=gerarProtocolo();
+      var ref=firebase.database().ref("private/support").push();
+      ref.set({name:nome,email:email,subject:assunto,message:msg,at:new Date().toISOString(),status:"novo",proto:protocolo}).then(function(){
+        document.getElementById("cform").reset();
+        if(window.Loading)Loading.dotOff(btn,"Enviar mensagem");else{btn.disabled=false;btn.textContent="Enviar mensagem";}
+        err.style.color="#34d399";err.textContent="Mensagem enviada. Protocolo: "+protocolo+". Responderemos assim que possível.";
+      }).catch(fail);
+    }catch(ex){fail();}
+  });
+});
+</script>
+<script>
+(function(){var CFG={apiKey:"AIzaSyCAs2Y3hTpd-iopoaiCdtF3AM1YAiJXZ3w",authDomain:"monitor-site-staging.firebaseapp.com",databaseURL:"https://monitor-site-staging-default-rtdb.firebaseio.com",projectId:"monitor-site-staging",storageBucket:"monitor-site-staging.firebasestorage.app",messagingSenderId:"525096099962",appId:"1:525096099962:web:aaa8cb18ef181459a9dbc3"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["private/visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["internal/writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
+</script>
+<script src="/footer.js"></script>
+</body>
+</html>

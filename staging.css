@@ -1,0 +1,14 @@
+/* Gerado por prepare_staging.py — apenas para o aviso de staging. */
+.staging-banner {
+  position: sticky !important;
+  top: 0;
+  z-index: 2147483647;
+  display: block !important;
+  visibility: visible !important;
+  background: #b45309;
+  color: #ffffff;
+  font: 600 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center;
+  padding: 8px 12px;
+  letter-spacing: 0.02em;
+}

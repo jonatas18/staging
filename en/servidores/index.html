@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="/manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Speed Test">
+<meta name="theme-color" content="#080d14">
+<link rel="apple-touch-icon" href="https://jonatasnapivosk.com.br/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://jonatasnapivosk.com.br/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Servers — jonatasnapivosk.com.br</title>
+<meta name="description" content="The servers that measure your connection: Cloudflare and Measurement Lab (M-Lab), how the server is chosen, and what each one measures.">
+<link rel="canonical" href="https://staging.jonatasnapivosk.com.br/en/servidores/">
+<link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/servidores/">
+<link rel="alternate" hreflang="x-default" href="https://staging.jonatasnapivosk.com.br/servidores/">
+<link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/servidores/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-ZXASmIGZB98fg/OHQJEp936s706iJ48ZILS8JhjpToY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co https://speed.cloudflare.com https://locate.measurementlab.net; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="/loading.css">
+<script src="/loading.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
+*{box-sizing:border-box}
+body{background:transparent;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;min-height:100vh;padding:calc(20px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center}
+main{width:100%;max-width:860px;display:flex;flex-direction:column;gap:12px}
+a{color:var(--dl);text-decoration:none}
+a:hover{text-decoration:underline}
+header{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,#121d2b,#0d1520);box-shadow:0 1px 0 #ffffff0d inset,0 10px 30px -12px #000c}.logo{width:44px;height:44px;flex:none}
+h1{font-size:1.25rem;margin:0;letter-spacing:-.01em}
+header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
+.top .back{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-size:.85rem}
+.top .back:hover{color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;background:linear-gradient(180deg,#111c29,#0c141f) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box;box-shadow:0 1px 0 #ffffff0d inset,0 14px 32px -16px #000d}
+.panel h2{font-size:.95rem;margin:0 0 2px}
+.panel .sub{margin:0 0 12px;color:var(--muted);font-size:.78rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{padding:12px;border:1px solid var(--edge2);border-left:2px solid var(--c);border-radius:14px;background:linear-gradient(180deg,#121d2b,#0e1722);box-shadow:0 1px 0 #ffffff0a inset,0 8px 20px -14px #000}
+.stat span{color:var(--muted);font-size:.78rem}
+.stat b{display:block;font-size:1.4rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-weight:400;font-size:.85rem}
+.stat i{display:block;font-style:normal;color:var(--muted);font-size:.75rem;margin-top:2px}
+.steps{display:flex;gap:5px;padding:5px;border:1px solid var(--edge);border-radius:14px;background:#0b121b}
+.step{flex:1;min-height:44px;padding:8px 6px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.85rem;text-align:center;cursor:pointer;transition:.2s}
+.step[aria-pressed=true]{color:var(--ink);border-color:var(--c);box-shadow:0 0 0 1px var(--c) inset}
+.step:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filters input[type=search]{flex:1 1 200px;min-height:44px;padding:8px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:.9rem}
+.filters input[type=search]::placeholder{color:var(--muted)}
+.filters select{flex:0 1 180px;min-height:44px;padding:8px 10px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:.9rem}
+.filters input[type=search]:focus-visible,.filters select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer}
+.btn:hover{border-color:var(--dl)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:grid;grid-template-columns:minmax(84px,.9fr) 3fr;gap:10px;align-items:center;padding:6px 0}
+.row .nm{font-size:.85rem;line-height:1.2}
+.row .nm small{display:block;color:var(--muted);font-size:.7rem}
+.track{position:relative;height:26px;background:var(--panel2);border-radius:12px;overflow:hidden}
+.fill{height:100%;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#0f1722),var(--c));transition:width .45s ease}
+.val{position:absolute;left:8px;top:0;height:100%;display:flex;align-items:center;font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #000}
+.hint{color:var(--muted);font-size:.72rem;margin:8px 0 0}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;min-width:640px}
+th,td{text-align:right;padding:7px 6px;border-top:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-size:.72rem;font-weight:400;border-top:0}
+.thb{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:2px 0}
+.thb:hover{color:var(--ink)}
+.thb:focus-visible{outline:3px solid #fff;outline-offset:2px}
+td.best{font-weight:700}
+.badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:.68rem;font-weight:400;border:1px solid var(--line);color:var(--muted);vertical-align:middle}
+.badge.warn{color:#fbbf24;border-color:#5a4a1f}
+.badge.lead{color:var(--ok);border-color:#1f5a46}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.pager span{color:var(--muted);font-size:.78rem}
+.empty{color:var(--muted);font-size:.85rem;text-align:center;padding:18px 8px}
+.loading{color:var(--muted);font-size:.85rem;text-align:center;padding:18px 8px}
+.evo{display:flex;gap:14px;align-items:flex-end;overflow-x:auto;padding:6px 2px 0;min-height:150px}
+.evo-day{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+.evo-bars{display:flex;gap:4px;align-items:flex-end;height:110px}
+.ebar{width:22px;border-radius:6px 6px 0 0;min-height:3px}
+.ebar.d{background:linear-gradient(180deg,var(--dl),#1d7fb8)}
+.ebar.u{background:linear-gradient(180deg,var(--ul),#b45309)}
+.evo-day span{color:var(--muted);font-size:.7rem;white-space:nowrap}
+.evo-leg{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.75rem;margin-top:8px}
+.evo-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.note{color:var(--muted);font-size:.75rem;line-height:1.4;margin:0;padding:0 4px}
+.note+.note{margin-top:8px}
+.foot{margin-top:6px;padding-top:14px;border-top:1px solid var(--edge2)}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px}
+.foot a{color:var(--muted);font-size:.78rem;text-decoration:none;padding:6px 2px;border-bottom:1px solid transparent}
+.foot a:hover{color:var(--ink);border-bottom-color:#38bdf866}
+.foot .copy{margin:10px 0 0;text-align:center;color:var(--muted);font-size:.72rem}
+.det h2{font-size:.95rem;margin:0}
+.det h3{font-size:.85rem;margin:16px 0 8px;color:var(--muted);font-weight:400}
+.det .grid{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{min-height:36px;padding:6px 12px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);font:inherit;font-size:.8rem;cursor:pointer}
+.chip[aria-pressed=true]{color:var(--ink);border-color:var(--dl);box-shadow:0 0 0 1px var(--dl) inset}
+.chip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.rg{position:relative;height:18px;background:var(--panel2);border-radius:12px}
+.rg i{position:absolute;top:0;height:100%;border-radius:9px}
+.rg .mm{background:#1f2d3d}
+.rg .iq{background:color-mix(in srgb,var(--dl) 60%,#0f1722)}
+.rg .md{width:4px;margin-left:-2px;background:#fff;border-radius:2px}
+.rl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:.72rem;margin-top:6px}
+.uses{display:flex;flex-wrap:wrap;gap:6px}
+.use{padding:5px 10px;border-radius:99px;font-size:.78rem;border:1px solid var(--line);background:var(--panel2)}
+.use.ok{color:var(--ok);border-color:#1f5a46}
+.use.no{color:#f87171;border-color:#5a2a2a}
+.hist{list-style:none;margin:8px 0 0;padding:0;font-size:.9rem}
+.hist li{display:grid;grid-template-columns:1.1fr .8fr .8fr .7fr .5fr .7fr .8fr;gap:8px;padding:8px 0;border-top:1px solid var(--edge2);font-variant-numeric:tabular-nums}
+.hist li:first-child{border-top:0}
+.hist .h{color:var(--muted);font-size:.78rem}
+details.method{padding:14px}
+details.method summary{cursor:pointer;font-size:.95rem;font-weight:600}
+details.method summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
+details.method h3{font-size:.85rem;margin:16px 0 4px}
+details.method p,details.method li{color:var(--muted);font-size:.8rem;line-height:1.5}
+details.method ul{margin:4px 0;padding-left:18px}
+details.method code{color:var(--ink);font-size:.78rem}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}h1{font-size:1.5rem}header h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}}
+@media (max-width:599px){
+  .row{grid-template-columns:minmax(70px,.8fr) 3fr;gap:8px}
+  .row .nm{font-size:.8rem}
+  .tw{overflow-x:visible}
+  #rankTable{min-width:0}
+  #rankTable thead{display:none}
+  #rankTable,#rankTable tbody,#rankTable tr,#rankTable td{display:block;width:100%}
+  #rankTable tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
+  #rankTable td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
+  #rankTable td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
+  #rankTable td[data-label="Position"]{display:none}
+  #rankTable td[data-label="Provider"]{font-weight:600;text-align:left}
+  #rankTable td[data-label="Provider"]::before{display:none}
+}
+@media (max-width:599px){.hist .h{display:none}.hist li{grid-template-columns:1fr 1fr;gap:6px 14px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.hist li span{display:block}.hist li span::before{content:attr(data-label);display:block;color:var(--muted);font-size:.72rem}}
+@media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text}}
+@media (prefers-reduced-motion:reduce){.fill,.step{transition:none}}
+/* scrollbar: see /loading.css (shared) */
+.foot nav{align-items:flex-start}
+.fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
+.fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
+@media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:6px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
+
+html{background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
+</style>
+<link rel="stylesheet" href="/staging.css">
+</head>
+<body>
+<div class="staging-banner" role="note">AMBIENTE DE TESTE (staging)</div>
+<main>
+  <div class="top">
+    <a class="back" href="/en/">← Speed test</a>
+  </div>
+  <header>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f1722"/><path d="M12 42a20 20 0 0 1 40 0" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/><path d="M32 42 42 26" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="42" r="5" fill="#fff"/></svg>
+    <div><h1>Measurement servers</h1><p>The servers that measure your connection</p></div>
+  </header>
+
+  <section class="panel">
+    <h2>Cloudflare</h2>
+    <p class="sub">Global network of measurement servers</p>
+    <p class="note">The test uses Cloudflare's network, which has servers around the world. When you start a test, the measurement is made against the server closest to where you are measuring from. The Cloudflare server measures your connection's download, upload, and latency, and it is the test's first choice.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Measurement Lab (M-Lab)</h2>
+    <p class="sub">Research network maintained by research institutions</p>
+    <p class="note">Measurement Lab, known as M-Lab, is a network of measurement servers maintained by research institutions. The test uses the NDT7 protocol to measure your connection on M-Lab servers. When servers are available in your country, they are preferred for the measurement.</p>
+  </section>
+
+  <section class="panel">
+    <h2>How the server is chosen</h2>
+    <p class="sub">Automatic selection, with no manual input</p>
+    <p class="note">The server is chosen automatically by the test, based on the lowest ping, which is the connection's response time. There is no manual server selection. The server used in each test is shown during the measurement and also afterward, in the test result.</p>
+  </section>
+
+  <section class="panel">
+    <h2>What each server measures</h2>
+    <p class="sub">The measurements taken in each test</p>
+    <p class="note">Each test measures download speed, upload speed, ping (latency), jitter (latency variation), packet loss, and bufferbloat (connection latency under load).</p>
+  </section>
+
+  <section class="panel">
+    <h2>Servers in detail</h2>
+    <p class="sub">Location, technology, and availability checked now</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="stat" id="card-cf"><span>Cloudflare</span><b id="cf-status">Checking…</b><i id="cf-loc">Location: –</i><i>Technology: HTTPS</i><i id="cf-ms">Response time: –</i><i id="cf-ver">Last checked: –</i></div>
+      <div class="stat" id="card-ml"><span>Measurement Lab (M-Lab)</span><b id="ml-status">Checking…</b><i id="ml-loc">Location: –</i><i>Technology: NDT7 (WebSocket)</i><i id="ml-ms">Response time: –</i><i id="ml-ver">Last checked: –</i></div>
+    </div>
+    <p class="note" style="margin-top:12px"><button class="btn" id="srv-check" type="button">Check now</button></p>
+  </section>
+
+<footer class="foot"><nav aria-label="Site navigation"><div class="fgroup"><span>Main</span><a href="/en/">Speed test</a><a href="/en/provedores/">Providers</a><a href="/en/medicoes/">Measurements</a></div><div class="fgroup"><span>Research</span><a href="/en/estatisticas/">Statistics</a><a href="/en/servidores/">Servers</a></div><div class="fgroup"><span>Institutional</span><a href="/en/sobre/">About</a><a href="/en/suporte/">Support</a><a href="/en/avaliacao/">Rate this site</a><a href="/en/termos-de-uso/">Terms of Use</a><a href="/en/politica-de-privacidade/">Privacy Policy</a><a href="/en/politica-de-cookies/">Cookie Policy</a></div></nav><p class="copy">© 2026 • All rights reserved.</p></footer>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){var CFG={apiKey:"AIzaSyCAs2Y3hTpd-iopoaiCdtF3AM1YAiJXZ3w",authDomain:"monitor-site-staging.firebaseapp.com",databaseURL:"https://monitor-site-staging-default-rtdb.firebaseio.com",projectId:"monitor-site-staging",storageBucket:"monitor-site-staging.firebasestorage.app",messagingSenderId:"525096099962",appId:"1:525096099962:web:aaa8cb18ef181459a9dbc3"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["private/visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["internal/writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){try{window.dispatchEvent(new Event("fb-ready"))}catch(e){}return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var CF_META="https://speed.cloudflare.com/meta";
+  var ML_LOCATE="https://locate.measurementlab.net/v2/nearest/ndt/ndt7";
+  var CIDADES={GRU:"São Paulo",CGH:"São Paulo",VCP:"Campinas",GIG:"Rio de Janeiro",SDU:"Rio de Janeiro",BSB:"Brasília",SSA:"Salvador",CNF:"Belo Horizonte",POA:"Porto Alegre",REC:"Recife",FOR:"Fortaleza",CWB:"Curitiba",MAO:"Manaus",BEL:"Belém",SLZ:"São Luís",NAT:"Natal",MCZ:"Maceió",FLN:"Florianópolis",VIX:"Vitória",GOI:"Goiânia",CGB:"Cuiabá",PMW:"Palmas",THE:"Teresina",JPA:"João Pessoa",AJU:"Aracaju",BVB:"Boa Vista",PVH:"Porto Velho",RBR:"Rio Branco",IGU:"Foz do Iguaçu",LDB:"Londrina",MGF:"Maringá",JOI:"Joinville",UDI:"Uberlândia"};
+  var fmtData=function(d){return d.toLocaleString("en-US",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});};
+  var lastCf=null,lastMl=null;
+  function setCard(prefix,ok,loc,ms,last){
+    var card=$("card-"+prefix),b=$(prefix+"-status");
+    b.textContent=ok?"Online":"Offline";
+    b.style.color=ok?"var(--ok)":"#f87171";
+    card.style.setProperty("--c",ok?"var(--ok)":"#f87171");
+    $(prefix+"-loc").textContent="Location: "+(loc||"–");
+    $(prefix+"-ms").textContent=(ok&&ms!=null)?("Response time: "+ms+" ms"):"Response time: –";
+    if(last)$(prefix+"-ver").textContent="Last checked: "+fmtData(last);
+  }
+  function probeCf(){
+    var t0=performance.now();
+    return fetch(CF_META,{cache:"no-store"}).then(function(r){
+      if(!r.ok)throw new Error("http "+r.status);
+      return r.json();
+    }).then(function(m){
+      var ms=Math.round(performance.now()-t0);
+      var colo=(m&&m.colo)||{};
+      var code=colo.iata||colo.code||"";
+      var city=colo.city||CIDADES[code]||"";
+      var loc=city?(code&&code!==city?city+" ("+code+")":city):(code||"–");
+      lastCf=new Date();
+      setCard("cf",true,loc,ms,lastCf);
+    }).catch(function(){
+      setCard("cf",false,null,null,lastCf);
+    });
+  }
+  function probeMl(){
+    var t0=performance.now();
+    return fetch(ML_LOCATE,{cache:"no-store"}).then(function(r){
+      if(!r.ok)throw new Error("http "+r.status);
+      return r.json();
+    }).then(function(j){
+      var ms=Math.round(performance.now()-t0);
+      var t=(j.results||[])[0];
+      if(!t)throw new Error("no server");
+      var l=t.location||{};
+      var loc=l.city?(l.country?l.city+", "+l.country:l.city):(l.country||"–");
+      lastMl=new Date();
+      setCard("ml",true,loc,ms,lastMl);
+    }).catch(function(){
+      setCard("ml",false,null,null,lastMl);
+    });
+  }
+  function verificar(){return Promise.allSettled([probeCf(),probeMl()]);}
+  $("srv-check").onclick=function(){
+    var b=$("srv-check");
+    function fim(){if(window.Loading)Loading.dotOff(b,"Check now");else{b.disabled=false;b.textContent="Check now";}}
+    if(window.Loading)Loading.dotOn(b,"Checking");else{b.disabled=true;b.textContent="Checking…";}
+    try{var p=verificar();if(p&&p.then)p.then(fim,fim);else fim();}catch(e){fim();}
+  };
+  verificar();
+})();
+</script>
+<script src="/footer.js"></script>
+</body>
+</html>
