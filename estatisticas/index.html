@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-AQIIxYEbBKxV9hTzOZ7tAFh6KksokL7pE4607iK2Q/I=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-uvQivMtCI7mbzEGDCLZLJ9KoallHsU6/Hb8qe6dfqUs=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -256,16 +256,6 @@ html{background:var(--bg)}
 .paismenu select:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pais-hint{margin:-4px 4px 0}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
-/* mapa mundial (globo) */
-.globo-panel{overflow:hidden}
-.globo-wrap{position:relative;width:min(100%,560px);aspect-ratio:1;margin:2px auto 0}
-#globoMundial{display:block;width:100%;height:100%;border-radius:50%;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
-#globoMundial:active{cursor:grabbing}
-#globoMundial:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.globo-info{min-height:24px;margin:8px 0 0;text-align:center;color:var(--ink);font-size:.9rem;font-weight:600}
-.globo-info span{color:var(--muted);font-weight:400}
-.globo-fonte{text-align:center}
-@media (max-width:599px){.globo-wrap{width:min(100%,430px)}}
 </style>
 </head>
 <body>
@@ -311,7 +301,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <span>Nesta página:</span>
     <a href="#panorama">Panorama</a>
     <a href="#operadoras">Operadoras</a>
-    <a href="#mapa-mundial">Mundo</a>
+    <a href="/mapa-mundial/">Mundo</a>
     <a href="#mapa">Mapa</a>
     <a href="#distribuicoes">Distribuições</a>
     <a href="#metodologia">Metodologia</a>
@@ -347,12 +337,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
 
 
-  <section class="panel globo-panel" id="mapa-mundial" aria-live="polite">
+  <section class="panel" aria-label="Mapa mundial">
     <h2>Mapa mundial</h2>
-    <p class="sub">De onde vieram os testes no período, em todos os países. Arraste para girar o globo e toque em uma bolha para ver o país.</p>
-    <div class="globo-wrap"><canvas id="globoMundial" tabindex="0" role="img" aria-label="Globo mundial com bolhas numeradas por país. Arraste para girar e toque em uma bolha para ver o país."></canvas></div>
-    <p class="globo-info" id="globoInfo" aria-live="polite">Carregando os países…</p>
-    <p class="hint globo-fonte">Cada bolha mostra a quantidade de testes daquele país no período. Contornos: Natural Earth (domínio público).</p>
+    <p class="sub">Veja no globo de onde vieram os testes, em todos os países.</p>
+    <a class="btn" href="/mapa-mundial/" style="display:inline-flex;align-items:center;text-decoration:none">Abrir o mapa mundial</a>
   </section>
 
   <!-- Mapas por país: Brasil, Estados Unidos, Japão, França e Reino Unido -->
@@ -924,7 +912,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <footer class="foot">
     <nav aria-label="Navegação do site">
       <div class="fgroup"><span>Principal</span><a href="/">Teste de velocidade</a><a href="/provedores/">Provedores</a><a href="/medicoes/">Medições</a></div>
-      <div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/servidores/">Servidores</a></div>
+      <div class="fgroup"><span>Pesquisa</span><a href="/estatisticas/">Estatísticas</a><a href="/mapa-mundial/">Mapa mundial</a><a href="/servidores/">Servidores</a></div>
       <div class="fgroup"><span>Institucional</span><a href="/sobre/">Sobre</a><a href="/suporte/">Suporte</a><a href="/avaliacao/">Avalie o site</a><a href="/termos-de-uso/">Termos de Uso</a><a href="/politica-de-privacidade/">Política de Privacidade</a><a href="/politica-de-cookies/">Política de Cookies</a></div>
     </nav>
     <p class="copy">© 2026 • Todos os direitos reservados.</p>
@@ -985,330 +973,6 @@ const PAIS_REG_TXT={BR:"com UF registrada",US:"com estado registrado",JP:"com pr
 function paisNome(){return PAIS_NOME[paisSel];}
 function semTestesPais(){return "Nenhuma medição "+PAIS_DE[paisSel]+" neste período.";}
 function atualizarAvisoPais(){var a=$("avisoPais");if(a)a.innerHTML="<b>O que este painel representa.</b> Os números abaixo são as medições feitas por quem usou o teste de velocidade neste site, só do país selecionado ("+paisNome()+"). Eles descrevem os testes coletados aqui — não são uma amostra representativa "+PAIS_DE[paisSel]+" nem de toda a base de clientes de nenhuma operadora.";}
-
-/* Mapa mundial em globo (contornos: Natural Earth 1:110m, domínio público) */
-const MUNDO_LAND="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";
-const MUNDO_CENTROS="AD:16,425;AE:540,240;AF:670,340;AG:-618,171;AI:-631,182;AL:200,411;AM:449,402;AO:180,-120;AQ:0,-820;AR:-640,-350;AS:-1707,-143;AT:141,476;AU:1340,-250;AW:-700,125;AX:199,602;AZ:476,404;BA:177,440;BB:-596,132;BD:904,237;BE:46,506;BF:-18,123;BG:255,427;BH:505,260;BI:299,-34;BJ:23,96;BL:-628,179;BM:-648,323;BN:1146,45;BO:-650,-170;BR:-520,-100;BS:-774,250;BT:904,274;BW:238,-222;BY:280,535;BZ:-887,172;CA:-1060,570;CD:236,-29;CF:205,66;CG:152,-8;CH:82,468;CI:-55,75;CK:-1598,-212;CL:-710,-330;CM:125,60;CN:1050,350;CO:-740,40;CR:-840,97;CU:-780,215;CV:-236,151;CW:-690,122;CY:332,350;CZ:155,498;DE:104,511;DJ:426,117;DK:100,560;DM:-614,154;DO:-707,187;DZ:20,280;EC:-785,-15;EE:250,587;EG:308,268;EH:-122,242;ER:388,154;ES:-40,400;ET:400,90;FI:260,640;FJ:1780,-178;FK:-590,-517;FM:1582,69;FO:-69,622;FR:25,470;GA:118,-6;GB:-22,540;GD:-617,121;GE:437,420;GF:-530,40;GG:-26,495;GH:-10,80;GL:-420,720;GM:-154,134;GN:-109,104;GQ:105,16;GR:220,390;GS:-367,-544;GT:-905,155;GU:1448,134;GW:-149,121;GY:-590,50;HK:1141,224;HM:735,-531;HN:-866,152;HR:164,453;HT:-724,190;HU:195,472;ID:1070,-60;IE:-82,532;IL:350,310;IM:-45,542;IN:790,220;IO:724,-73;IQ:440,330;IR:540,320;IS:-180,650;IT:128,428;JE:-21,492;JM:-773,181;JO:366,312;JP:1383,375;KE:380,10;KG:745,415;KH:1049,127;KI:-1574,19;KM:433,-117;KN:-627,173;KP:1272,402;KR:1280,365;KW:475,293;KY:-813,193;KZ:670,480;LA:1037,185;LB:359,339;LC:-610,139;LI:95,471;LK:807,80;LR:-93,65;LS:282,-296;LT:240,560;LU:61,498;LV:250,569;LY:170,270;MA:-85,298;MC:74,438;MD:285,474;ME:194,427;MF:-631,181;MG:470,-190;MH:1712,71;MK:217,416;ML:-20,170;MM:960,210;MN:1050,470;MO:1135,222;MP:1457,152;MR:-103,203;MS:-622,167;MT:144,359;MU:576,-203;MV:735,42;MW:343,-132;MX:-1020,230;MY:1020,40;MZ:350,-180;NA:172,-221;NC:1655,-213;NE:90,160;NF:1679,-291;NG:80,100;NI:-850,129;NL:53,522;NO:90,620;NP:840,280;NR:1669,-5;NU:-1699,-190;NZ:1720,-420;OM:570,210;PA:-800,85;PE:-750,-90;PF:-1494,-177;PG:1442,-66;PH:1220,130;PK:700,300;PL:190,520;PM:-563,469;PN:-1283,-244;PR:-665,182;PS:353,319;PT:-85,396;PW:1346,75;PY:-580,-235;QA:512,253;RO:250,459;RS:208,440;RU:950,620;RW:299,-20;SA:450,240;SB:1602,-96;SC:555,-47;SD:300,150;SE:150,620;SG:1038,14;SH:-57,-160;SI:148,461;SK:197,487;SL:-118,86;SM:125,439;SN:-145,144;SO:460,50;SR:-560,40;SS:302,73;ST:66,2;SV:-889,138;SX:-631,181;SY:380,350;SZ:315,-266;TC:-717,218;TD:190,150;TF:695,-493;TG:10,85;TH:1010,155;TJ:710,385;TL:1259,-88;TM:594,391;TN:95,341;TO:-1752,-212;TR:350,390;TT:-613,104;TV:1792,-85;TZ:350,-60;UA:320,490;UG:320,14;US:-980,390;UY:-560,-330;UZ:631,418;VA:124,419;VC:-612,133;VE:-660,80;VG:-646,184;VI:-648,177;VN:1070,160;VU:1668,-152;WF:-1781,-143;WS:-1724,-136;YE:480,155;ZA:250,-290;ZM:278,-135;ZW:299,-190";
-const MUNDO_MAPEADOS={BR:1,US:1,JP:1,FR:1,GB:1};
-let mundoCounts={},mundoSel="BR",mundoLon=-48,mundoLat=8,mundoHits=[],mundoLand=null,mundoCentros=null;
-let mundoCanvas=null,mundoCtx=null,mundoIniciado=false,mundoArrastando=false,mundoMovido=false;
-let mundoInicioX=0,mundoInicioY=0,mundoInicioLon=0,mundoInicioLat=0,mundoUltimoToque=0;
-let mundoVisivel=false,mundoRaf=0,mundoUltimoFrame=0;
-const mundoReduzido=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function mundoNome(cc){
-  if(PAIS_NOME[cc])return PAIS_NOME[cc];
-  try{return new Intl.DisplayNames(["pt-BR"],{type:"region"}).of(cc)||cc;}catch(e){return cc;}
-}
-function mundoDecodificar(){
-  if(mundoLand)return;
-  var bin=atob(MUNDO_LAND),pos=0;
-  function lerVarint(){var n=0,desloc=0,b;do{b=bin.charCodeAt(pos++);n|=(b&127)<<desloc;desloc+=7;}while(b&128);return n;}
-  function lerDelta(){var n=lerVarint();return (n>>1)^-(n&1);}
-  var total=lerVarint();mundoLand=[];
-  for(var i=0;i<total;i++){
-    var qtd=lerVarint(),x=0,y=0,anel=[];
-    for(var j=0;j<qtd;j++){x+=lerDelta();y+=lerDelta();anel.push([x/10-180,y/10-90]);}
-    if(anel.length>=3)mundoLand.push(anel);
-  }
-  mundoCentros={};
-  MUNDO_CENTROS.split(";").forEach(function(par){
-    var p=par.split(":"),xy=p[1].split(",");
-    mundoCentros[p[0]]=[+xy[0]/10,+xy[1]/10];
-  });
-}
-function mundoContagens(){
-  var cut=periodDays?Date.now()-periodDays*86400000:0,counts={};
-  hist.forEach(function(r){
-    if(r.at<cut)return;
-    var cc=r.cc==="UK"?"GB":r.cc;
-    if(!/^[A-Z]{2}$/.test(cc)||!mundoCentros[cc])return;
-    counts[cc]=(counts[cc]||0)+1;
-  });
-  return counts;
-}
-function mundoTextoTestes(n){return n.toLocaleString("pt-BR")+" "+(n===1?"teste":"testes");}
-function mundoInfo(){
-  var el=$("globoInfo");if(!el)return;
-  if(histState==="loading"){el.textContent="Carregando os países…";return;}
-  if(histState==="erro"&&!hist.length){el.textContent="Não consegui carregar os países.";return;}
-  var paises=Object.keys(mundoCounts),total=paises.reduce(function(s,cc){return s+mundoCounts[cc];},0);
-  if(!total){el.textContent="Nenhum teste com país identificado neste período.";return;}
-  if(mundoSel&&(mundoCounts[mundoSel]||MUNDO_MAPEADOS[mundoSel])){
-    var txt=mundoNome(mundoSel)+" — "+mundoTextoTestes(mundoCounts[mundoSel]||0)+" "+"neste período.";
-    if(MUNDO_MAPEADOS[mundoSel]&&paisSel===mundoSel)txt+=" <span>"+"A página agora mostra este país."+"</span>";
-    el.innerHTML=txt;return;
-  }
-  el.innerHTML=mundoTextoTestes(total)+" · "+paises.length.toLocaleString("pt-BR")+" "+(paises.length===1?"país":"países")+" <span>"+"neste período · arraste para girar"+"</span>";
-}
-function mundoVetor(lon,lat){
-  var rad=Math.PI/180,phi=lat*rad,phi0=mundoLat*rad,dl=(lon-mundoLon)*rad;
-  return [Math.cos(phi)*Math.sin(dl),Math.cos(phi0)*Math.sin(phi)-Math.sin(phi0)*Math.cos(phi)*Math.cos(dl),Math.sin(phi0)*Math.sin(phi)+Math.cos(phi0)*Math.cos(phi)*Math.cos(dl)];
-}
-function mundoIntersecao(a,b){
-  /* Interseção exata do arco de círculo máximo a->b com o horizonte (z=0):
-     o ponto da corda com z=0, normalizado, cai sobre o limbo (x²+y²=1). */
-  var t=a[2]/(a[2]-b[2]);
-  var x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;
-  var n=Math.hypot(x,y)||1;
-  return [x/n,y/n,0];
-}
-function mundoDensificar(anel){
-  /* Subdivide arestas longas ao longo do círculo máximo (slerp), para o
-     recorte no horizonte acompanhar a curvatura da esfera. */
-  var saida=[];
-  for(var i=0;i<anel.length;i++){
-    var a=anel[i],b=anel[(i+1)%anel.length];
-    saida.push(a);
-    var d=Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]));
-    var ang=Math.acos(d),passos=Math.floor(ang/0.03);
-    if(passos>0&&ang>1e-6){
-      var s=Math.sin(ang);
-      for(var k=1;k<=passos;k++){
-        var t=k/(passos+1),ka=Math.sin((1-t)*ang)/s,kb=Math.sin(t*ang)/s;
-        saida.push([a[0]*ka+b[0]*kb,a[1]*ka+b[1]*kb,a[2]*ka+b[2]*kb]);
-      }
-    }
-  }
-  return saida;
-}
-function mundoClip(anel){
-  var dens=mundoDensificar(anel),cortado=[];
-  for(var i=0;i<dens.length;i++){
-    var atual=dens[i],anterior=dens[(i+dens.length-1)%dens.length];
-    var dentroAtual=atual[2]>=0,dentroAnterior=anterior[2]>=0;
-    if(dentroAtual!==dentroAnterior){
-      var inter=mundoIntersecao(anterior,atual);
-      inter.limbo=dentroAnterior?"saida":"entrada";
-      cortado.push(inter);
-    }
-    if(dentroAtual)cortado.push(atual);
-  }
-  if(cortado.length<3){cortado.dens=dens;return cortado;}
-  /* Fecha o polígono ao longo do arco do limbo entre a saída e a entrada
-     (nunca com uma corda reta cortando o globo). O sentido do arco segue
-     a orientação do polígono recortado. */
-  var area=0;
-  for(var j=0;j<cortado.length;j++){
-    var p=cortado[j],q=cortado[(j+1)%cortado.length];
-    area+=p[0]*q[1]-q[0]*p[1];
-  }
-  var dir=area>=0?1:-1,saida=[];
-  for(var m=0;m<cortado.length;m++){
-    var atual2=cortado[m],proximo=cortado[(m+1)%cortado.length];
-    saida.push(atual2);
-    if(atual2.limbo==="saida"&&proximo.limbo==="entrada"){
-      var a0=Math.atan2(atual2[1],atual2[0]),a1=Math.atan2(proximo[1],proximo[0]);
-      var delta=(a1-a0)*dir;
-      while(delta<=0)delta+=Math.PI*2;
-      var passosArco=Math.max(1,Math.ceil(delta/0.04));
-      for(var k2=1;k2<passosArco;k2++){
-        var ang2=a0+dir*delta*k2/passosArco;
-        saida.push([Math.cos(ang2),Math.sin(ang2),0]);
-      }
-    }
-  }
-  saida.dens=dens;
-  return saida;
-}
-function mundoGrade(ctx,cx,cy,R,pontos){
-  ctx.beginPath();
-  var caneta=false;
-  for(var i=1;i<pontos.length;i++){
-    var a=pontos[i-1],b=pontos[i];
-    var dentroA=a[2]>=0,dentroB=b[2]>=0;
-    if(dentroA&&dentroB){
-      if(!caneta)ctx.moveTo(cx+R*a[0],cy-R*a[1]);
-      ctx.lineTo(cx+R*b[0],cy-R*b[1]);caneta=true;
-    }else if(dentroA!==dentroB){
-      var inter=mundoIntersecao(a,b);
-      if(dentroA){
-        if(!caneta)ctx.moveTo(cx+R*a[0],cy-R*a[1]);
-        ctx.lineTo(cx+R*inter[0],cy-R*inter[1]);caneta=false;
-      }else{
-        ctx.moveTo(cx+R*inter[0],cy-R*inter[1]);
-        ctx.lineTo(cx+R*b[0],cy-R*b[1]);caneta=true;
-      }
-    }else caneta=false;
-  }
-  ctx.stroke();
-}
-function mundoDesenhar(){
-  if(!mundoCanvas||!mundoCtx)return;
-  var tamanho=mundoCanvas.clientWidth||320;
-  var dpr=Math.min(2,window.devicePixelRatio||1);
-  var px=Math.round(tamanho*dpr);
-  if(mundoCanvas.width!==px||mundoCanvas.height!==px){mundoCanvas.width=px;mundoCanvas.height=px;}
-  var ctx=mundoCtx;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,tamanho,tamanho);
-  var cx=tamanho/2,cy=tamanho/2,R=tamanho/2-3;
-  var oceano=ctx.createRadialGradient(cx-R*.38,cy-R*.42,R*.08,cx,cy,R);
-  oceano.addColorStop(0,"#17324a");oceano.addColorStop(.55,"#0d2136");oceano.addColorStop(1,"#07111f");
-  ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=oceano;ctx.fill();
-  ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();
-  ctx.strokeStyle="rgba(56,189,248,.11)";ctx.lineWidth=1;
-  var lon,lat,pontosGrade;
-  for(lon=-180;lon<180;lon+=30){
-    pontosGrade=[];
-    for(lat=-84;lat<=84;lat+=3)pontosGrade.push(mundoVetor(lon,lat));
-    mundoGrade(ctx,cx,cy,R,pontosGrade);
-  }
-  for(lat=-60;lat<=60;lat+=30){
-    pontosGrade=[];
-    for(lon=-180;lon<=180;lon+=3)pontosGrade.push(mundoVetor(lon,lat));
-    mundoGrade(ctx,cx,cy,R,pontosGrade);
-  }
-  var aneisVisiveis=[];
-  mundoLand.forEach(function(anel){
-    var vetores=anel.map(function(pt){return mundoVetor(pt[0],pt[1]);});
-    var visivel=mundoClip(vetores);
-    if(visivel.length>=3)aneisVisiveis.push(visivel);
-  });
-  ctx.beginPath();
-  aneisVisiveis.forEach(function(visivel){
-    visivel.forEach(function(v,i){
-      var x=cx+R*v[0],y=cy-R*v[1];
-      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
-    });
-    ctx.closePath();
-  });
-  ctx.fillStyle="#2b3d55";ctx.fill("evenodd");
-  /* Contorno só da costa real (trechos visíveis das arestas), sem traçar
-     o arco de fechamento no limbo nem cordas pelo interior do globo. */
-  ctx.beginPath();
-  aneisVisiveis.forEach(function(visivel){
-    var dens=visivel.dens||[],caneta=false;
-    for(var i=0;i<dens.length;i++){
-      var a=dens[i],b=dens[(i+1)%dens.length];
-      var dentroA=a[2]>=0,dentroB=b[2]>=0;
-      if(dentroA&&dentroB){
-        if(!caneta)ctx.moveTo(cx+R*a[0],cy-R*a[1]);
-        ctx.lineTo(cx+R*b[0],cy-R*b[1]);caneta=true;
-      }else if(dentroA!==dentroB){
-        var inter=mundoIntersecao(a,b);
-        if(dentroA){
-          if(!caneta)ctx.moveTo(cx+R*a[0],cy-R*a[1]);
-          ctx.lineTo(cx+R*inter[0],cy-R*inter[1]);caneta=false;
-        }else{
-          ctx.moveTo(cx+R*inter[0],cy-R*inter[1]);
-          ctx.lineTo(cx+R*b[0],cy-R*b[1]);caneta=true;
-        }
-      }else caneta=false;
-    }
-  });
-  ctx.strokeStyle="rgba(148,180,211,.58)";ctx.lineWidth=.75;ctx.stroke();
-  var sombra=ctx.createRadialGradient(cx-R*.42,cy-R*.45,R*.15,cx,cy,R*1.02);
-  sombra.addColorStop(0,"rgba(255,255,255,.10)");sombra.addColorStop(.48,"rgba(255,255,255,0)");sombra.addColorStop(.82,"rgba(0,0,0,.08)");sombra.addColorStop(1,"rgba(0,0,0,.46)");
-  ctx.fillStyle=sombra;ctx.fillRect(cx-R,cy-R,R*2,R*2);
-  var maximo=0;Object.keys(mundoCounts).forEach(function(cc){maximo=Math.max(maximo,mundoCounts[cc]);});
-  mundoHits=[];
-  var escala=Math.max(.82,Math.min(1.22,tamanho/360));
-  Object.keys(mundoCounts).sort(function(a,b){return mundoCounts[a]-mundoCounts[b];}).forEach(function(cc){
-    var centro=mundoCentros[cc];if(!centro)return;
-    var v=mundoVetor(centro[0],centro[1]);if(v[2]<=.025)return;
-    var n=mundoCounts[cc],rotulo=n.toLocaleString("pt-BR");
-    var raio=(8+10*Math.sqrt(n/Math.max(1,maximo)))*escala;
-    if(rotulo.length>2)raio=Math.max(raio,(7+rotulo.length*3.4)*escala);
-    var x=cx+R*v[0],y=cy-R*v[1];
-    var selecionado=cc===mundoSel||cc===paisSel;
-    ctx.save();ctx.globalAlpha=.48+.52*Math.min(1,v[2]*1.7);
-    if(selecionado){ctx.beginPath();ctx.arc(x,y,raio+5*escala,0,Math.PI*2);ctx.fillStyle="rgba(45,212,191,.20)";ctx.fill();}
-    ctx.beginPath();ctx.arc(x,y,raio,0,Math.PI*2);
-    ctx.fillStyle=selecionado?"#2dd4bf":"rgba(226,232,240,.94)";ctx.fill();
-    ctx.strokeStyle=selecionado?"rgba(255,255,255,.95)":"rgba(15,23,34,.42)";ctx.lineWidth=1.2;ctx.stroke();
-    ctx.fillStyle=selecionado?"#04211c":"#172334";
-    ctx.font="700 "+Math.max(9,Math.min(13,raio*.68))+"px system-ui,-apple-system,Segoe UI,sans-serif";
-    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(rotulo,x,y+.5);
-    ctx.restore();
-    mundoHits.push({cc:cc,x:x,y:y,r:Math.max(22,raio+4)});
-  });
-  ctx.restore();
-  ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);
-  ctx.strokeStyle="rgba(56,189,248,.55)";ctx.lineWidth=1.4;
-  ctx.shadowColor="rgba(56,189,248,.42)";ctx.shadowBlur=13;ctx.stroke();ctx.shadowBlur=0;
-}
-function mundoAgendar(){
-  if(mundoRaf||mundoReduzido||!mundoVisivel||document.hidden)return;
-  mundoRaf=requestAnimationFrame(mundoAnimar);
-}
-function mundoAnimar(agora){
-  mundoRaf=0;
-  if(!mundoVisivel||document.hidden||mundoReduzido)return;
-  if(!mundoArrastando&&agora-mundoUltimoToque>7000){
-    var dt=mundoUltimoFrame?Math.min(50,agora-mundoUltimoFrame):16;
-    mundoLon+=dt*.00055;
-    if(mundoLon>180)mundoLon-=360;
-    mundoDesenhar();
-  }
-  mundoUltimoFrame=agora;mundoAgendar();
-}
-function mundoSelecionar(cc){
-  mundoSel=cc;mundoUltimoToque=performance.now();
-  if(MUNDO_MAPEADOS[cc]){aplicarPais(cc);refresh();}
-  else{mundoInfo();mundoDesenhar();}
-}
-function mundoIniciar(){
-  if(mundoIniciado)return;mundoIniciado=true;
-  mundoDecodificar();
-  mundoCanvas=$("globoMundial");if(!mundoCanvas)return;
-  mundoCtx=mundoCanvas.getContext("2d");
-  mundoCanvas.addEventListener("pointerdown",function(e){
-    mundoArrastando=true;mundoMovido=false;mundoInicioX=e.clientX;mundoInicioY=e.clientY;
-    mundoInicioLon=mundoLon;mundoInicioLat=mundoLat;mundoUltimoToque=performance.now();
-    try{mundoCanvas.setPointerCapture(e.pointerId);}catch(err){}
-  });
-  mundoCanvas.addEventListener("pointermove",function(e){
-    if(!mundoArrastando)return;
-    var dx=e.clientX-mundoInicioX,dy=e.clientY-mundoInicioY;
-    if(Math.hypot(dx,dy)>5)mundoMovido=true;
-    if(!mundoMovido)return;
-    var tamanho=mundoCanvas.clientWidth||320;
-    mundoLon=mundoInicioLon-dx*105/tamanho;
-    mundoLat=Math.max(-65,Math.min(75,mundoInicioLat+dy*82/tamanho));
-    if(mundoLon>180)mundoLon-=360;if(mundoLon<-180)mundoLon+=360;
-    mundoUltimoToque=performance.now();mundoDesenhar();
-  });
-  function soltar(e){
-    if(!mundoArrastando)return;mundoArrastando=false;mundoUltimoToque=performance.now();
-    if(!mundoMovido){
-      var rect=mundoCanvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
-      for(var i=mundoHits.length-1;i>=0;i--){
-        var h=mundoHits[i];
-        if(Math.hypot(x-h.x,y-h.y)<=h.r){mundoSelecionar(h.cc);break;}
-      }
-    }
-    mundoAgendar();
-  }
-  mundoCanvas.addEventListener("pointerup",soltar);
-  mundoCanvas.addEventListener("pointercancel",function(){mundoArrastando=false;mundoUltimoToque=performance.now();mundoAgendar();});
-  mundoCanvas.addEventListener("keydown",function(e){
-    var passo=e.shiftKey?20:8,usou=true;
-    if(e.key==="ArrowLeft")mundoLon-=passo;
-    else if(e.key==="ArrowRight")mundoLon+=passo;
-    else if(e.key==="ArrowUp")mundoLat=Math.min(75,mundoLat+passo);
-    else if(e.key==="ArrowDown")mundoLat=Math.max(-65,mundoLat-passo);
-    else if(e.key==="Enter"||e.key===" "){
-      var centro=(mundoCanvas.clientWidth||320)/2,melhor=null,dist=1e9;
-      mundoHits.forEach(function(h){var d=Math.hypot(h.x-centro,h.y-centro);if(d<dist){dist=d;melhor=h;}});
-      if(melhor)mundoSelecionar(melhor.cc);
-    }else usou=false;
-    if(usou){e.preventDefault();mundoUltimoToque=performance.now();mundoDesenhar();mundoAgendar();}
-  });
-  if("IntersectionObserver" in window){
-    new IntersectionObserver(function(entradas){
-      mundoVisivel=entradas[0].isIntersecting;
-      if(mundoVisivel){mundoDesenhar();mundoAgendar();}
-    },{threshold:.12}).observe(mundoCanvas);
-  }else{mundoVisivel=true;mundoAgendar();}
-  if("ResizeObserver" in window)new ResizeObserver(function(){mundoDesenhar();}).observe(mundoCanvas);
-  window.addEventListener("resize",mundoDesenhar);
-  document.addEventListener("visibilitychange",function(){if(!document.hidden)mundoAgendar();});
-}
-function mundoRefresh(){
-  mundoIniciar();if(!mundoCanvas)return;
-  mundoCounts=mundoContagens();
-  if(mundoSel&&!mundoCounts[mundoSel]&&!MUNDO_MAPEADOS[mundoSel])mundoSel=null;
-  mundoInfo();mundoDesenhar();mundoAgendar();
-}
-
 const MIN_SAMPLES=5, MIN_REGIAO=10, MIN_ESTADO=10;
 const REGIOES={"Norte":["AC","AP","AM","PA","RO","RR","TO"],"Nordeste":["AL","BA","CE","MA","PB","PE","PI","RN","SE"],"Centro-Oeste":["DF","GO","MT","MS"],"Sudeste":["ES","MG","RJ","SP"],"Sul":["PR","RS","SC"]};
 const ESTADOS={"AC":"Acre","AL":"Alagoas","AP":"Amapá","AM":"Amazonas","BA":"Bahia","CE":"Ceará","DF":"Distrito Federal","ES":"Espírito Santo","GO":"Goiás","MA":"Maranhão","MT":"Mato Grosso","MS":"Mato Grosso do Sul","MG":"Minas Gerais","PA":"Pará","PB":"Paraíba","PR":"Paraná","PE":"Pernambuco","PI":"Piauí","RJ":"Rio de Janeiro","RN":"Rio Grande do Norte","RS":"Rio Grande do Sul","RO":"Rondônia","RR":"Roraima","SC":"Santa Catarina","SP":"São Paulo","SE":"Sergipe","TO":"Tocantins"};
@@ -2002,7 +1666,7 @@ MAPAS_NOVOS.forEach(function(cfg){
   });
 });
 function aplicarPais(c){
-  paisSel=c;mundoSel=c;
+  paisSel=c;
   ["BR","US","JP","FR","GB"].forEach(function(cc){$("mapa"+cc).hidden=c!==cc;});
   $("paisMenu").value=c;
 }
@@ -2017,7 +1681,6 @@ function refresh(){
   mapaRefresh(fh);
   usRefresh(fh);
   novosRefresh(fh);
-  mundoRefresh();
 }
 $("period").addEventListener("change",function(){periodDays=+this.value;refresh();});
 $("clearFilters").addEventListener("click",function(){$("period").value="0";periodDays=0;aplicarPais("BR");refresh();});
@@ -2089,6 +1752,7 @@ function loadGlobal(){
     ref.on("value",function(snap){aplicarGlobal(snap.val());});
   }catch(e){}
 }
+(function(){try{var p=new URLSearchParams(window.location.search).get("pais");if(p&&["BR","US","JP","FR","GB"].indexOf(p)>=0)aplicarPais(p);}catch(e){}})();
 refresh();
 window.addEventListener("fb-ready",function(){fbReady=true;stopRestPoll();loadGlobal()});
 </script>
