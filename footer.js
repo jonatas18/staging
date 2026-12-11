@@ -50,7 +50,7 @@
 (function(){
   try{
     var st=document.createElement("style");
-    st.textContent="@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.fade-load{animation:fadeIn .7s ease both}";
+    st.textContent="@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}.fade-load{animation:fadeIn .7s ease both}@media (prefers-reduced-motion:reduce){.fade-load{animation:none}}";
     document.head.appendChild(st);
     function fade(el){
       if(!el||el.__faded)return;

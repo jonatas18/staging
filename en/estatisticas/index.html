@@ -21,7 +21,7 @@
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/estatisticas/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-m9DGcOd3Lw+EWpDznk15njqiFX7lOn0vkyGoPzb/zhY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-3tPPZLpkjQ2TrG3ZHlJnl5RW16yv2ZspgEuHyf3zawA='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co https://ip-api.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -258,6 +258,9 @@ html{background:var(--bg)}
 .paismenu select:hover{border-color:var(--dl)}
 .paismenu select:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .pais-hint{margin:-4px 4px 0}
+/* troca de país: fade/deslize curto aplicado via Web Animations API */
+.pais-animando{will-change:opacity,transform}
+@media (prefers-reduced-motion:reduce){.pais-animando{will-change:auto}}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
 </style>
 </head>
@@ -281,7 +284,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <option value="GB">United Kingdom</option>
     </select>
   </div>
-  <p class="hint pais-hint">The selected country applies to the whole page.</p>
+  <p class="hint pais-hint">The country is detected automatically and applies to the whole page. You can change it in the menu; your choice is saved in this browser.</p>
 
   <div class="aviso" id="avisoPais"><b>What this dashboard represents.</b> The numbers below are the measurements taken by people who used the speed test on this site. They describe the tests collected here — they are not a representative sample of Brazil or of any provider’s full customer base.</div>
 
@@ -1669,10 +1672,108 @@ MAPAS_NOVOS.forEach(function(cfg){
     var det=$(cfg.prefix+"-detTitulo");if(det)det.scrollIntoView({behavior:"smooth",block:"nearest"});
   });
 });
+const PAISES_SUPORTADOS=["BR","US","JP","FR","GB"];
+const PAIS_PREF_KEY="estatisticas-pais";
+let paisTrocaSeq=0,paisTrocaTimer=null,paisDetectado=null,paisDeteccaoPromise=null,paisControleManual=false;
+function paisValido(c){return PAISES_SUPORTADOS.indexOf(c)>=0;}
+function lerPaisSalvo(){try{var c=localStorage.getItem(PAIS_PREF_KEY);return paisValido(c)?c:null;}catch(e){return null;}}
+function salvarPais(c){try{if(paisValido(c))localStorage.setItem(PAIS_PREF_KEY,c);}catch(e){}}
+function apagarPaisSalvo(){try{localStorage.removeItem(PAIS_PREF_KEY);}catch(e){}}
 function aplicarPais(c){
   paisSel=c;
-  ["BR","US","JP","FR","GB"].forEach(function(cc){$("mapa"+cc).hidden=c!==cc;});
+  PAISES_SUPORTADOS.forEach(function(cc){$("mapa"+cc).hidden=c!==cc;});
   $("paisMenu").value=c;
+}
+function todosElementosPais(){
+  return Array.prototype.slice.call(document.querySelectorAll('#avisoPais,#stats,#periodLine,main>section.panel[aria-live="polite"],#mapaBR,#mapaUS,#mapaJP,#mapaFR,#mapaGB'));
+}
+function elementosPais(){
+  return todosElementosPais().filter(function(el){return !el.hidden&&el.getClientRects().length;});
+}
+function movimentoReduzido(){
+  try{return window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}
+}
+function cancelarAnimacaoPais(){
+  todosElementosPais().forEach(function(el){
+    el.classList.remove("pais-animando");
+    if(el.getAnimations)el.getAnimations().forEach(function(a){a.cancel();});
+  });
+}
+function animarEntradaPais(){
+  if(movimentoReduzido())return;
+  elementosPais().forEach(function(el){
+    if(!el.animate)return;
+    el.classList.add("pais-animando");
+    var anim=el.animate([
+      {opacity:.15,transform:"translateY(10px)"},
+      {opacity:1,transform:"translateY(0)"}
+    ],{duration:340,easing:"cubic-bezier(.22,.61,.36,1)",fill:"both"});
+    anim.onfinish=function(){el.classList.remove("pais-animando");anim.cancel();};
+  });
+}
+function trocarPaisAnimado(c){
+  if(!paisValido(c))return;
+  var seq=++paisTrocaSeq;
+  if(paisTrocaTimer){clearTimeout(paisTrocaTimer);paisTrocaTimer=null;}
+  if(c===paisSel){aplicarPais(c);refresh();return;}
+  if(movimentoReduzido()||!document.body.animate){aplicarPais(c);refresh();return;}
+  cancelarAnimacaoPais();
+  elementosPais().forEach(function(el){
+    el.classList.add("pais-animando");
+    el.animate([
+      {opacity:1,transform:"translateY(0)"},
+      {opacity:.15,transform:"translateY(6px)"}
+    ],{duration:150,easing:"ease-in",fill:"forwards"});
+  });
+  paisTrocaTimer=setTimeout(function(){
+    paisTrocaTimer=null;
+    if(seq!==paisTrocaSeq)return;
+    aplicarPais(c);
+    refresh();
+    animarEntradaPais();
+  },150);
+}
+function escolherPaisManual(c){
+  if(!paisValido(c))return;
+  paisControleManual=true;
+  salvarPais(c);
+  trocarPaisAnimado(c);
+}
+function buscarPais(url,extrair){
+  var ctrl=window.AbortController?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},3000):null;
+  function limpar(){if(timer)clearTimeout(timer);}
+  return fetch(url,ctrl?{signal:ctrl.signal}:undefined).then(function(r){
+    limpar();
+    if(!r.ok)throw new Error("http "+r.status);
+    return r.json();
+  }).then(extrair).catch(function(e){limpar();throw e;});
+}
+function detectarPais(){
+  if(paisDetectado!==null)return Promise.resolve(paisDetectado);
+  if(paisDeteccaoPromise)return paisDeteccaoPromise;
+  paisDeteccaoPromise=buscarPais("https://ipapi.co/json/",function(d){
+    return d&&d.country_code?String(d.country_code).toUpperCase():"";
+  }).catch(function(){
+    return buscarPais("https://ip-api.com/json/?fields=status,countryCode",function(d){
+      if(!d||d.status!=="success")throw new Error("ip-api");
+      return d.countryCode?String(d.countryCode).toUpperCase():"";
+    });
+  }).then(function(c){
+    paisDetectado=paisValido(c)?c:"BR";
+    return paisDetectado;
+  }).catch(function(){
+    paisDetectado="BR";
+    return paisDetectado;
+  });
+  return paisDeteccaoPromise;
+}
+function selecionarPaisAutomatico(){
+  var seq=paisTrocaSeq;
+  detectarPais().then(function(c){
+    if(paisControleManual||seq!==paisTrocaSeq)return;
+    if(c!==paisSel)trocarPaisAnimado(c);
+  });
 }
 function refresh(){
   atualizarAvisoPais();
@@ -1687,7 +1788,18 @@ function refresh(){
   novosRefresh(fh);
 }
 $("period").addEventListener("change",function(){periodDays=+this.value;refresh();});
-$("clearFilters").addEventListener("click",function(){$("period").value="0";periodDays=0;aplicarPais("BR");refresh();});
+$("clearFilters").addEventListener("click",function(){
+  $("period").value="0";periodDays=0;
+  paisControleManual=false;
+  apagarPaisSalvo();
+  refresh();
+  if(paisDetectado!==null){
+    if(paisDetectado!==paisSel)trocarPaisAnimado(paisDetectado);
+  }else{
+    if(paisSel!=="BR")trocarPaisAnimado("BR");
+    selecionarPaisAutomatico();
+  }
+});
 document.querySelectorAll("#mapaSteps .step").forEach(b=>b.onclick=()=>{mapaCur=b.dataset.m;mapaRenderMapa();});
 $("mapa-verTodos").addEventListener("click",function(){
   var t=$("mapa-tabEstados");
@@ -1707,7 +1819,7 @@ $("mapa-tbEstados").addEventListener("click",function(e){
   mapaRenderMapa();mapaRenderDetalhe();
   var det=$("mapa-detTitulo");if(det)det.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
-$("paisMenu").addEventListener("change",function(){aplicarPais(this.value);refresh();});
+$("paisMenu").addEventListener("change",function(){escolherPaisManual(this.value);});
 document.querySelectorAll("#usSteps .step").forEach(b=>b.onclick=()=>{usCur=b.dataset.m;usRenderMapa();});
 $("us-verTodos").addEventListener("click",function(){
   var t=$("us-tabEstados");
@@ -1756,8 +1868,29 @@ function loadGlobal(){
     ref.on("value",function(snap){aplicarGlobal(snap.val());});
   }catch(e){}
 }
-(function(){try{var p=new URLSearchParams(window.location.search).get("pais");if(p&&["BR","US","JP","FR","GB"].indexOf(p)>=0)aplicarPais(p);}catch(e){}})();
-refresh();
+(function(){
+  var inicial=null,automatico=false;
+  try{
+    var p=new URLSearchParams(window.location.search).get("pais");
+    if(paisValido(p))inicial=p;
+  }catch(e){}
+  if(inicial){
+    paisControleManual=true;
+    salvarPais(inicial);
+    aplicarPais(inicial);
+  }else{
+    var salvo=lerPaisSalvo();
+    if(salvo){
+      paisControleManual=true;
+      aplicarPais(salvo);
+    }else{
+      automatico=true;
+    }
+  }
+  refresh();
+  if(inicial||!automatico)animarEntradaPais();
+  if(automatico)selecionarPaisAutomatico();
+})();
 window.addEventListener("fb-ready",function(){fbReady=true;stopRestPoll();loadGlobal()});
 </script>
 <script src="/footer.js"></script>

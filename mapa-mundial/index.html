@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://staging.jonatasnapivosk.com.br/mapa-mundial/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/mapa-mundial/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/mapa-mundial/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-5l0Oy8UxoPWrdMC/s7J3KLEzTGpmCLMjRfx77teHoH8=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-UP95ZnTYjJ56sVizQzj1tN4Om4qq1IRv1a9JuPEewY4=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -260,7 +260,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .globo-panel{overflow:hidden}
 .globo-wrap{position:relative;width:min(100%,560px);aspect-ratio:1;margin:2px auto 0;border-radius:50%;overflow:hidden;background:#0d2136;box-shadow:0 0 13px rgba(56,189,248,.42)}
 .globo-brilho{position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset -18px -14px 42px rgba(0,0,0,.42),inset 12px 10px 30px rgba(255,255,255,.05),inset 0 0 0 1.4px rgba(56,189,248,.55)}
-#globoMundial{display:block;width:100%;height:100%;border-radius:50%;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+#globoMundial{display:block;width:100%;height:100%;border-radius:50%;background:#0d2136;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
 #globoMundial:active{cursor:grabbing}
 #globoMundial:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .globo-info{min-height:24px;margin:8px 0 0;text-align:center;color:var(--ink);font-size:.9rem;font-weight:600}
@@ -403,7 +403,7 @@ function mundoDecodificar(){
     mundoLandMovimento.push({pts:simples instanceof Float32Array?simples:new Float32Array(simples),cx:cx,cy:cy,cz:cz,limite:limite});
   }
   mundoScratch=new Float32Array(maior*3);
-  mundoClipScratch=new Float32Array((maior*4+4096)*4);
+  mundoClipScratch=new Float32Array((maior*4+4096)*5);
   mundoCentros={};
   MUNDO_CENTROS.split(";").forEach(function(par){
     var p=par.split(":"),xy=p[1].split(","),vetor=new Float32Array(3);
@@ -448,8 +448,8 @@ function mundoInfo(){
   el.innerHTML=mundoTextoTestes(total)+" · "+paises.length.toLocaleString("pt-BR")+" "+(paises.length===1?"país":"países")+" <span>"+"neste período · arraste para girar"+"</span>";
 }
 function mundoAdicionarClip(qtd,x,y,z,codigo){
-  var i=qtd*4;
-  mundoClipScratch[i]=x;mundoClipScratch[i+1]=y;mundoClipScratch[i+2]=z;mundoClipScratch[i+3]=codigo;
+  var i=qtd*5;
+  mundoClipScratch[i]=x;mundoClipScratch[i+1]=y;mundoClipScratch[i+2]=z;mundoClipScratch[i+3]=codigo;mundoClipScratch[i+4]=NaN;
   return qtd+1;
 }
 function mundoAdicionarIntersecao(qtd,ax,ay,az,bx,by,bz,codigo){
@@ -468,10 +468,11 @@ function mundoDesenhar(movendo){
   var px=Math.max(1,Math.round(tamanho*dpr));
   if(mundoCanvas.width!==px||mundoCanvas.height!==px){mundoCanvas.width=px;mundoCanvas.height=px;}
   var ctx=mundoCtx,cx=tamanho/2,cy=tamanho/2,R=tamanho/2-3;
-  /* Oceano, sombra e aro são camadas CSS estáticas (compostas pela GPU);
-     o canvas desenha só grade, continentes e bolhas. O recorte circular
-     também é CSS (.globo-wrap), sem clip de canvas a cada quadro. */
-  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,px,px);
+  /* O oceano é pintado no próprio canvas a cada quadro (canvas opaco):
+     nenhum quadro intermediário transparente/branco aparece ao girar.
+     Sombra e aro continuam camadas CSS; o recorte circular também é CSS
+     (.globo-wrap), sem clip de canvas a cada quadro. */
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#0d2136";ctx.fillRect(0,0,px,px);
   ctx.setTransform(dpr,0,0,dpr,0,0);
   var limiar=movendo?7.29:1.96,limiarGrade=movendo?16:9;
   var rad=Math.PI/180,sl=Math.sin(mundoLon*rad),cl=Math.cos(mundoLon*rad),sf=Math.sin(mundoLat*rad),cf=Math.cos(mundoLat*rad);
@@ -516,25 +517,40 @@ function mundoDesenhar(movendo){
       var rx=px0*cl-pz0*sl,rzt=px0*sl+pz0*cl;
       rot[pi]=rx;rot[pi+1]=cf*py0-sf*rzt;rot[pi+2]=sf*py0+cf*rzt;
     }
-    var clipQtd=0;
+    var clipQtd=0,ultimaSaida=-1,ocultoX=0,ocultoY=0,ocultoN=0,primeiroOcultoAngulo=NaN;
     for(var ci=0;ci<n;ci++){
       var anterior=((ci+n-1)%n)*3,atual=ci*3;
       var aX=rot[anterior],aY=rot[anterior+1],aZ=rot[anterior+2];
       var bX=rot[atual],bY=rot[atual+1],bZ=rot[atual+2];
       var dentroAtual=bZ>=0,dentroAnterior=aZ>=0;
-      if(dentroAtual!==dentroAnterior)
+      if(dentroAtual!==dentroAnterior){
+        var indiceIntersecao=clipQtd;
         clipQtd=mundoAdicionarIntersecao(clipQtd,aX,aY,aZ,bX,bY,bZ,dentroAnterior?1:2);
+        if(dentroAnterior){
+          ultimaSaida=indiceIntersecao;ocultoX=0;ocultoY=0;ocultoN=0;
+        }else{
+          /* O trecho oculto entre a saída e esta entrada indica de que
+             lado do limbo o arco de fechamento deve passar. */
+          var anguloOculto=ocultoN?Math.atan2(ocultoY,ocultoX):NaN;
+          if(ultimaSaida>=0)mundoClipScratch[ultimaSaida*5+4]=anguloOculto;
+          else primeiroOcultoAngulo=anguloOculto;
+          ultimaSaida=-1;ocultoX=0;ocultoY=0;ocultoN=0;
+        }
+      }
       if(dentroAtual)clipQtd=mundoAdicionarClip(clipQtd,bX,bY,bZ,0);
+      else{ocultoX+=bX;ocultoY+=bY;ocultoN++;}
     }
+    if(ultimaSaida>=0&&isNaN(mundoClipScratch[ultimaSaida*5+4]))
+      mundoClipScratch[ultimaSaida*5+4]=ocultoN?Math.atan2(ocultoY,ocultoX):primeiroOcultoAngulo;
     if(clipQtd>=3){
       var area=0;
       for(var aj=0;aj<clipQtd;aj++){
-        var p=aj*4,q=((aj+1)%clipQtd)*4;
+        var p=aj*5,q=((aj+1)%clipQtd)*5;
         area+=mundoClipScratch[p]*mundoClipScratch[q+1]-mundoClipScratch[q]*mundoClipScratch[p+1];
       }
       var dir=area>=0?1:-1,ultimoFillX=0,ultimoFillY=0,primeiroFill=true;
       for(var fi=0;fi<clipQtd;fi++){
-        var f=fi*4,prox=((fi+1)%clipQtd)*4;
+        var f=fi*5,prox=((fi+1)%clipQtd)*5;
         var fx=mundoClipScratch[f],fy=mundoClipScratch[f+1];
         var telaX=cx+R*fx,telaY=cy-R*fy;
         if(primeiroFill){preenchimento.moveTo(telaX,telaY);ultimoFillX=telaX;ultimoFillY=telaY;primeiroFill=false;}
@@ -542,11 +558,19 @@ function mundoDesenhar(movendo){
         /* Fecha ao longo do arco do limbo, nunca com corda reta. */
         if(mundoClipScratch[f+3]===1&&mundoClipScratch[prox+3]===2){
           var a0=Math.atan2(fy,fx),a1=Math.atan2(mundoClipScratch[prox+1],mundoClipScratch[prox]);
-          var delta=(a1-a0)*dir;
+          var dirArco=dir,anguloOculto=mundoClipScratch[f+4];
+          if(!isNaN(anguloOculto)){
+            var deltaCCW=(a1-a0)%(Math.PI*2);if(deltaCCW<=0)deltaCCW+=Math.PI*2;
+            var meioCCW=a0+deltaCCW/2,meioCW=a0-(Math.PI*2-deltaCCW)/2;
+            var distCCW=Math.abs(Math.atan2(Math.sin(meioCCW-anguloOculto),Math.cos(meioCCW-anguloOculto)));
+            var distCW=Math.abs(Math.atan2(Math.sin(meioCW-anguloOculto),Math.cos(meioCW-anguloOculto)));
+            dirArco=distCCW<=distCW?1:-1;
+          }
+          var delta=(a1-a0)*dirArco;
           while(delta<=0)delta+=Math.PI*2;
           var passosArco=Math.max(1,Math.ceil(delta/0.04));
           for(var k=1;k<passosArco;k++){
-            var ang=a0+dir*delta*k/passosArco;
+            var ang=a0+dirArco*delta*k/passosArco;
             ultimoFillX=cx+R*Math.cos(ang);ultimoFillY=cy-R*Math.sin(ang);
             preenchimento.lineTo(ultimoFillX,ultimoFillY);
           }
@@ -619,7 +643,7 @@ function mundoIniciar(){
   if(mundoIniciado)return;mundoIniciado=true;
   mundoDecodificar();
   mundoCanvas=$("globoMundial");if(!mundoCanvas)return;
-  mundoCtx=mundoCanvas.getContext("2d");
+  mundoCtx=mundoCanvas.getContext("2d",{alpha:false});
   mundoCanvas.addEventListener("pointerdown",function(e){
     mundoArrastando=true;mundoMovido=false;mundoInicioX=e.clientX;mundoInicioY=e.clientY;
     mundoInicioLon=mundoLon;mundoInicioLat=mundoLat;mundoUltimoToque=performance.now();
