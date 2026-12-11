@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-bJUCvIL6K/BV1oW6gOntuqFiWUkLmNYSHeq9DzqEErY=' 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-KYVR6eyAEPdtMMdnhU98odKWG+guNZznxEFxRn3BkTY=' 'sha256-ZHTLrfiy5pdTr8IvcXl7Y0cF1ljnyHEad7g+m2Xs+Gk=' 'sha256-k3DMi2obGq0ST6ECTwkZlkGIU3cKuzwGwYtkYH9KWwQ=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-bJUCvIL6K/BV1oW6gOntuqFiWUkLmNYSHeq9DzqEErY=' 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-KYVR6eyAEPdtMMdnhU98odKWG+guNZznxEFxRn3BkTY=' 'sha256-ZHTLrfiy5pdTr8IvcXl7Y0cF1ljnyHEad7g+m2Xs+Gk=' 'sha256-klMqQtUk/i2418u5txVDNNTnvHS7FIETGQl/hP5UAEo=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -946,6 +946,167 @@ function nlDoTeste(cc){
     return nlFromEstado(g.region);
   }catch(e){return "";}
 }
+// estado alemão do teste (código, só quando o país é Alemanha): mesmo padrão dos
+// outros países — ipapi devolve o código em region_code e o nome em region;
+// ip-api, em region e regionName; GPS (Nominatim) devolve o nome local, em
+// inglês ou português, convertido pela tabela abaixo. Sem identificação,
+// fica vazio — nunca inventado.
+var DE_NOMES={"baden wurttemberg":"BW","baviera":"BY","bavaria":"BY","bayern":"BY","berlim":"BE","berlin":"BE","brandemburgo":"BB","brandenburg":"BB","brandeburgo":"BB","bremen":"HB","free hanseatic bremen":"HB","freie hansestadt bremen":"HB","hamburgo":"HH","hamburg":"HH","free and hanseatic city of hamburg":"HH","hesse":"HE","hessen":"HE","mecklemburgo pomerania ocidental":"MV","mecklenburg western pomerania":"MV","mecklenburg vorpommern":"MV","baixa saxonia":"NI","lower saxony":"NI","niedersachsen":"NI","renania do norte vestfalia":"NW","north rhine westphalia":"NW","nordrhein westfalen":"NW","renania palatinado":"RP","rhineland palatinate":"RP","rheinland pfalz":"RP","sarre":"SL","saarland":"SL","saxonia":"SN","saxony":"SN","sachsen":"SN","saxonia anhalt":"ST","saxony anhalt":"ST","sachsen anhalt":"ST","schleswig holstein":"SH","turingia":"TH","thuringia":"TH","thuringen":"TH"};
+var DE_VALIDAS={BW:1,BY:1,BE:1,BB:1,HB:1,HH:1,HE:1,MV:1,NI:1,NW:1,RP:1,SL:1,SN:1,ST:1,SH:1,TH:1};
+function deFromEstado(s){if(!s)return "";var c=String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.indexOf("DE")===0&&c.length>2)c=c.slice(2);if(DE_VALIDAS[c])return c;return DE_NOMES[normEstado(s)]||"";}
+function deDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="DE")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=deFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=deFromEstado(g.regionCode);
+    if(u)return u;
+    return deFromEstado(g.region);
+  }catch(e){return "";}
+}
+// divisão provincial chinesa do teste (código, só quando o país é China): mesmo padrão dos
+// outros países — ipapi devolve o código em region_code e o nome em region;
+// ip-api, em region e regionName; GPS (Nominatim) devolve o nome local, em
+// inglês ou português, convertido pela tabela abaixo. Sem identificação,
+// fica vazio — nunca inventado.
+var CN_NOMES={"pequim":"BJ","beijing":"BJ","peking":"BJ","tianjin":"TJ","tientsin":"TJ","hebei":"HE","hopeh":"HE","shanxi":"SX","shansi":"SX","mongolia interior":"NM","inner mongolia":"NM","nei mongol":"NM","inner mongol":"NM","liaoning":"LN","jilin":"JL","kirin":"JL","heilongjiang":"HL","xangai":"SH","shanghai":"SH","jiangsu":"JS","kiangsu":"JS","zhejiang":"ZJ","chekiang":"ZJ","anhui":"AH","anhwei":"AH","fujian":"FJ","fukien":"FJ","jiangxi":"JX","kiangsi":"JX","shandong":"SD","shantung":"SD","henan":"HA","honan":"HA","hubei":"HB","hupeh":"HB","hunan":"HN","guangdong":"GD","kwangtung":"GD","cantao":"GD","guangxi":"GX","kwangsi":"GX","hainan":"HI","chongqing":"CQ","chungking":"CQ","sichuan":"SC","szechwan":"SC","sichuain":"SC","guizhou":"GZ","kweichow":"GZ","yunnan":"YN","tibete":"XZ","tibet":"XZ","xizang":"XZ","shaanxi":"SN","shensi":"SN","gansu":"GS","kansu":"GS","qinghai":"QH","tsinghai":"QH","ningxia":"NX","ningsia":"NX","xinjiang":"XJ","sinkiang":"XJ"};
+var CN_VALIDAS={BJ:1,TJ:1,HE:1,SX:1,NM:1,LN:1,JL:1,HL:1,SH:1,JS:1,ZJ:1,AH:1,FJ:1,JX:1,SD:1,HA:1,HB:1,HN:1,GD:1,GX:1,HI:1,CQ:1,SC:1,GZ:1,YN:1,XZ:1,SN:1,GS:1,QH:1,NX:1,XJ:1};
+function cnFromEstado(s){if(!s)return "";var c=String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.indexOf("CN")===0&&c.length>2)c=c.slice(2);if(CN_VALIDAS[c])return c;return CN_NOMES[normEstado(s)]||"";}
+function cnDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="CN")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=cnFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=cnFromEstado(g.regionCode);
+    if(u)return u;
+    return cnFromEstado(g.region);
+  }catch(e){return "";}
+}
+// região italiana do teste (código, só quando o país é Itália): mesmo padrão dos
+// outros países — ipapi devolve o código em region_code e o nome em region;
+// ip-api, em region e regionName; GPS (Nominatim) devolve o nome local, em
+// inglês ou português, convertido pela tabela abaixo. Sem identificação,
+// fica vazio — nunca inventado.
+var IT_PROV={"AO":"VDA","VB":"PIE","VA":"LOM","CO":"LOM","SO":"LOM","BZ":"TAA","IM":"LIG","CN":"PIE","TO":"PIE","RN":"EMI","PU":"MAR","BL":"VEN","UD":"FVG","GO":"FVG","TS":"FVG","VE":"VEN","PD":"VEN","RO":"VEN","FE":"EMI","RA":"EMI","FC":"EMI","AN":"MAR","MC":"MAR","FM":"MAR","AP":"MAR","TE":"ABR","PE":"ABR","CH":"ABR","CB":"MOL","FG":"PUG","BT":"PUG","BA":"PUG","BR":"PUG","LE":"PUG","TA":"PUG","MT":"BAS","CS":"CAL","KR":"CAL","CZ":"CAL","RC":"CAL","VV":"CAL","PZ":"BAS","SA":"CAM","NA":"CAM","CE":"CAM","LT":"LAZ","RM":"LAZ","VT":"LAZ","GR":"TOS","LI":"TOS","PI":"TOS","LU":"TOS","MS":"TOS","SP":"LIG","GE":"LIG","SV":"LIG","TP":"SIC","ME":"SIC","PA":"SIC","AG":"SIC","CL":"SIC","RG":"SIC","SR":"SIC","CT":"SIC","CI":"SAR","SS":"SAR","NU":"SAR","OT":"SAR","OR":"SAR","VS":"SAR","CA":"SAR","OG":"SAR","EN":"SIC","BN":"CAM","AT":"PIE","BG":"LOM","BS":"LOM","CR":"LOM","MN":"LOM","MI":"LOM","LC":"LOM","MB":"LOM","LO":"LOM","SI":"TOS","AR":"TOS","FI":"TOS","VC":"PIE","PV":"LOM","RI":"LAZ","NO":"PIE","AL":"PIE","TN":"TAA","VI":"VEN","VR":"VEN","TV":"VEN","PC":"EMI","PR":"EMI","RE":"EMI","MO":"EMI","BO":"EMI","PT":"TOS","TR":"UMB","PG":"UMB","FR":"LAZ","AV":"CAM","AQ":"ABR","PN":"FVG","IS":"MOL","BI":"PIE","PO":"TOS"};
+var IT_NOMES={"piemonte":"PIE","piedmont":"PIE","vale de aosta":"VDA","aosta valley":"VDA","valle d aosta":"VDA","val d aosta":"VDA","lombardia":"LOM","lombardy":"LOM","trentino alto adige":"TAA","trentino south tyrol":"TAA","trentino alto adige sudtirol":"TAA","veneto":"VEN","venetia":"VEN","friuli venezia giulia":"FVG","friuli veneza julia":"FVG","liguria":"LIG","emilia romanha":"EMI","emilia romagna":"EMI","toscana":"TOS","tuscany":"TOS","umbria":"UMB","marcas":"MAR","marche":"MAR","the marches":"MAR","lacio":"LAZ","lazio":"LAZ","latium":"LAZ","abruzos":"ABR","abruzzo":"ABR","abruzzi":"ABR","molise":"MOL","campania":"CAM","campanha":"CAM","puglia":"PUG","apulia":"PUG","apulia regiao":"PUG","basilicata":"BAS","calabria":"CAL","sicilia":"SIC","sicily":"SIC","sardenha":"SAR","sardinia":"SAR","sardegna":"SAR"};
+var IT_VALIDAS={PIE:1,VDA:1,LOM:1,TAA:1,VEN:1,FVG:1,LIG:1,EMI:1,TOS:1,UMB:1,MAR:1,LAZ:1,ABR:1,MOL:1,CAM:1,PUG:1,BAS:1,CAL:1,SIC:1,SAR:1};
+function itFromEstado(s){if(!s)return "";var c=String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.indexOf("IT")===0&&c.length>2)c=c.slice(2);if(IT_VALIDAS[c])return c;if(IT_PROV[c])return IT_PROV[c];return IT_NOMES[normEstado(s)]||"";}
+function itDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="IT")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=itFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=itFromEstado(g.regionCode);
+    if(u)return u;
+    return itFromEstado(g.region);
+  }catch(e){return "";}
+}
+// estado ou território indiano do teste (código, só quando o país é Índia): mesmo padrão dos
+// outros países — ipapi devolve o código em region_code e o nome em region;
+// ip-api, em region e regionName; GPS (Nominatim) devolve o nome local, em
+// inglês ou português, convertido pela tabela abaixo. Sem identificação,
+// fica vazio — nunca inventado.
+var IN_NOMES={"andamao e nicobar":"AN","andaman and nicobar islands":"AN","andaman and nicobar":"AN","andhra pradesh":"AP","arunachal pradesh":"AR","assam":"AS","assao":"AS","bihar":"BR","chandigarh":"CH","chhattisgarh":"CT","chattisgarh":"CT","dadra e nagar aveli e damao e diu":"DH","dadra and nagar haveli and daman and diu":"DH","delhi":"DL","deli":"DL","new delhi":"DL","nova deli":"DL","national capital territory of delhi":"DL","goa":"GA","gujarat":"GJ","guzerate":"GJ","haryana":"HR","himachal pradesh":"HP","jammu e caxemira":"JK","jammu and kashmir":"JK","jharkhand":"JH","karnataka":"KA","carnataca":"KA","kerala":"KL","querala":"KL","ladakh":"LA","ladaque":"LA","laquedivas":"LD","lakshadweep":"LD","madhya pradesh":"MP","maharashtra":"MH","maarastra":"MH","manipur":"MN","meghalaya":"ML","mizoram":"MZ","nagaland":"NL","nagalandia":"NL","odisha":"OD","orissa":"OD","puducherry":"PY","pondicherry":"PY","pondicheri":"PY","punjab":"PB","panjabe":"PB","punjabe":"PB","rajastao":"RJ","rajasthan":"RJ","sikkim":"SK","siquim":"SK","tamil nadu":"TN","tamilnadu":"TN","telangana":"TG","telangana estado":"TG","tripura":"TR","uttar pradesh":"UP","uttarakhand":"UT","uttaranchal":"UT","bengala ocidental":"WB","west bengal":"WB"};
+var IN_VALIDAS={AN:1,AP:1,AR:1,AS:1,BR:1,CH:1,CT:1,DH:1,DL:1,GA:1,GJ:1,HR:1,HP:1,JK:1,JH:1,KA:1,KL:1,LA:1,LD:1,MP:1,MH:1,MN:1,ML:1,MZ:1,NL:1,OD:1,PY:1,PB:1,RJ:1,SK:1,TN:1,TG:1,TR:1,UP:1,UT:1,WB:1};
+function inFromEstado(s){if(!s)return "";var c=String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.indexOf("IN")===0&&c.length>2)c=c.slice(2);if(IN_VALIDAS[c])return c;if(c==="OR")return "OD";if(c==="UK")return "UT";if(c==="TS")return "TG";return IN_NOMES[normEstado(s)]||"";}
+function inDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="IN")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=inFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=inFromEstado(g.regionCode);
+    if(u)return u;
+    return inFromEstado(g.region);
+  }catch(e){return "";}
+}
+// estado ou território australiano do teste (código, só quando o país é Austrália): mesmo padrão dos
+// outros países — ipapi devolve o código em region_code e o nome em region;
+// ip-api, em region e regionName; GPS (Nominatim) devolve o nome local, em
+// inglês ou português, convertido pela tabela abaixo. Sem identificação,
+// fica vazio — nunca inventado.
+var AU_NOMES={"nova gales do sul":"NSW","new south wales":"NSW","vitoria":"VIC","victoria":"VIC","queensland":"QLD","queenslandia":"QLD","australia do sul":"SA","south australia":"SA","australia ocidental":"WA","western australia":"WA","tasmania":"TAS","territorio do norte":"NT","northern territory":"NT","territorio da capital australiana":"ACT","australian capital territory":"ACT","canberra":"ACT"};
+var AU_VALIDAS={NSW:1,VIC:1,QLD:1,SA:1,WA:1,TAS:1,NT:1,ACT:1};
+function auFromEstado(s){if(!s)return "";var c=String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.indexOf("AU")===0&&c.length>2)c=c.slice(2);if(AU_VALIDAS[c])return c;return AU_NOMES[normEstado(s)]||"";}
+function auDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="AU")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=auFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=auFromEstado(g.regionCode);
+    if(u)return u;
+    return auFromEstado(g.region);
+  }catch(e){return "";}
+}
+// divisão sul-coreana do teste (código, só quando o país é Coreia do Sul): mesmo padrão dos
+// outros países — ipapi devolve o código em region_code e o nome em region;
+// ip-api, em region e regionName; GPS (Nominatim) devolve o nome local, em
+// inglês ou português, convertido pela tabela abaixo. Sem identificação,
+// fica vazio — nunca inventado.
+var KR_NOMES={"seul":"11","seoul":"11","busan":"26","pusan":"26","daegu":"27","taegu":"27","incheon":"28","inchon":"28","gwangju":"29","kwangju":"29","daejeon":"30","taejon":"30","ulsan":"31","sejong":"50","gyeonggi":"41","kyonggi":"41","gyeonggi do":"41","gangwon":"42","kangwon":"42","gangwon do":"42","chungcheong do norte":"43","north chungcheong":"43","chungcheongbuk do":"43","chungcheong do sul":"44","south chungcheong":"44","chungcheongnam do":"44","jeolla do norte":"45","north jeolla":"45","jeollabuk do":"45","north cholla":"45","jeolla do sul":"46","south jeolla":"46","jeollanam do":"46","south cholla":"46","gyeongsang do norte":"47","north gyeongsang":"47","gyeongsangbuk do":"47","gyeongsang do sul":"48","south gyeongsang":"48","gyeongsangnam do":"48","jeju":"49","cheju":"49","jeju do":"49"};
+var KR_VALIDAS={"11":1,"26":1,"27":1,"28":1,"29":1,"30":1,"31":1,"50":1,"41":1,"42":1,"43":1,"44":1,"45":1,"46":1,"47":1,"48":1,"49":1};
+function krFromEstado(s){if(!s)return "";var c=String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.indexOf("KR")===0&&c.length>2)c=c.slice(2);if(KR_VALIDAS[c])return c;if(c==="51")return "42";if(c==="52")return "45";return KR_NOMES[normEstado(s)]||"";}
+function krDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="KR")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=krFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=krFromEstado(g.regionCode);
+    if(u)return u;
+    return krFromEstado(g.region);
+  }catch(e){return "";}
+}
+// província indonésia do teste (código, só quando o país é Indonésia): mesmo padrão dos
+// outros países — ipapi devolve o código em region_code e o nome em region;
+// ip-api, em region e regionName; GPS (Nominatim) devolve o nome local, em
+// inglês ou português, convertido pela tabela abaixo. Sem identificação,
+// fica vazio — nunca inventado.
+var ID_NOMES={"aceh":"AC","achem":"AC","sumatra do norte":"SU","north sumatra":"SU","sumatera utara":"SU","sumatra ocidental":"SB","west sumatra":"SB","sumatera barat":"SB","riau":"RI","ilhas riau":"KR","riau islands":"KR","kepulauan riau":"KR","jambi":"JA","sumatra do sul":"SS","south sumatra":"SS","sumatera selatan":"SS","bangka belitung":"BB","bangka belitung islands":"BB","kepulauan bangka belitung":"BB","bengkulu":"BE","lampung":"LA","jacarta":"JK","jakarta":"JK","jakarta raya":"JK","dki jakarta":"JK","java ocidental":"JB","west java":"JB","jawa barat":"JB","banten":"BT","java central":"JT","central java":"JT","jawa tengah":"JT","yogyakarta":"YO","jogjakarta":"YO","di yogyakarta":"YO","daerah istimewa yogyakarta":"YO","java oriental":"JI","east java":"JI","jawa timur":"JI","bali":"BA","nusa tenggara ocidental":"NB","west nusa tenggara":"NB","nusa tenggara barat":"NB","nusa tenggara oriental":"NT","east nusa tenggara":"NT","nusa tenggara timur":"NT","kalimantan ocidental":"KB","west kalimantan":"KB","kalimantan barat":"KB","kalimantan central":"KT","central kalimantan":"KT","kalimantan tengah":"KT","kalimantan do sul":"KS","south kalimantan":"KS","kalimantan selatan":"KS","kalimantan oriental":"KI","east kalimantan":"KI","kalimantan timur":"KI","sulawesi do norte":"SA","north sulawesi":"SA","sulawesi utara":"SA","gorontalo":"GO","sulawesi central":"ST","central sulawesi":"ST","sulawesi tengah":"ST","sulawesi ocidental":"SR","west sulawesi":"SR","sulawesi barat":"SR","sulawesi do sul":"SN","south sulawesi":"SN","sulawesi selatan":"SN","sulawesi do sudeste":"SG","southeast sulawesi":"SG","sulawesi tenggara":"SG","molucas":"MA","maluku":"MA","moluccas":"MA","molucas do norte":"MU","north maluku":"MU","maluku utara":"MU","north moluccas":"MU","papua ocidental":"PB","west papua":"PB","papua barat":"PB","papua":"PA"};
+var ID_VALIDAS={AC:1,SU:1,SB:1,RI:1,KR:1,JA:1,SS:1,BB:1,BE:1,LA:1,JK:1,JB:1,BT:1,JT:1,YO:1,JI:1,BA:1,NB:1,NT:1,KB:1,KT:1,KS:1,KI:1,SA:1,GO:1,ST:1,SR:1,SN:1,SG:1,MA:1,MU:1,PB:1,PA:1};
+function idFromEstado(s){if(!s)return "";var c=String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.indexOf("ID")===0&&c.length>2)c=c.slice(2);if(ID_VALIDAS[c])return c;return ID_NOMES[normEstado(s)]||"";}
+function idDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="ID")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=idFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=idFromEstado(g.regionCode);
+    if(u)return u;
+    return idFromEstado(g.region);
+  }catch(e){return "";}
+}
+// estado mexicano do teste (código, só quando o país é México): mesmo padrão dos
+// outros países — ipapi devolve o código em region_code e o nome em region;
+// ip-api, em region e regionName; GPS (Nominatim) devolve o nome local, em
+// inglês ou português, convertido pela tabela abaixo. Sem identificação,
+// fica vazio — nunca inventado.
+var MX_NOMES={"aguascalientes":"AGU","baixa california":"BCN","baja california":"BCN","baixa california do sul":"BCS","baja california sur":"BCS","campeche":"CAM","chiapas":"CHP","chihuahua":"CHH","cidade do mexico":"CMX","mexico city":"CMX","ciudad de mexico":"CMX","distrito federal":"CMX","federal district":"CMX","coahuila":"COA","coahuila de zaragoza":"COA","colima":"COL","durango":"DUR","guanajuato":"GUA","guerrero":"GRO","hidalgo":"HID","jalisco":"JAL","mexico":"MEX","state of mexico":"MEX","estado de mexico":"MEX","edomex":"MEX","mexico estado":"MEX","michoacan":"MIC","michoacan de ocampo":"MIC","morelos":"MOR","nayarit":"NAY","nuevo leon":"NLE","oaxaca":"OAX","puebla":"PUE","queretaro":"QUE","quintana roo":"ROO","san luis potosi":"SLP","sinaloa":"SIN","sonora":"SON","tabasco":"TAB","tamaulipas":"TAM","tlaxcala":"TLA","veracruz":"VER","veracruz de ignacio de la llave":"VER","yucatan":"YUC","zacatecas":"ZAC"};
+var MX_VALIDAS={AGU:1,BCN:1,BCS:1,CAM:1,CHP:1,CHH:1,CMX:1,COA:1,COL:1,DUR:1,GUA:1,GRO:1,HID:1,JAL:1,MEX:1,MIC:1,MOR:1,NAY:1,NLE:1,OAX:1,PUE:1,QUE:1,ROO:1,SLP:1,SIN:1,SON:1,TAB:1,TAM:1,TLA:1,VER:1,YUC:1,ZAC:1};
+function mxFromEstado(s){if(!s)return "";var c=String(s).toUpperCase().replace(/[^A-Z0-9]/g,"");if(c.indexOf("MX")===0&&c.length>2)c=c.slice(2);if(MX_VALIDAS[c])return c;if(c==="DF"||c==="DIF")return "CMX";return MX_NOMES[normEstado(s)]||"";}
+function mxDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="MX")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=mxFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=mxFromEstado(g.regionCode);
+    if(u)return u;
+    return mxFromEstado(g.region);
+  }catch(e){return "";}
+}
 const ccP=(function(){
   function tryIpapi(){return fetch("https://ipapi.co/json/").then(function(r){if(!r.ok)throw new Error("ipapi "+r.status);return r.json();}).then(geoFromIpapi);}
   function tryIpApi(){return fetch("https://ip-api.com/json/?fields=status,countryCode,country,city,region,regionName,lat,lon,query").then(function(r){if(!r.ok)throw new Error("ipapi2 "+r.status);return r.json();}).then(function(d){if(!d||d.status!=="success")throw new Error("ipapi2 fail");myCC=d.countryCode?String(d.countryCode).toUpperCase():"";myGeo=d.query?{ip:String(d.query),country:String(d.country||""),city:String(d.city||""),region:String(d.regionName||""),regionCode:String(d.region||"").toUpperCase(),lat:isFinite(+d.lat)?+d.lat:0,lon:isFinite(+d.lon)?+d.lon:0}:null;return myCC;});}
@@ -1211,6 +1372,14 @@ function pushGlobal(r){
     if(r.gb)pub.gb=r.gb;
     if(r.ch)pub.ch=r.ch;
     if(r.nl)pub.nl=r.nl;
+    if(r.de)pub.de=r.de;
+    if(r.cn)pub.cn=r.cn;
+    if(r.it)pub.it=r.it;
+    if(r.in)pub.in=r.in;
+    if(r.au)pub.au=r.au;
+    if(r.kr)pub.kr=r.kr;
+    if(r.id)pub.id=r.id;
+    if(r.mx)pub.mx=r.mx;
     if(typeof r.loss==="number"&&isFinite(r.loss))pub.loss=Math.round(r.loss*10)/10;
     // registro privado de pesquisa (só o dono lê): IP, localização e os dados do teste.
     // localização: prefere o GPS do aparelho (quando permitido), que é o lugar real do teste;
@@ -1235,6 +1404,14 @@ function pushGlobal(r){
       if(r.gb)rec.gb=r.gb;
       if(r.ch)rec.ch=r.ch;
       if(r.nl)rec.nl=r.nl;
+      if(r.de)rec.de=r.de;
+      if(r.cn)rec.cn=r.cn;
+      if(r.it)rec.it=r.it;
+      if(r.in)rec.in=r.in;
+      if(r.au)rec.au=r.au;
+      if(r.kr)rec.kr=r.kr;
+      if(r.id)rec.id=r.id;
+      if(r.mx)rec.mx=r.mx;
       if(typeof r.loss==="number"&&isFinite(r.loss))rec.loss=Math.round(r.loss*10)/10;
     }catch(e2){rec=null;}
     // O registro e o carimbo de throttle são gravados separadamente: se o throttle falhar, o registro já está salvo.
@@ -1425,6 +1602,14 @@ function saveHist(r){
   r.gb=gbDoTeste(r.cc);
   r.ch=chDoTeste(r.cc);
   r.nl=nlDoTeste(r.cc);
+  r.de=deDoTeste(r.cc);
+  r.cn=cnDoTeste(r.cc);
+  r.it=itDoTeste(r.cc);
+  r.in=inDoTeste(r.cc);
+  r.au=auDoTeste(r.cc);
+  r.kr=krDoTeste(r.cc);
+  r.id=idDoTeste(r.cc);
+  r.mx=mxDoTeste(r.cc);
   r.brw=detectBrowser();
   r.isp=(meta&&meta.asOrganization)||"";
   r.dev=detectDevice();
