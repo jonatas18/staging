@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="https://jonatasnapivosk.com.br/icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>World map — jonatasnapivosk.com.br</title>
+<title>Ambiente de teste — World map — jonatasnapivosk.com.br</title>
 <meta name="description" content="World globe map with the number of speed tests by country, based on real measurement data.">
 <link rel="canonical" href="https://staging.jonatasnapivosk.com.br/en/mapa-mundial/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/mapa-mundial/">
@@ -260,7 +260,12 @@ html{background:var(--bg)}
 .pais-hint{margin:-4px 4px 0}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
 /* mapa mundial (globo) */
-.globo-panel{overflow:hidden}
+/* Fundo de estrelas fixo atras do globo (CSS estatico, sem custo por quadro) */
+.globo-panel{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(560px 360px at 16% 6%,rgba(56,189,248,.10),transparent 62%) padding-box,radial-gradient(620px 420px at 90% 94%,rgba(167,139,250,.09),transparent 64%) padding-box,linear-gradient(180deg,#0d1726,#08111d) padding-box,linear-gradient(160deg,#243449,#18263a 50%,#1f3045) border-box}
+.globo-panel::before,.globo-panel::after{content:"";position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;z-index:0}
+.globo-panel::before{inset:0;width:auto;height:auto;border-radius:inherit;background-image:radial-gradient(circle,rgba(226,237,247,.72) 0 1.15px,transparent 1.95px),radial-gradient(circle,rgba(186,220,255,.58) 0 0.95px,transparent 1.75px),radial-gradient(circle,rgba(255,255,255,.8) 0 1.25px,transparent 2.05px),radial-gradient(circle,rgba(226,237,247,.48) 0 0.85px,transparent 1.65px),radial-gradient(circle,rgba(205,232,255,.66) 0 1.05px,transparent 1.85px),radial-gradient(circle,rgba(255,238,204,.56) 0 0.95px,transparent 1.75px),radial-gradient(circle,rgba(226,237,247,.64) 0 1.05px,transparent 1.85px),radial-gradient(circle,rgba(186,220,255,.44) 0 0.85px,transparent 1.65px),radial-gradient(circle,rgba(255,255,255,.54) 0 0.95px,transparent 1.75px);background-size:181px 157px,223px 191px,157px 139px,239px 211px,193px 173px,263px 227px,149px 167px,281px 241px,317px 271px;background-position:12px 18px,67px 91px,131px 37px,29px 143px,173px 119px,97px 211px,211px 67px,53px 257px,149px 293px;background-repeat:repeat}
+.globo-panel::after{inset:0;width:auto;height:auto;border-radius:inherit;background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1.4px,rgba(255,255,255,.26) 2.7px,transparent 5.5px),radial-gradient(circle,rgba(205,232,255,.95) 0 1.4px,rgba(205,232,255,.26) 2.7px,transparent 5.5px),radial-gradient(circle,rgba(255,242,214,.95) 0 1.4px,rgba(255,242,214,.26) 2.7px,transparent 5.5px),radial-gradient(circle,rgba(224,242,254,.95) 0 1.4px,rgba(224,242,254,.26) 2.7px,transparent 5.5px),radial-gradient(circle,rgba(255,255,255,.95) 0 1.4px,rgba(255,255,255,.26) 2.7px,transparent 5.5px),radial-gradient(circle,rgba(186,220,255,.95) 0 1.4px,rgba(186,220,255,.26) 2.7px,transparent 5.5px);background-size:211px 179px,257px 223px,293px 241px,337px 281px,359px 307px,389px 331px;background-position:41px 63px,151px 29px,83px 171px,211px 113px,27px 239px,263px 197px;background-repeat:repeat}
+.globo-panel>*{position:relative;z-index:1}
 .globo-wrap{position:relative;width:min(100%,560px);aspect-ratio:1;margin:2px auto 0;border-radius:50%;overflow:hidden;background:#0d2136;box-shadow:0 0 13px rgba(56,189,248,.42)}
 .globo-brilho{position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset -18px -14px 42px rgba(0,0,0,.42),inset 12px 10px 30px rgba(255,255,255,.05),inset 0 0 0 1.4px rgba(56,189,248,.55)}
 #globoMundial{display:block;width:100%;height:100%;border-radius:50%;background:#0d2136;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
