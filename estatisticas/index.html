@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-/Pp6b5u78JHQ25YcPEqMM6IS20Rq5RwTudHObFv9aKs=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-AQIIxYEbBKxV9hTzOZ7tAFh6KksokL7pE4607iK2Q/I=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -1044,18 +1044,93 @@ function mundoVetor(lon,lat){
   var rad=Math.PI/180,phi=lat*rad,phi0=mundoLat*rad,dl=(lon-mundoLon)*rad;
   return [Math.cos(phi)*Math.sin(dl),Math.cos(phi0)*Math.sin(phi)-Math.sin(phi0)*Math.cos(phi)*Math.cos(dl),Math.sin(phi0)*Math.sin(phi)+Math.cos(phi0)*Math.cos(phi)*Math.cos(dl)];
 }
-function mundoClip(anel){
+function mundoIntersecao(a,b){
+  /* Interseção exata do arco de círculo máximo a->b com o horizonte (z=0):
+     o ponto da corda com z=0, normalizado, cai sobre o limbo (x²+y²=1). */
+  var t=a[2]/(a[2]-b[2]);
+  var x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;
+  var n=Math.hypot(x,y)||1;
+  return [x/n,y/n,0];
+}
+function mundoDensificar(anel){
+  /* Subdivide arestas longas ao longo do círculo máximo (slerp), para o
+     recorte no horizonte acompanhar a curvatura da esfera. */
   var saida=[];
   for(var i=0;i<anel.length;i++){
-    var atual=anel[i],anterior=anel[(i+anel.length-1)%anel.length];
-    var dentroAtual=atual[2]>=0,dentroAnterior=anterior[2]>=0;
-    if(dentroAtual!==dentroAnterior){
-      var t=anterior[2]/(anterior[2]-atual[2]);
-      saida.push([anterior[0]+(atual[0]-anterior[0])*t,anterior[1]+(atual[1]-anterior[1])*t,0]);
+    var a=anel[i],b=anel[(i+1)%anel.length];
+    saida.push(a);
+    var d=Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]));
+    var ang=Math.acos(d),passos=Math.floor(ang/0.03);
+    if(passos>0&&ang>1e-6){
+      var s=Math.sin(ang);
+      for(var k=1;k<=passos;k++){
+        var t=k/(passos+1),ka=Math.sin((1-t)*ang)/s,kb=Math.sin(t*ang)/s;
+        saida.push([a[0]*ka+b[0]*kb,a[1]*ka+b[1]*kb,a[2]*ka+b[2]*kb]);
+      }
     }
-    if(dentroAtual)saida.push(atual);
   }
   return saida;
+}
+function mundoClip(anel){
+  var dens=mundoDensificar(anel),cortado=[];
+  for(var i=0;i<dens.length;i++){
+    var atual=dens[i],anterior=dens[(i+dens.length-1)%dens.length];
+    var dentroAtual=atual[2]>=0,dentroAnterior=anterior[2]>=0;
+    if(dentroAtual!==dentroAnterior){
+      var inter=mundoIntersecao(anterior,atual);
+      inter.limbo=dentroAnterior?"saida":"entrada";
+      cortado.push(inter);
+    }
+    if(dentroAtual)cortado.push(atual);
+  }
+  if(cortado.length<3){cortado.dens=dens;return cortado;}
+  /* Fecha o polígono ao longo do arco do limbo entre a saída e a entrada
+     (nunca com uma corda reta cortando o globo). O sentido do arco segue
+     a orientação do polígono recortado. */
+  var area=0;
+  for(var j=0;j<cortado.length;j++){
+    var p=cortado[j],q=cortado[(j+1)%cortado.length];
+    area+=p[0]*q[1]-q[0]*p[1];
+  }
+  var dir=area>=0?1:-1,saida=[];
+  for(var m=0;m<cortado.length;m++){
+    var atual2=cortado[m],proximo=cortado[(m+1)%cortado.length];
+    saida.push(atual2);
+    if(atual2.limbo==="saida"&&proximo.limbo==="entrada"){
+      var a0=Math.atan2(atual2[1],atual2[0]),a1=Math.atan2(proximo[1],proximo[0]);
+      var delta=(a1-a0)*dir;
+      while(delta<=0)delta+=Math.PI*2;
+      var passosArco=Math.max(1,Math.ceil(delta/0.04));
+      for(var k2=1;k2<passosArco;k2++){
+        var ang2=a0+dir*delta*k2/passosArco;
+        saida.push([Math.cos(ang2),Math.sin(ang2),0]);
+      }
+    }
+  }
+  saida.dens=dens;
+  return saida;
+}
+function mundoGrade(ctx,cx,cy,R,pontos){
+  ctx.beginPath();
+  var caneta=false;
+  for(var i=1;i<pontos.length;i++){
+    var a=pontos[i-1],b=pontos[i];
+    var dentroA=a[2]>=0,dentroB=b[2]>=0;
+    if(dentroA&&dentroB){
+      if(!caneta)ctx.moveTo(cx+R*a[0],cy-R*a[1]);
+      ctx.lineTo(cx+R*b[0],cy-R*b[1]);caneta=true;
+    }else if(dentroA!==dentroB){
+      var inter=mundoIntersecao(a,b);
+      if(dentroA){
+        if(!caneta)ctx.moveTo(cx+R*a[0],cy-R*a[1]);
+        ctx.lineTo(cx+R*inter[0],cy-R*inter[1]);caneta=false;
+      }else{
+        ctx.moveTo(cx+R*inter[0],cy-R*inter[1]);
+        ctx.lineTo(cx+R*b[0],cy-R*b[1]);caneta=true;
+      }
+    }else caneta=false;
+  }
+  ctx.stroke();
 }
 function mundoDesenhar(){
   if(!mundoCanvas||!mundoCtx)return;
@@ -1070,22 +1145,25 @@ function mundoDesenhar(){
   ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.fillStyle=oceano;ctx.fill();
   ctx.save();ctx.beginPath();ctx.arc(cx,cy,R,0,Math.PI*2);ctx.clip();
   ctx.strokeStyle="rgba(56,189,248,.11)";ctx.lineWidth=1;
-  var lon,lat,p,anterior;
+  var lon,lat,pontosGrade;
   for(lon=-180;lon<180;lon+=30){
-    ctx.beginPath();anterior=null;
-    for(lat=-80;lat<=80;lat+=4){p=mundoVetor(lon,lat);if(p[2]>0){var x1=cx+R*p[0],y1=cy-R*p[1];if(anterior)ctx.lineTo(x1,y1);else ctx.moveTo(x1,y1);anterior=p;}else anterior=null;}
-    ctx.stroke();
+    pontosGrade=[];
+    for(lat=-84;lat<=84;lat+=3)pontosGrade.push(mundoVetor(lon,lat));
+    mundoGrade(ctx,cx,cy,R,pontosGrade);
   }
   for(lat=-60;lat<=60;lat+=30){
-    ctx.beginPath();anterior=null;
-    for(lon=-180;lon<=180;lon+=4){p=mundoVetor(lon,lat);if(p[2]>0){var x2=cx+R*p[0],y2=cy-R*p[1];if(anterior)ctx.lineTo(x2,y2);else ctx.moveTo(x2,y2);anterior=p;}else anterior=null;}
-    ctx.stroke();
+    pontosGrade=[];
+    for(lon=-180;lon<=180;lon+=3)pontosGrade.push(mundoVetor(lon,lat));
+    mundoGrade(ctx,cx,cy,R,pontosGrade);
   }
-  ctx.beginPath();
+  var aneisVisiveis=[];
   mundoLand.forEach(function(anel){
     var vetores=anel.map(function(pt){return mundoVetor(pt[0],pt[1]);});
     var visivel=mundoClip(vetores);
-    if(visivel.length<3)return;
+    if(visivel.length>=3)aneisVisiveis.push(visivel);
+  });
+  ctx.beginPath();
+  aneisVisiveis.forEach(function(visivel){
     visivel.forEach(function(v,i){
       var x=cx+R*v[0],y=cy-R*v[1];
       if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
@@ -1093,6 +1171,29 @@ function mundoDesenhar(){
     ctx.closePath();
   });
   ctx.fillStyle="#2b3d55";ctx.fill("evenodd");
+  /* Contorno só da costa real (trechos visíveis das arestas), sem traçar
+     o arco de fechamento no limbo nem cordas pelo interior do globo. */
+  ctx.beginPath();
+  aneisVisiveis.forEach(function(visivel){
+    var dens=visivel.dens||[],caneta=false;
+    for(var i=0;i<dens.length;i++){
+      var a=dens[i],b=dens[(i+1)%dens.length];
+      var dentroA=a[2]>=0,dentroB=b[2]>=0;
+      if(dentroA&&dentroB){
+        if(!caneta)ctx.moveTo(cx+R*a[0],cy-R*a[1]);
+        ctx.lineTo(cx+R*b[0],cy-R*b[1]);caneta=true;
+      }else if(dentroA!==dentroB){
+        var inter=mundoIntersecao(a,b);
+        if(dentroA){
+          if(!caneta)ctx.moveTo(cx+R*a[0],cy-R*a[1]);
+          ctx.lineTo(cx+R*inter[0],cy-R*inter[1]);caneta=false;
+        }else{
+          ctx.moveTo(cx+R*inter[0],cy-R*inter[1]);
+          ctx.lineTo(cx+R*b[0],cy-R*b[1]);caneta=true;
+        }
+      }else caneta=false;
+    }
+  });
   ctx.strokeStyle="rgba(148,180,211,.58)";ctx.lineWidth=.75;ctx.stroke();
   var sombra=ctx.createRadialGradient(cx-R*.42,cy-R*.45,R*.15,cx,cy,R*1.02);
   sombra.addColorStop(0,"rgba(255,255,255,.10)");sombra.addColorStop(.48,"rgba(255,255,255,0)");sombra.addColorStop(.82,"rgba(0,0,0,.08)");sombra.addColorStop(1,"rgba(0,0,0,.46)");
@@ -1104,17 +1205,17 @@ function mundoDesenhar(){
     var centro=mundoCentros[cc];if(!centro)return;
     var v=mundoVetor(centro[0],centro[1]);if(v[2]<=.025)return;
     var n=mundoCounts[cc],rotulo=n.toLocaleString("pt-BR");
-    var raio=(12+17*Math.sqrt(n/Math.max(1,maximo)))*escala;
-    if(rotulo.length>2)raio=Math.max(raio,(10+rotulo.length*4.6)*escala);
+    var raio=(8+10*Math.sqrt(n/Math.max(1,maximo)))*escala;
+    if(rotulo.length>2)raio=Math.max(raio,(7+rotulo.length*3.4)*escala);
     var x=cx+R*v[0],y=cy-R*v[1];
     var selecionado=cc===mundoSel||cc===paisSel;
     ctx.save();ctx.globalAlpha=.48+.52*Math.min(1,v[2]*1.7);
-    if(selecionado){ctx.beginPath();ctx.arc(x,y,raio+7*escala,0,Math.PI*2);ctx.fillStyle="rgba(45,212,191,.20)";ctx.fill();}
+    if(selecionado){ctx.beginPath();ctx.arc(x,y,raio+5*escala,0,Math.PI*2);ctx.fillStyle="rgba(45,212,191,.20)";ctx.fill();}
     ctx.beginPath();ctx.arc(x,y,raio,0,Math.PI*2);
     ctx.fillStyle=selecionado?"#2dd4bf":"rgba(226,232,240,.94)";ctx.fill();
     ctx.strokeStyle=selecionado?"rgba(255,255,255,.95)":"rgba(15,23,34,.42)";ctx.lineWidth=1.2;ctx.stroke();
     ctx.fillStyle=selecionado?"#04211c":"#172334";
-    ctx.font="700 "+Math.max(10,Math.min(15,raio*.62))+"px system-ui,-apple-system,Segoe UI,sans-serif";
+    ctx.font="700 "+Math.max(9,Math.min(13,raio*.68))+"px system-ui,-apple-system,Segoe UI,sans-serif";
     ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(rotulo,x,y+.5);
     ctx.restore();
     mundoHits.push({cc:cc,x:x,y:y,r:Math.max(22,raio+4)});
