@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-VWalVt8vmSYId2974u7rDLom95g4vxLOAdko8TRaVMc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co https://ip-api.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-F+MCgU3cGLCPqjO2BJleQNq3r+LY4HLlJkfb4zf2GAw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co https://ip-api.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -76,7 +76,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
   .row .nm{font-size:.8rem}
 }
 @media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
-@media (prefers-reduced-motion:reduce){.fill,.step,.donut .slice{transition:none}.brmap path,.jpmap path,.frmap path,.gbmap path,.chmap,.nlmap path{transition:none}}
+@media (prefers-reduced-motion:reduce){.fill,.step,.donut .slice{transition:none}.mapa-regioes path,.mapa-regioes circle{transition:none}}
 
 /* filtros (mesclado do Observatório) */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -128,51 +128,9 @@ details.method ul{margin:4px 0;padding-left:18px}
 .step:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;min-width:560px}
-#mapa-tabEstados tr.extra{display:none}
-#us-tabEstados tr.extra{display:none}
-#jp-tabRegioes tr.extra{display:none}
-#fr-tabRegioes tr.extra{display:none}
-#gb-tabRegioes tr.extra{display:none}
-  #ch-tabRegioes tr.extra{display:none}
-#nl-tabRegioes tr.extra{display:none}
-#de-tabRegioes tr.extra{display:none}
-#cn-tabRegioes tr.extra{display:none}
-#it-tabRegioes tr.extra{display:none}
-#in-tabRegioes tr.extra{display:none}
-#au-tabRegioes tr.extra{display:none}
-#kr-tabRegioes tr.extra{display:none}
-#id-tabRegioes tr.extra{display:none}
-#mx-tabRegioes tr.extra{display:none}
-@media (max-width:599px){#nl-tabRegioes.expandido tr.extra{display:block}}
-@media (max-width:599px){#de-tabRegioes.expandido tr.extra{display:block}}
-@media (max-width:599px){#cn-tabRegioes.expandido tr.extra{display:block}}
-@media (max-width:599px){#it-tabRegioes.expandido tr.extra{display:block}}
-@media (max-width:599px){#in-tabRegioes.expandido tr.extra{display:block}}
-@media (max-width:599px){#au-tabRegioes.expandido tr.extra{display:block}}
-@media (max-width:599px){#kr-tabRegioes.expandido tr.extra{display:block}}
-@media (max-width:599px){#id-tabRegioes.expandido tr.extra{display:block}}
-@media (max-width:599px){#mx-tabRegioes.expandido tr.extra{display:block}}
-@media (min-width:600px){#nl-tabRegioes.expandido tr.extra{display:table-row}}
-@media (min-width:600px){#de-tabRegioes.expandido tr.extra{display:table-row}}
-@media (min-width:600px){#cn-tabRegioes.expandido tr.extra{display:table-row}}
-@media (min-width:600px){#it-tabRegioes.expandido tr.extra{display:table-row}}
-@media (min-width:600px){#in-tabRegioes.expandido tr.extra{display:table-row}}
-@media (min-width:600px){#au-tabRegioes.expandido tr.extra{display:table-row}}
-@media (min-width:600px){#kr-tabRegioes.expandido tr.extra{display:table-row}}
-@media (min-width:600px){#id-tabRegioes.expandido tr.extra{display:table-row}}
-@media (min-width:600px){#mx-tabRegioes.expandido tr.extra{display:table-row}}
-@media (max-width:599px){#mapa-tabEstados.expandido tr.extra{display:block}}
-@media (max-width:599px){#us-tabEstados.expandido tr.extra{display:block}}
-@media (max-width:599px){#jp-tabRegioes.expandido tr.extra{display:block}}
-@media (max-width:599px){#fr-tabRegioes.expandido tr.extra{display:block}}
-@media (max-width:599px){#gb-tabRegioes.expandido tr.extra{display:block}}
-@media (max-width:599px){#ch-tabRegioes.expandido tr.extra{display:block}}
-@media (min-width:600px){#mapa-tabEstados.expandido tr.extra{display:table-row}}
-@media (min-width:600px){#us-tabEstados.expandido tr.extra{display:table-row}}
-@media (min-width:600px){#jp-tabRegioes.expandido tr.extra{display:table-row}}
-@media (min-width:600px){#fr-tabRegioes.expandido tr.extra{display:table-row}}
-@media (min-width:600px){#gb-tabRegioes.expandido tr.extra{display:table-row}}
-@media (min-width:600px){#ch-tabRegioes.expandido tr.extra{display:table-row}}
+.tabela-regioes tr.extra{display:none}
+@media (max-width:599px){.tabela-regioes.expandido tr.extra{display:block}}
+@media (min-width:600px){.tabela-regioes.expandido tr.extra{display:table-row}}
 th,td{text-align:right;padding:7px 6px;border-top:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-size:.72rem;font-weight:400;border-top:0}
@@ -180,117 +138,39 @@ td.best{font-weight:700}
 .badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:.68rem;font-weight:400;border:1px solid var(--line);color:var(--muted);vertical-align:middle}
 .badge.warn{color:#fbbf24;border-color:#5a4a1f}
 .badge.lead{color:var(--ok);border-color:#1f5a46}
-/* mapa do Brasil */
-.brmap{width:100%;height:auto;display:block}
-.brmap path{fill:#1a2635;stroke:#0f1722;stroke-width:1.2;cursor:pointer;transition:fill .3s ease}
-.brmap path:hover{stroke:#38bdf8;stroke-width:2}
-.brmap path.sel{stroke:#38bdf8;stroke-width:2.5}
-.brmap path.sem{fill:#1a2635}
-.brmap path.insuf{fill:#2a3b4d}
-.usmap{width:100%;height:auto;display:block}
-.usmap path,.usmap circle{fill:#1a2635;stroke:#0f1722;stroke-width:1.2;cursor:pointer;transition:fill .3s ease}
-.usmap path:hover,.usmap circle:hover{stroke:#38bdf8;stroke-width:2}
-.usmap path.sel,.usmap circle.sel{stroke:#38bdf8;stroke-width:2.5}
-.usmap path.sem,.usmap circle.sem{fill:#1a2635}
-.usmap path.insuf,.usmap circle.insuf{fill:#2a3b4d}
-.jpmap,.frmap,.gbmap,.chmap,.nlmap{width:100%;height:auto;display:block}
-.gbmap{max-width:540px;margin:0 auto}
-.nlmap{max-width:460px;margin:0 auto}
-.nlmap .maplabel{font-size:15px}
-.demap,.cnmap,.itmap,.inmap,.aumap,.krmap,.idmap,.mxmap{width:100%;height:auto;display:block}
-.demap{max-width:500px;margin:0 auto}.cnmap{max-width:640px;margin:0 auto}.itmap{max-width:540px;margin:0 auto}.inmap{max-width:560px;margin:0 auto}.aumap{max-width:640px;margin:0 auto}.krmap{max-width:460px;margin:0 auto}.idmap{max-width:680px;margin:0 auto}.mxmap{max-width:640px;margin:0 auto}
-.demap path,.cnmap path,.itmap path,.inmap path,.aumap path,.krmap path,.idmap path,.mxmap path{fill:#1a2635;stroke:#0f1722;stroke-width:1.2;cursor:pointer;transition:fill .3s ease}
-.demap path:hover,.cnmap path:hover,.itmap path:hover,.inmap path:hover,.aumap path:hover,.krmap path:hover,.idmap path:hover,.mxmap path:hover{stroke:#38bdf8;stroke-width:2}
-.demap path.sel,.cnmap path.sel,.itmap path.sel,.inmap path.sel,.aumap path.sel,.krmap path.sel,.idmap path.sel,.mxmap path.sel{stroke:#38bdf8;stroke-width:2.5}
-.demap path.sem,.cnmap path.sem,.itmap path.sem,.inmap path.sem,.aumap path.sem,.krmap path.sem,.idmap path.sem,.mxmap path.sem{fill:#1a2635}
-.demap path.insuf,.cnmap path.insuf,.itmap path.insuf,.inmap path.insuf,.aumap path.insuf,.krmap path.insuf,.idmap path.insuf,.mxmap path.insuf{fill:#2a3b4d}
-.demap .maplabel,.cnmap .maplabel,.itmap .maplabel,.inmap .maplabel,.aumap .maplabel,.krmap .maplabel,.idmap .maplabel,.mxmap .maplabel{dominant-baseline:central}
-.krmap .maplabel{font-size:10px}.aumap .maplabel{font-size:13px}
-#mapaDE,#mapaCN,#mapaIT,#mapaIN,#mapaAU,#mapaKR,#mapaID,#mapaMX{display:flex;flex-direction:column;gap:12px}
-#mapaDE[hidden],#mapaCN[hidden],#mapaIT[hidden],#mapaIN[hidden],#mapaAU[hidden],#mapaKR[hidden],#mapaID[hidden],#mapaMX[hidden]{display:none}
-@media (prefers-reduced-motion:reduce){.demap path,.cnmap path,.itmap path,.inmap path,.aumap path,.krmap path,.idmap path,.mxmap path{transition:none}}
-.jpmap path,.frmap path,.gbmap path,.chmap,.nlmap path{fill:#1a2635;stroke:#0f1722;stroke-width:1.2;cursor:pointer;transition:fill .3s ease}
-.jpmap path:hover,.frmap path:hover,.gbmap path:hover,.chmap,.nlmap path:hover{stroke:#38bdf8;stroke-width:2}
-.jpmap path.sel,.frmap path.sel,.gbmap path.sel,.chmap,.nlmap path.sel{stroke:#38bdf8;stroke-width:2.5}
-.jpmap path.sem,.frmap path.sem,.gbmap path.sem,.chmap,.nlmap path.sem{fill:#1a2635}
-.jpmap path.insuf,.frmap path.insuf,.gbmap path.insuf,.chmap,.nlmap path.insuf{fill:#2a3b4d}
-.jpmap .maplabel,.frmap .maplabel,.gbmap .maplabel,.chmap,.nlmap .maplabel{dominant-baseline:central}
-.frmap .maplabel{font-size:14px}
-.gbmap .maplabel{font-size:17px}
-#mapaBR,#mapaUS,#mapaJP,#mapaFR,#mapaGB,#mapaCH,#mapaNL{display:flex;flex-direction:column;gap:12px}
-#mapaBR[hidden],#mapaUS[hidden],#mapaJP[hidden],#mapaFR[hidden],#mapaGB[hidden],#mapaCH,#mapaNL[hidden]{display:none}
-.maplabel{font-size:11px;font-weight:600;fill:#e6edf5;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#0f1722;stroke-width:3px;stroke-linejoin:round}
+/* mapas por país: apresentação padronizada nos 15 países */
+.mapa-pais{display:flex;flex-direction:column;gap:12px}
+.mapa-pais[hidden]{display:none}
+.mapa-regioes{width:100%;height:auto;display:block}
+.mapa-regioes path,.mapa-regioes circle{fill:#1a2635;stroke:#0f1722;stroke-width:1.2;cursor:pointer;transition:fill .3s ease}
+.mapa-regioes path:hover,.mapa-regioes circle:hover{stroke:#38bdf8;stroke-width:2}
+.mapa-regioes path.sel,.mapa-regioes circle.sel{stroke:#38bdf8;stroke-width:2.5}
+.mapa-regioes path.sem,.mapa-regioes circle.sem{fill:#1a2635}
+.mapa-regioes path.insuf,.mapa-regioes circle.insuf{fill:#2a3b4d}
+.mapa-regioes .maplabel{dominant-baseline:central}
+.gbmap{max-width:540px;margin:0 auto}.gbmap .maplabel{font-size:17px}
+.nlmap{max-width:460px;margin:0 auto}.nlmap .maplabel{font-size:11px;font-weight:600;fill:#e6edf5;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#0f1722;stroke-width:3px;stroke-linejoin:round}
 .maplabel.dim{fill:#7d91a6}
 .legenda{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:.75rem;margin-top:10px}
 .legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 @media (max-width:599px){
-  #mapa-tabEstados{min-width:0}
-  #us-tabEstados{min-width:0}
-  #mapa-tabEstados thead{display:none}
-  #us-tabEstados thead{display:none}
-  #mapa-tabEstados,#mapa-tabEstados tbody,#mapa-tabEstados tr,#mapa-tabEstados td{display:block;width:100%}
-  #us-tabEstados,#us-tabEstados tbody,#us-tabEstados tr,#us-tabEstados td{display:block;width:100%}
-  #mapa-tabEstados tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
-  #us-tabEstados tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
-  #mapa-tabEstados td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
-  #us-tabEstados td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
-  #mapa-tabEstados td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
-  #us-tabEstados td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
-  #mapa-tabEstados td[data-label="Estado"]{font-weight:600;text-align:left}
-  #us-tabEstados td[data-label="Estado"]{font-weight:600;text-align:left}
-  #mapa-tabEstados td[data-label="Estado"]::before{display:none}
-  #us-tabEstados td[data-label="Estado"]::before{display:none}
-  #jp-tabRegioes{min-width:0}
-  #fr-tabRegioes{min-width:0}
-  #gb-tabRegioes{min-width:0}
-  #ch-tabRegioes{min-width:0}
-  #jp-tabRegioes thead{display:none}
-  #fr-tabRegioes thead{display:none}
-  #gb-tabRegioes thead{display:none}
-  #ch-tabRegioes thead{display:none}
-  #jp-tabRegioes,#jp-tabRegioes tbody,#jp-tabRegioes tr,#jp-tabRegioes td{display:block;width:100%}
-  #fr-tabRegioes,#fr-tabRegioes tbody,#fr-tabRegioes tr,#fr-tabRegioes td{display:block;width:100%}
-  #gb-tabRegioes,#gb-tabRegioes tbody,#gb-tabRegioes tr,#gb-tabRegioes td{display:block;width:100%}
-  #ch-tabRegioes,#ch-tabRegioes tbody,#ch-tabRegioes tr,#ch-tabRegioes td{display:block;width:100%}
-  #jp-tabRegioes tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
-  #fr-tabRegioes tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
-  #gb-tabRegioes tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
-  #ch-tabRegioes tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
-  #jp-tabRegioes td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
-  #fr-tabRegioes td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
-  #gb-tabRegioes td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
-  #ch-tabRegioes td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
-  #jp-tabRegioes td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
-  #fr-tabRegioes td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
-  #gb-tabRegioes td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
-  #ch-tabRegioes td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
-  #jp-tabRegioes td[data-label="Província"]{font-weight:600;text-align:left}
-  #jp-tabRegioes td[data-label="Província"]::before{display:none}
-  #fr-tabRegioes td[data-label="Região"]{font-weight:600;text-align:left}
-  #fr-tabRegioes td[data-label="Região"]::before{display:none}
-  #gb-tabRegioes td[data-label="Região"]{font-weight:600;text-align:left}
-  #ch-tabRegioes td[data-label="Cantão"]{font-weight:600;text-align:left}
-  #gb-tabRegioes td[data-label="Região"]::before{display:none}
-  #ch-tabRegioes td[data-label="Cantão"]::before{display:none}
+  .tabela-regioes{min-width:0}
+  .tabela-regioes thead{display:none}
+  .tabela-regioes,.tabela-regioes tbody,.tabela-regioes tr,.tabela-regioes td{display:block;width:100%}
+  .tabela-regioes tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px 10px}
+  .tabela-regioes td{display:flex;justify-content:space-between;align-items:center;text-align:right;border-top:0;padding:4px 0}
+  .tabela-regioes td::before{content:attr(data-label);color:var(--muted);font-size:.75rem;text-align:left}
+  .tabela-regioes td:first-child{font-weight:600;text-align:left}
+  .tabela-regioes td:first-child::before{display:none}
 }
 /* tablet (768-1024px): rolagem suave na evolucao, mapa legivel, tabela rola dentro do painel */
 @media (min-width:600px) and (max-width:1024px){
   .evo{-webkit-overflow-scrolling:touch}
   .filters select,.btn{min-height:48px}
-  #mapaSteps .step{min-height:48px}
-  #usSteps .step{min-height:48px}
-  #jpSteps .step{min-height:48px}
-  #frSteps .step{min-height:48px}
-  #gbSteps .step{min-height:48px}
-  #chSteps .step,#nlSteps .step{min-height:48px}
+  .mapa-pais .steps .step{min-height:48px}
   .paismenu select{min-height:52px}
   .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  #mapa-tabEstados{min-width:560px}
-  #us-tabEstados{min-width:560px}
-  #jp-tabRegioes{min-width:560px}
-  #fr-tabRegioes{min-width:560px}
-  #gb-tabRegioes{min-width:560px}
-  #ch-tabRegioes{min-width:560px}
+  .tabela-regioes{min-width:560px}
   .maplabel{font-size:12px}
 }
 /* barra de rolagem: ver /loading.css (compartilhado) */
@@ -404,7 +284,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 
   <!-- Mapas por país: Brasil, Estados Unidos, Japão, França, Reino Unido, Suíça, Países Baixos, Alemanha, China, Itália, Índia, Austrália, Coreia do Sul, Indonésia e México -->
-<div id="mapaBR">
+<div class="mapa-pais" id="mapaBR">
   <!-- Mapa de qualidade (mesclado do Mapa) -->
   <div class="steps" id="mapaSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
@@ -416,7 +296,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em um estado para ver o detalhe. A cor mostra a métrica selecionada; estados sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="mapa-stats"></div>
     <div id="mapa-aviso"></div>
-    <svg class="brmap" viewBox="0 0 760 720" role="img" aria-label="Mapa do Brasil por estado">
+    <svg class="mapa-regioes brmap" viewBox="0 0 760 720" role="img" aria-label="Mapa do Brasil por estado">
 <path data-uf="AC" d="M7 230 L24 238 L66 247 L135 281 L127 287 L120 289 L115 295 L108 294 L105 299 L100 302 L83 299 L74 299 L67 301 L62 300 L62 278 L64 271 L51 281 L33 282 L34 278 L30 272 L14 271 L19 263 L13 254 L8 251 L4 243 L6 241 L0 237 L1 233 L5 232 L3 228 L7 230 Z"><title>AC</title></path>
 <path data-uf="AL" d="M704 260 L710 262 L687 291 L676 281 L653 269 L662 261 L677 270 L690 266 L693 262 L704 260 Z"><title>AL</title></path>
 <path data-uf="AP" d="M417 23 L425 58 L430 57 L434 64 L440 66 L440 75 L437 84 L431 86 L426 94 L416 99 L408 112 L407 117 L400 120 L394 117 L392 108 L385 100 L380 90 L382 85 L376 80 L376 74 L364 70 L360 65 L352 64 L349 52 L353 52 L357 56 L366 56 L369 53 L385 57 L392 51 L396 39 L408 23 L410 16 L417 23 Z"><title>AP</title></path>
@@ -487,7 +367,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>Todos os estados</h2>
     <p class="sub">Velocidade e latência médias por estado. O mínimo para um estado ser considerado confiável é 10 testes.</p>
     <div class="tw">
-      <table id="mapa-tabEstados">
+      <table class="tabela-regioes" id="mapa-tabEstados">
         <thead><tr><th>Estado</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="mapa-tbEstados"></tbody>
       </table>
@@ -503,7 +383,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
 </div>
 
-<div id="mapaUS" hidden>
+<div class="mapa-pais" id="mapaUS" hidden>
   <div class="steps" id="usSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -514,7 +394,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em um estado para ver o detalhe. A cor mostra a métrica selecionada; estados sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="us-stats"></div>
     <div id="us-aviso"></div>
-    <svg class="usmap" viewBox="0 0 959 593" role="img" aria-label="Mapa dos Estados Unidos por estado">
+    <svg class="mapa-regioes usmap" viewBox="0 0 959 593" role="img" aria-label="Mapa dos Estados Unidos por estado">
 <path data-uf="AK" d="m 15.8,572 h 2.4 l .7,.7 -1,1.2 -1.9,.2 -2.5,1.3 -3.7,-.1 2.2,-.9 .3,-1.1 2.5,-.3 z m 8.3,-1.7 1.3,.5 h .9 l .5,1.2 .3,-.6 .9,.2 1.1,1.5 0,.5 -4.2,1.9 -2.4,-.1 -1,-.5 -1.1,.7 -2,0 -1.1,-1.4 4.7,-.5 z m 5.4,-.1 1,.1 .7,.7 v 1 l -1.3,.1 -.9,-1.1 z m 2.5,.3 1.3,-.1 -.1,1 -1.1,.6 z m .3,2.2 3.4,-.1 .2,1.1 -1.3,.1 -.3,-.5 -.8,.6 -.4,-.6 -.9,-.2 z m 166.3,7.6 2.1,.1 -1,1.9 -1.1,-.1 -.4,-.8 .5,-1.3 m -1.1,-2.9 .6,-1.3 -.2,-2.3 2.4,-.5 4.5,4.4 1.3,3.4 1.9,1.6 .3,5.1 -1.4,0 -1.3,-2.3 -3.1,-2.4 h -.6 l 1.1,2.8 1.7,.2 .2,2.1 -.9,.1 -4.1,-4.4 -.1,-.9 1.9,-1 0,-1 -.5,-.8 -1.6,-.6 -1.7,-1.3 1.4,.1 .5,-.4 -.6,-.9 -.6,.5 z m -3.6,-9.1 1.3,.1 2.4,2.5 -.2,.8 -.8,-.1 -.1,1.8 .5,.5 0,1.5 -.8,.3 -.4,1.2 -.8,-.4 -.4,-2.2 1.1,-1.4 -2.1,-2.2 .1,-1.2 z m 1.5,-1.5 1.9,.2 2.5,.1 3.4,3.2 -.2,.5 -1.1,.6 -1.1,-.2 -.1,-.7 -1.2,-1.6 -.3,.7 1,1.3 -.2,1.2 -.8,-.1 -1.3,.2 -.1,-1.7 -2.6,-2.8 z m -12.7,-8.9 .9,-.4 h 1.6 l .7,-.5 4.1,2.2 .1,1.5 -.5,.5 h -.8 l -1.4,-.7 1.1,1.3 1.8,0 .5,2 -.9,0 -2.2,-1.5 -1.1,-.2 .6,1.3 .1,.9 .8,-.6 1.7,1.2 1.3,-.1 -.2,.8 1.9,4.3 0,3.4 .4,2.1 -.8,.3 -1.2,-2 -.5,-1.5 -1.6,-1.6 -.2,-2.7 -.6,-1.7 h -.7 l .3,1.1 0,.5 -1.4,1 .1,-3.3 -1.6,-1.6 -1.3,-2.3 -1.2,-1.2 z m 7.2,-2.3 1.1,1.8 2.4,-.1 1,2.1 -.6,.6 2,3.2 v 1.3 l -1.2,.8 v .7 l -2,1.9 -.5,-1.4 -.1,-1.3 .6,-.7 v -1.1 l -1.5,-1.9 -.5,-3.7 -.9,-1.5 z m -56.7,-18.3 -4,4.1 v 1.6 l 2.1,-.8 .8,-1.9 2.2,-2.4 z m -31.6,16.6 0,.6 1.8,1.2 .2,-1.4 .6,.9 3.5,.1 .7,-.6 .2,-1.8 -.5,-.7 -1.4,0 0,-.8 .4,-.6 v -.4 l -1.5,-.3 -3.3,3.6 z m -8.1,6.2 1.5,5.8 h 2.1 l 2.4,-2.5 .3,1.2 6.3,-4 .7,-1 -1,-1.1 v -.7 l .5,-1.3 -.9,-.1 -2,1 0,-1.2 -2.7,-.6 -2.4,.3 -.2,3.4 -.8,-2 -1.5,-.1 -1,.6 z m -2.2,8.2 .1,-.7 2.1,-1.3 .6,.3 1.3,.2 1.3,1.2 -2.2,-.2 -.4,-.6 -1,.6 z m -5.2,3.3 -1.1,.8 1.5,1.4 .8,-.7 -.1,-1.3 z m -6.3,-7.9 1.4,.1 .4,.6 -1.8,.1 z m -13.9,11.9 v .5 l .7,.1 -.1,-.6 z m -.4,-3.2 -1,1 v .5 l .7,1.1 1,-1 -.7,-.1 z m -2,-.8 -.3,1 -1.3,.1 -.4,.2 0,1.3 -.5,.9 .6,0 .7,-.9 .8,-.1 .9,-1 .2,-1.3 z m -4.4,-2 -.2,1.8 1.4,.8 1.2,-.6 0,-1 1.7,-.3 -.1,-.6 -.9,-.2 -.7,.6 -.9,-.5 z m -4.9,-.1 1,.7 -.3,1.2 -1.4,-1.1 z m -4.2,1.3 1.4,.1 -.7,.8 z m -3.5,3 1.8,1.1 -1.7,.1 z m -25.4,-31.2 1.2,.6 -.8,.6 z m -.7,-6.3 .4,1.2 .8,-1.2 z m 24.3,-19.3 1.5,-.1 .9,.4 1.1,-.5 1.3,-.1 1.6,.8 .8,1.9 -.1,.9 -1.2,2 -2.4,-.2 -2.1,-1.8 -1,-.4 -1.1,-2 z m -21.1,-14.4 .1,1.9 2,2 v .5 l -.8,-.2 -1.7,-.8 -.3,-1.1 -.3,-1.6 z m 18.3,-23.3 v 1.2 l 1.9,1.8 h 2.3 l .6,1.1 v 1.6 l 2.1,1.9 1.8,1.2 -.1,.7 -.7,1.1 -1.4,-1.2 -2.1,.1 -.8,-.8 -.9,-2.1 -1.5,-2.2 -2.6,-.1 -1,-.7 1,-2.1 z m 16.8,-4.5 1,0 .1,1.1 h -1 z m 16.2,19.7 .9,.1 0,1.2 -1.7,-.5 z m 127.8,77.7 -1.2,.4 -.1,1.1 h 1.2 z m -157.6,-4.5 -1.3,-.4 -4.1,.6 -2.8,1.4 -.1,1.9 1.9,.7 1.5,-.9 1.7,-.1 4.7,1.4 .1,-1.3 -1.6,-1.1 z m 2.1,2.3 -.4,-1.4 1.2,.2 .1,1.4 1.8,0 .4,-2.5 .3,2.4 2.5,-.1 3.2,-3.3 .8,.1 -.7,1.3 1.4,.9 4.2,-.2 2.6,-1.2 1.4,-.1 .3,1.5 .6,-.5 .4,-1.4 5.9,.2 1.9,-1.6 -1.3,-1.1 .6,-1.2 2.6,.2 -.2,-1.2 2.5,.2 .7,-1.1 1.1,.2 4.6,-1.9 .2,-1.7 5.6,-2.4 2,-1.9 1.2,-.6 1.3,.8 2.3,-.9 1.1,-1.9 .5,-1.3 1.7,-.9 1.5,-.7 .4,-1.4 -1.1,-1.7 -2.2,-.2 -.2,-1.3 .8,-1.6 1.4,-.2 1.3,-1.5 1.9,-.1 3.4,-3.2 .4,-1.4 1.5,-2.3 3.8,-4.1 2.5,-.9 1.9,-.9 2.1,.8 1.4,2.6 -1.5,0 -1.4,-1.5 -3,2 -1.7,.1 -.2,3.1 -3.1,4.9 .6,2 2.3,0 -.6,1 -1.4,.1 -2.4,1.8 0,.9 1.9,1 3.4,-.6 1.4,-1.7 1.4,.1 3,-1.7 .5,-2.3 1.6,-.1 6.3,.8 1,-1.1 1,-4.5 -1.6,1.1 .6,-2.2 -1.6,-1.4 .8,-1.5 .1,1.5 3.4,0 .7,-1 1.6,-.1 -.3,1.7 1.9,.1 -1.9,1.3 4.1,1.1 -3.5,.4 -1.3,1.2 .9,1.4 4.6,-1.7 2.3,1.7 .7,-.9 .6,1.4 4,2.3 h 2.9 l 3.9,-.5 4.3,1.1 2,1.9 4.5,.4 1.8,-1.5 .8,2.4 -1.8,.7 1.2,1.2 7.4,3.8 1.4,2.5 5.4,4.1 3.3,-2 -.6,-2.2 -3.5,-2 3.1,1.2 .5,-.7 .9,1.3 0,2.7 2.1,-.6 2.1,1.8 -2.5,-9.8 1.2,1.3 1.4,6 2.2,2.5 2.4,-.4 1.8,3.5 h .9 l .6,5.6 3.4,.5 1.6,2.2 1.8,1.1 .4,2.8 -1.8,2.6 2.9,1.6 1.2,-2.4 -.2,3.1 -.8,.9 1.4,1.7 .7,-2.4 -.2,-1.2 .8,.2 .6,2.3 -1,1.4 .6,2.6 .5,.4 .3,-1.6 .7,.6 -.3,2 1.2,.2 -.4,.9 1.7,-.1 0,-1 h -1 l .1,-1.7 -.8,-.6 1.7,-.3 .5,-.8 0,-1.6 .5,1.3 -.6,1.8 1.2,3.9 1.8,.1 2.2,-4.2 .1,-1.9 -1.3,-4 -.1,-1.2 .5,-1.2 -.7,-.7 -1.7,.1 -2.5,-2 -1.7,0 -2,-1.4 -1.5,0 -.5,-1.6 -1.4,-.3 -.2,-1.5 -1,-.5 .1,-1.7 -5.1,-7.4 -1.8,-1.5 v -1.2 l -4.3,-3.5 -.7,-1.1 -1.6,-2 -1.9,-.6 0,-2.2 -1.2,-1.3 -1.7,-.7 -2.1,1.3 -1.6,2.1 -.4,2.4 -1.5,.1 -2.5,2.7 -.8,-.3 v -2.5 l -2.4,-2.2 -2.3,-2 -.5,-2 -2.5,-1.3 .2,-2.2 -2.8,-.1 -.7,1.1 -1.2,0 -.7,-.7 -1.2,.8 -1.8,-1.2 0,-85.8 -6.9,-4.1 -1.8,-.5 -2.2,1.1 -2.2,.1 -2.3,-1.6 -4.3,-.6 -5.8,-3.6 -5.7,-.4 -2,.5 -.2,-1.8 -1.8,-.7 1.1,-1 -.2,-.9 -3.2,-1.1 h -2.4 l -.4,.4 -.9,-.6 .1,-2.6 -.8,-.9 -2.5,2.9 -.8,-.1 v -.8 l 1.7,-.8 v -.8 l -1.9,-2.4 -1.1,-.1 -4.5,3.1 h -3.9 l .4,-.9 -1.8,-.1 -5.2,3.4 -1.8,0 -.6,-.8 -2.7,1.5 -3.6,3.7 -2.8,2.7 -1.5,1.2  -2.6,.1 -2.2,-.4 -2.3,-1.3 v 0 l -2.8,3.9 -.1,2.4 2.6,2.4 2.1,4.5 .2,5.3 2.9,2 3.4,.4 .7,.8 -1.5,2.3 .7,2.7 -1.7,-2.6 v -2.4 l -1.5,-.3 .1,1.2 .7,2.1 2.9,3.7 h -1.4 l -2.2,1.1 -6.2,-2.5 -.1,-2 1.4,-1.3 0,-1.4 -2.1,-.5 -2.3,.2 -4.8,.2 1.5,2.3 -1.9,-1.8 -8.4,1.2 -.8,1.5 4.9,4.7 -.8,1.4 -.3,2 -.7,.8 -.1,1.9 4.4,3.6 4.1,.2 4.6,1.9 h 2 l .8,-.6 3.8,.1 .1,-.8 1.2,1.1 .1,2 -2.5,-.1 .1,3.3 .5,3.2 -2.9,2.7 -1.9,-.1 -2,-.8 -1,.1 -3.1,2.1 -1.7,.2 -1.4,-2.8 -3.1,0 -2.2,2 -.5,1.8 -3.3,1.8 -5.3,4.3 -.3,3.1 .7,2.2 1,1.2 1,-.4 .9,1 -.8,.6 -1.5,.9 1.1,1.5 -2.6,1.1 .8,2.2 1.7,2.3 .8,4.1 4,1.5 2.6,-.8 1.7,-1.1 .5,2.1 .3,4.4 -1.9,1.4 0,4.4 -.6,.9 h -1.7 l 1.7,1.2 2.1,-.1 .4,-1 4.6,-.6 2,2.6 1.3,-.7 1.3,5.1 1,.5 1,-.7 .1,-2.4 .9,-1 .7,1.1 .2,1.6 1.6,.4 4.7,-1.2 .2,1.2 -2,1.1 -1.6,1.7 -2.8,7 -4.3,2 -1.4,1.5 -.3,1.4 -1,-.6 -9.3,3.3 -1.8,4.1 -1.3,-.4 .5,-1.1 -1.5,-1.4 -3.5,-.2 -5.3,3.2 -2.2,1.3 -2.3,0 -.5,2.4 z"><title>AK</title></path>
 <path data-uf="AL" d="m 643,467.4 .4,-7.3 -.9,-1.2 -1.7,-.7 -2.5,-2.8 .5,-2.9 48.8,-5.1 -.7,-2.2 -1.5,-1.5 -.5,-1.4 .6,-6.3 -2.4,-5.7 .5,-2.6 .3,-3.7 2.2,-3.8 -.2,-1.1 -1.7,-1 v -3.2 l -1.8,-1.9 -2.9,-6.1 -12.9,-45.8 -45.7,4 1.3,2 -1.3,67 4.4,33.2 .9,-.5 1.3,.1 .6,.4 .8,-.1 2,-3.8 v -2.3 l 1.1,-1.1 1.4,.5 3.4,6.4 v .9 l -3.3,2.2 3.5,-.4 4.9,-1.6 z"><title>AL</title></path>
 <path data-uf="AR" d="m 584.2,367 .9,-2.2 1.2,.5 .7,-1 -.8,-.7 .3,-1.5 -1.1,-.9 .6,-1 -.1,-1.5 -1.1,-.1 .8,-.8 1.3,.8 .3,-1.4 -.4,-1.1 .1,-.7 2,.6 -.4,-1.5 1.6,-1.3 -.5,-.9 -1.1,.1 -.6,-.9 .9,-.9 1.6,-.2 .5,-.8 1.4,-.2 -.1,-.8 -.9,-.9 v -.5 h 1.5 l .4,-.7 -1.4,-1 -.1,-.6 -11.2,.8 2.8,-5.1 1.7,-1.5 v -2.2 l -1.6,-2.5 -39.8,2 -39.1,.7 4.1,24.4 -.7,39 2.6,2.3 2.8,-1.3 3.2,.8 .2,11.9 52.3,-1.3 1.2,-1.5 .5,-3 -1.5,-2.3 -.5,-2.2 .9,-.7 v -.8 l -1.7,-1.1 -.1,-.7 1.6,-.9 -1.2,-1.1 1.7,-7.1 3.4,-1.6 v -.8 l -1.1,-1.4 2.9,-5.4 h 1.9 l 1.5,-1.2 -.3,-5.2 3.1,-4.5 1.8,-.6 -.5,-3.1 z"><title>AR</title></path>
@@ -638,7 +518,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>Todos os estados</h2>
     <p class="sub">Velocidade e latência médias por estado. O mínimo para um estado ser considerado confiável é 10 testes.</p>
     <div class="tw">
-      <table id="us-tabEstados">
+      <table class="tabela-regioes" id="us-tabEstados">
         <thead><tr><th>Estado</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="us-tbEstados"></tbody>
       </table>
@@ -654,7 +534,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
 </div>
 
-<div id="mapaJP" hidden>
+<div class="mapa-pais" id="mapaJP" hidden>
   <div class="steps" id="jpSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -665,7 +545,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em uma província para ver o detalhe. A cor mostra a métrica selecionada; províncias sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="jp-stats"></div>
     <div id="jp-aviso"></div>
-    <svg class="jpmap" viewBox="26.5 1.2 550.8 443.7" role="img" aria-label="Mapa do Japão por província">
+    <svg class="mapa-regioes jpmap" viewBox="26.5 1.2 550.8 443.7" role="img" aria-label="Mapa do Japão por província">
 <path data-uf="01" d="M44.5,206.2L47.2,202.5L50,194.8L57.6,189L59.7,188.8L63.6,193.3L69.9,196.1L77.7,191.4L76.9,189.8L67.2,182.6L67.2,176.3L56.9,172.8L53.3,170.2L51.1,167.2L50.9,162.2L52.7,156L58.5,152.4L66.4,152.7L70,154.4L72.4,158.1L74.3,166.5L89.1,156.6L100.7,157L110.4,159.7L117.9,166.9L130.1,181.7L153.1,196.4L158.3,180.7L161.5,173.6L169.9,165.3L182.1,156.9L191.8,151.6L195.2,150.8L199.3,152.1L205.7,155.8L211.1,157.2L210.1,151.7L212.3,149.2L214.5,149.7L217.1,153.3L218.6,154L226.3,150.4L237.6,147.3L245.2,141.7L236.8,141.3L233.8,138.8L228.4,123.7L227.8,118.1L228.6,110.6L230,106.3L237.7,98.1L240.1,91.6L233.1,95.5L225.7,102.9L215.6,106.3L204.4,103.1L185.8,95L177.4,86.8L170.6,81.6L160.3,68.6L147.3,47.3L134.1,22.4L132,20.1L128.6,19.5L126.8,21.7L124.8,27.2L118.8,30.6L116.4,34.3L116.7,38.6L121.6,51.7L121.9,58.8L118.3,65.2L114.2,77.9L111.6,80.3L112.6,83.8L109.5,96L107.8,98.1L101.8,101.8L99.7,104.6L102.1,107.1L97.1,122.2L92.5,125.4L87.4,125.4L76.2,122.5L73.6,119.2L69.9,117.3L63.6,117.3L61.8,118.9L61,121.1L63.9,130L62.1,134.8L54.5,140.3L41.7,145L38.1,147.9L35.6,151.5L32.6,163L40.5,173.8L43.3,180.7L42.2,187.5L35.6,192.4L34.2,196.1L34.3,198.9L35.8,202.6L38.7,205.1L42.4,207.3Z"><title>01</title></path>
 <path data-uf="02" d="M544.8,65.6L548.2,63.4L556.8,62.9L559.5,61L553,47L552.3,44.1L554.8,31.4L554.9,23.5L556.5,12.9L548.9,13.1L547.1,12L543.8,7.8L541.4,7.2L538.9,8.7L532,20.3L534,22L537.3,22.9L540.8,22.3L546.6,19.6L549.4,20.1L549.9,22.4L548.7,29.1L547.2,34.5L545.5,36.7L542.3,37.4L537.2,33.6L530.8,38L528.5,37.5L525.4,31.9L526.8,22.6L526,18.5L524.8,17.2L518,16.9L515.4,19.8L511.9,31.6L508.8,37.1L504.8,39.9L496.6,42.3L494.8,43.8L499,53.6L506.7,53L525.3,57.5L530.4,55.5L534.4,55.6L536.7,57.6L536,64.2L536.8,66.2L540.6,66.9Z"><title>02</title></path>
 <path data-uf="03" d="M548.4,139.7L552.4,134.1L561.9,125.9L571.2,107.2L571.3,95.8L570.4,89.3L561.2,63.4L556.5,65.4L549,65.5L543.8,68.7L539.7,69.1L535.3,68.4L533.5,69.6L530.5,76.6L525.4,94L519.1,106.7L523.2,118.8L524.3,127.9L531.2,132.1L538.9,139.8L545.2,140.5Z"><title>03</title></path>
@@ -774,7 +654,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>Todas as províncias</h2>
     <p class="sub">Velocidade e latência médias por província. O mínimo para uma província ser considerada confiável é 10 testes.</p>
     <div class="tw">
-      <table id="jp-tabRegioes">
+      <table class="tabela-regioes" id="jp-tabRegioes">
         <thead><tr><th>Província</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="jp-tbRegioes"></tbody>
       </table>
@@ -789,7 +669,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
 </div>
 
-<div id="mapaFR" hidden>
+<div class="mapa-pais" id="mapaFR" hidden>
   <div class="steps" id="frSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -800,7 +680,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em uma região para ver o detalhe. A cor mostra a métrica selecionada; regiões sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="fr-stats"></div>
     <div id="fr-aviso"></div>
-    <svg class="frmap" viewBox="2.4 -1.9 583.2 555.6" role="img" aria-label="Mapa da França por região">
+    <svg class="mapa-regioes frmap" viewBox="2.4 -1.9 583.2 555.6" role="img" aria-label="Mapa da França por região">
 <path data-uf="ARA" d="M301.6,248L298.9,251.5L297.3,251.7L295.6,253.4L293.6,251.3L288.4,256.6L288.4,259.7L289.5,262L286.8,264.2L284.2,263.4L279.4,264.4L275.9,269.3L278.4,272.6L278.4,274.9L279.8,276.7L281.1,274.9L282.7,277.7L284.8,278.4L287,283.5L287.4,289.6L288.9,291.5L289.7,295.2L287.4,297L286.8,299.7L280.9,303L281.3,304.8L285.8,309.3L286.2,312L284.4,314.9L284.4,317.7L285.6,319.1L286.2,322.4L285.2,325.9L286.2,328.2L285,329.6L283.1,329.6L279.4,326.5L279.2,331.9L275.7,334.1L273.1,337.6L273.7,341.1L271.9,345.8L270.4,345.8L268.8,347.8L270.8,350.9L268.2,352.7L269.3,359.2L272.6,361.7L270.1,367.5L272.6,368.6L271.5,371.9L273.7,372.2L275.3,369.4L284.8,370.2L285.8,367.8L287.2,367.2L287.8,362.8L289.2,362.8L289.2,358.1L294.7,353.4L295.8,357.8L299.7,357.2L300.5,362.8L302.4,362.8L303,368.3L304.7,370.4L310.2,355.4L313.8,357.7L315.3,354.2L320.8,352.2L324.3,361.2L329.4,359.7L329.8,357.3L331.7,357.3L332.5,360.1L336.1,359.2L341.1,365.5L342.5,372.7L345.8,376.3L345.2,380.4L349.4,382.9L349.4,388.5L351.6,387.3L358.5,391.2L359,387.3L361.8,386.8L362.6,389.8L365.4,389.6L365.9,386.5L372.3,390.1L373.3,388L378.6,387.2L379.8,388.6L379.2,392.5L380,393.5L382.9,390.5L385.4,390.3L386,388.8L382.7,388.4L382.1,384.9L384.2,381.6L387,381.3L389.7,383.9L387,387.6L387.8,389L391.7,389.4L394.2,387.2L392.8,390.2L393.2,392.5L402.8,393.3L403.6,395.8L406.5,398L409.1,398.2L410.8,396.6L411.8,393.7L414.5,396.4L415.3,389.2L413.4,388.8L412.2,386.2L405.6,384.5L404.8,381.2L407.1,379.6L405.2,378.2L405.6,376.5L408.7,376.7L411.4,378L413.6,375.5L411.4,373.8L412.8,367.7L420.2,365.9L420.8,364.6L419.2,363.8L419.2,361.4L424.1,361.4L425.7,359.9L424.7,358.1L427.2,356.2L429,356.9L431.5,354.8L436,355.6L437.6,353.8L441.3,354L441.3,349.7L439.7,348.9L438.9,346.4L434.8,346L434.2,345L435,340.9L436.4,339.8L439.9,339.4L441.1,340.5L441.7,343.3L445.2,342.9L445.6,339.9L447.3,339.2L451.1,339.3L456.9,336.9L459,338.2L461.2,338.2L461.4,335.9L464.9,333.4L470,331.4L470.6,328.1L469.6,326.5L472.3,321.8L469.8,320.9L469,318.1L463.7,315L463.5,307.8L459.6,308.2L456.7,304.8L456.9,298.2L463.5,295.5L464.3,293.5L463.9,289.2L459.6,284.8L458.3,285.5L458.3,280.8L454.5,279.1L454.3,277.5L456.5,275.2L456.5,272.4L453,268.7L452.8,266.2L441.7,267L437.3,270.5L436.2,268.7L434,268.9L432.1,273.2L432.3,275L434.4,276.7L428,281.6L421.5,281.6L421.5,277.9L423.9,276.5L427.4,276.2L427.6,274.2L426.4,273.4L429.3,269.7L428.9,268.5L425.6,266.8L417.5,275.7L411.8,275.7L411.8,273.3L408.7,271.8L405,275.9L402,276.3L402,273.5L399.5,272.4L395.6,266.9L392.1,265.5L390.9,263L388.9,262.6L385.4,264.4L383.3,262.6L381.1,262.8L374.9,282.5L373.5,282.3L371.8,275.3L369.6,275.5L367.8,277.3L366.7,275.7L364.9,277.3L362.6,275.7L360.6,275.7L359.8,276.3L358.7,282.5L356.5,282.5L355,284.1L353.8,282.9L347.5,281.9L343.6,283.3L343.3,281.9L340.3,281.3L340.1,278.2L336,278.6L339.2,278.1L343.4,274.7L343.6,267.1L342.2,265.2L339.1,265.2L338,263.6L334.7,263.6L333.7,262.4L333.7,259.5L329.7,252.1L327.8,250.7L324.1,255.8L322.5,256.2L321.9,253.6L320.2,252.8L319.4,254.4L316.5,254.4L316.1,252.7L312,255L309.7,252.4L306.3,250.9L306.1,248.3Z"><title>ARA</title></path>
 <path data-uf="BFC" d="M318.4,157.3L316.7,158.7L309.1,158.3L305.6,160.1L304.2,163L305.8,164.8L301.6,169.6L305.2,173L306.1,176.1L308.7,178.8L308.7,182.3L303.6,186.6L305.3,188.6L305,191.5L302.2,193.5L298.3,193.5L301.4,199.1L302.6,204.4L298.7,205.6L298.9,207.5L301.2,210.2L301.2,214L299.5,216.5L300.1,218.8L303.6,221.6L303.8,224.3L305.8,228.4L305.3,233.1L307.5,235.2L306.7,242.9L307.7,244.6L306.3,250.9L309.7,252.4L312,255L316.1,252.7L316.5,254.4L319.4,254.4L320.2,252.8L321.9,253.6L322.5,256.2L324.1,255.8L327.8,250.7L329.8,252.1L333.7,259.5L333.7,262.4L334.7,263.6L338,263.6L339.1,265.2L342.2,265.2L343.6,267.1L343.4,274.7L339.3,278.1L340.1,278.2L340.3,281.3L343.3,281.9L343.6,283.3L347.5,281.9L353.8,282.9L355,284.1L356.5,282.5L358.7,282.5L359.8,276.3L360.6,275.7L362.6,275.7L364.9,277.3L366.7,275.7L367.8,277.3L369.6,275.5L371.8,275.3L373.5,282.3L374.9,282.5L381.1,262.8L383.3,262.6L385.4,264.4L388.9,262.6L390.9,263L392.1,265.5L395.6,266.9L399.5,272.4L402,273.5L402,276.3L405,275.9L408.7,271.8L411.8,273.3L411.8,275.7L417.5,275.7L425.6,266.8L425.6,262.5L428.6,259L426.6,258.2L426.8,256.8L438.9,245.5L438.5,236.1L445.8,232.6L448.5,230.1L448.7,226.3L451.4,225L457.7,217.8L456.7,215.4L458.8,214.4L461.4,211.3L460,209.9L455.3,210.9L455.1,210.1L460.2,204.3L462.8,203.9L461.2,197.6L458.5,198L458.1,195.6L459.3,191.5L458.7,190.2L455.2,187.4L452,187.2L451.3,185.7L445,182.3L441.5,179.2L439.9,180L439.7,181.2L437.2,182.1L434.3,178.8L430.2,178.8L426.8,180.4L424.3,178.4L424.5,176.3L423.5,175.5L419.8,176.1L419.2,178L417.3,179.4L415.9,177.8L414.9,178.4L415.7,179.6L413.8,180.8L414.3,182.3L412.2,183.1L412.2,185.7L409.4,185.7L409.3,187.2L406.5,187.8L406.7,190.2L408.5,190.3L407.5,191.5L406.9,195.4L402.2,196.6L399.1,195.4L396.4,196.6L396.4,198.6L398.5,198.9L396.2,198.5L395.4,200.5L391.1,201.5L387.6,196.6L385.8,197.6L383.5,197.4L382.7,195.8L379.6,196L379.4,192.7L377.6,191.5L380.2,188.8L372.2,179L369,177.2L363.4,177.2L363,179.8L360.4,181.2L354,181.3L353,183.5L351.6,183.3L350.5,181.2L346.6,183.1L338.8,182.7L335.6,177.7L335.2,174.1L332.1,170.4L330.2,171.8L326.6,169.1L327.2,163.8L322.2,158.5L319.8,158.5Z"><title>BFC</title></path>
 <path data-uf="BRE" d="M69.8,123.2L68,124.6L63.5,125.2L62.5,126.5L59.4,124.2L55.3,126.9L56.9,129.1L54.2,132.8L50.8,130.8L45.3,131L45.3,134.9L43.8,134.9L43.4,133.2L41.1,133.6L40.7,129.1L38.5,131.4L36.2,130.4L31.9,130.8L31.1,132.8L28.6,133.4L28.2,131.2L23.7,131.8L23.7,133.2L20.6,133.4L19.2,132.4L17.6,133.2L17.2,135.5L12,135.7L9.2,139L11.6,140.8L8.4,143.3L9.4,145.1L8.6,149.4L11.8,149.8L12.9,148.6L13.5,149.4L20.9,148.4L25.8,144.9L21.5,149L21.9,150.9L25.8,149.2L25,151.9L29.3,152.1L29.2,153.3L24.5,153.1L16.2,150L13.5,153.1L17,154.3L16.8,159.5L20,155.4L26,158.2L26.8,161.3L25.6,163.4L10.2,164.2L8.8,166L10.8,167.2L12.9,167L14.7,168.5L17.2,168.3L21.3,173L22.3,178.1L20.9,180.8L29.5,181.4L30.5,179.7L28.8,177.3L32.3,177.9L35.4,179.7L37.3,179.3L37.3,175.9L38.1,179.3L40.7,183.4L46.1,183.8L46.3,182.6L47.7,184.5L53.6,185.1L55.9,188.8L59,189.6L60.2,187.9L59.6,190L62.3,191.2L67,196.8L66.2,201.9L68.6,203.7L69.8,202.3L68.6,200.8L68.6,197.2L70.9,197.8L71.7,195.5L74.8,199L76,197L74.8,194.3L77,197.2L79.7,196.8L79.2,195.5L81.7,196.1L83.6,198.4L82.7,200L77.2,197.8L75.6,199.8L78,200.6L79.7,203.3L90.3,202.3L93,202.9L91.7,204.1L92.2,206.1L94.8,204.2L96,205.6L99.1,205.6L108.3,201.5L108.5,196L113.6,193.3L125.7,192.7L126.4,190.5L128.4,188.6L132.7,188L132.9,185.8L135.8,186.2L137.6,188.6L141.5,189.6L145.8,178.2L147.2,177.4L150.5,177.8L150.5,172.6L149.1,171.2L148.5,163.6L148.5,160.5L150.5,158.5L150.5,154.6L149.5,153.8L149.7,148.3L145.8,147.6L143.8,146L138.4,150.9L136.8,150.5L133.5,147.6L131.7,141.4L122.1,141.4L118.6,139.2L120.9,136.1L116.2,135.9L113.1,139.4L109.4,139L109,141.2L106.7,141.4L106.5,138.7L104.5,138.1L103.2,139.6L103.2,135.7L100.8,137.5L97.3,136.9L96.1,139.2L88.9,143.1L88.9,145.1L87.3,145.1L87.3,141.6L83.2,139.6L83.6,136.1L79.9,133.4L79.9,130.1L77.2,129.5L77.4,126.3L75.2,126.2L75.4,124L71.5,124L70.9,125.9Z"><title>BRE</title></path>
@@ -841,7 +721,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>Todas as regiões</h2>
     <p class="sub">Velocidade e latência médias por região. O mínimo para uma região ser considerada confiável é 10 testes.</p>
     <div class="tw">
-      <table id="fr-tabRegioes">
+      <table class="tabela-regioes" id="fr-tabRegioes">
         <thead><tr><th>Região</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="fr-tbRegioes"></tbody>
       </table>
@@ -851,7 +731,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
 </div>
 
-<div id="mapaGB" hidden>
+<div class="mapa-pais" id="mapaGB" hidden>
   <div class="steps" id="gbSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -862,7 +742,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em uma região para ver o detalhe. A cor mostra a métrica selecionada; regiões sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="gb-stats"></div>
     <div id="gb-aviso"></div>
-    <svg class="gbmap" viewBox="24 12.3 651.9 965.9" role="img" aria-label="Mapa do Reino Unido por região">
+    <svg class="mapa-regioes gbmap" viewBox="24 12.3 651.9 965.9" role="img" aria-label="Mapa do Reino Unido por região">
 <path data-uf="UKC" d="M416.7,337.4L413.5,339.4L413.5,342.8L412.2,343L411.4,345.4L409.8,345.4L409.4,347.2L407.9,347.5L408.4,348.9L403.4,354.8L404.3,356L400,355.3L398,357L399.7,357.3L400.9,362.7L403.9,365.3L406.3,374.2L409.2,374.8L407,375.7L406.7,377.5L404.4,379.3L402.6,378.8L399.3,381.6L398.1,381.3L397.8,385.9L395.2,387.9L392.9,386.8L388.3,387.6L386.3,390.7L383.9,391.2L383.1,393.6L378.4,397.6L380.6,398.9L379.4,399.2L379.3,401.5L377.1,401.7L376.1,403.8L376.4,408.9L378.2,411.7L381.2,412.3L383.8,417.2L387.3,416.1L388.3,416.9L387.2,419.2L388.4,421.7L382.8,424.2L382.8,427.3L381,429.2L383.1,430.6L384.4,433.8L380.7,438.7L382.7,442L382.9,445.3L385.1,447.2L387.5,446.8L392.8,441.8L399.1,448.9L396.5,460.4L400.2,462.8L400.6,464.3L398.2,466.4L399.4,470.2L405.5,475.2L406.2,477.2L407.8,477.2L408.3,485.6L416.1,482.6L415.9,483.6L420.7,486.2L422.4,485.9L427.8,482.8L427.8,480.4L429,479.9L432,482.5L432.8,477.3L435.8,477.8L436.5,476.2L440.6,477L442.2,479.2L445.4,479.3L444.8,480.3L447.8,483.9L449.3,483.9L448.9,482.3L449.9,483.4L451.2,482.2L450.7,483.3L452.2,483.6L453.2,486.1L453.3,481.5L452.2,480.6L453.3,480.3L455,482.9L458.2,481.3L458.8,483.7L460.6,484.6L464.6,481.7L466.1,481.9L467.8,479.2L474.9,480.7L476.4,479.7L480.1,481.1L482.2,480.1L485.5,481.7L489.2,480.6L492.4,481.3L492,476.9L495.8,473.5L483.3,470.6L473.6,465.2L469.8,471.6L472.1,468.4L471.9,467.1L469.5,467.1L471.8,466.1L472.2,464.3L469.6,460.8L469.7,458.8L471.2,459.6L466.8,456.2L463,451.1L461.7,443.7L459.4,439.3L459.6,434.8L458.4,435.6L459.6,434.6L458.8,432.1L456.3,432.8L458.1,432.8L459.5,430.6L459,429.1L455.8,425.9L456.4,424.8L453.4,427.8L448.3,427.8L453.2,427.2L454.7,424.6L456.3,424.4L447.6,408.4L450.2,405.8L445.4,395.9L446.9,390.9L443.6,388.4L445.6,388.9L442.2,383.5L443.1,383.9L444.9,381.6L445.2,378.9L444.1,377.9L444.2,372.2L442.8,371.6L442.9,369.1L441.2,366.9L442.4,365.7L441.2,362.8L435.9,358.7L433,360.2L432.2,355.7L430.3,356.8L428.7,355.8L425.9,350.2L419.2,342.9ZM432.3,351.1L427.8,351.2L432.5,353.1Z"><title>UKC</title></path>
 <path data-uf="UKD" d="M375.7,405.2L369.7,410.3L367.1,410.7L362.6,417.2L359.8,418.2L358.7,420.3L352.8,419.8L354.4,421.7L353.2,425.8L351,428.8L349.3,428.8L349.1,431.2L347.6,431.3L348.6,432.4L347.7,432.8L351.2,432.4L348.4,433.5L341.3,430.6L337.9,431.8L336.1,434.2L338.5,436L339.8,435.2L339.2,437.3L337.7,437.2L338,439.1L334.4,436.2L332.7,437.2L328,446.9L327.8,451.8L323.2,456L322.6,458.7L318.7,463.1L319.4,467.4L316.2,476.9L314.6,477.7L327.9,497.4L327.9,503.4L334.3,514L338.4,513.8L339.4,512.6L338.7,511.2L340.2,506.4L342.1,509.8L342.7,509.2L340.8,515.4L338.2,516.4L339.4,517.8L339.1,522.8L340.4,525L342.1,523.4L343.1,526.7L344.8,527.8L343.4,525.9L347.9,521.8L352.7,511.9L352.2,513.4L355.2,516.1L354.7,519.8L353.2,521.1L358.2,517.4L359,518.6L360.8,513.8L364.8,512.7L363.4,514.2L363.4,518.2L365.2,518.7L366.1,521.7L368,521L365.7,524.2L366.2,525.4L362.3,527L359.3,531.7L360.7,532.8L361,536.1L362.1,536.2L362.4,534.3L365.4,535.6L363.7,535.2L362.2,537.4L364.3,538.9L361.7,539.7L362.7,540.4L361.8,542.1L361.9,541.1L360.4,541.8L359.8,540.4L354.6,542.6L355.7,548.1L353.8,545.8L353.9,542.9L351.1,543.7L350.3,559.4L353,563.6L355.7,564.2L360.4,564.3L367.3,562.3L358,565.2L358.2,567.4L355.9,568.1L351.1,574.8L346.9,584.4L348.7,587.1L349.9,586.2L349.4,589.1L354.4,602.1L361.3,607.9L364.1,608.8L364.3,607.6L367.4,609.2L368.8,605.7L370.8,606.6L375.4,604.4L374.7,605.9L369.6,607L369.6,610.2L367.1,612.1L364.4,610.8L363.3,611L363.4,612.7L361.4,612.7L358.1,610.7L353.8,604.2L350.9,595.9L340.4,601.8L347.1,610.9L346.5,612.8L348.8,614.2L347.3,613.8L347.2,615.8L351.6,617.2L358.2,623.8L356.8,626.3L353.7,627.2L356.8,631.1L359.4,632.2L360.9,631.2L359.5,634.4L361.2,635.6L363.7,644.8L370.8,646.3L372.7,645.1L374.3,646.2L377.1,645L379.6,646.8L380.1,649.5L381.8,648.5L383.8,650.4L384.4,647.5L387.1,649.2L390.2,648.1L390,646.2L393.9,644.9L393.6,639.4L395.9,638.6L398,635.9L402.6,634.9L408.6,627.3L409.6,627.7L409.4,624.3L411.3,626.3L413.7,626.2L415.8,623.8L418.8,623.7L420.5,619.6L418.2,616.3L418.6,607L416.7,603.8L418.6,602.6L419.3,599.4L417.1,597.8L420.1,594.2L420.7,589.7L423.9,589.1L424.7,585.9L424.5,584.5L417.3,577.5L415.5,570.1L411.2,571.4L408.3,568.3L407.6,565.8L410.4,562.3L410.5,557.4L415.8,554.1L415.8,551.8L413,549.9L413.5,548.8L410.8,543.8L407.1,542.6L406.2,538.8L404.3,539.7L404,537.5L399.8,538.2L398.2,536.1L396.2,536L396.9,534.4L394.8,530.1L389.3,530.9L389,527.2L385.2,525L382.6,521.4L382.8,518.6L384.6,518.1L389.3,510.6L392.9,510.8L395.7,508.1L397.9,509.1L399.1,500L395.2,496.4L399.8,494.2L399.2,489.6L400.2,487.4L402.9,486.1L406.8,486.3L408.7,483.8L407.8,477.2L406.2,477.2L405.5,475.2L399.5,470.2L398.2,466.3L400.6,464.3L396.3,459.2L399.3,450.8L398.2,447.3L396.8,447.2L392.8,441.8L387.6,446.8L385.1,447.2L383,445.3L380.7,438.7L384.5,433.8L381,429.1L382.8,427.3L382.8,424.2L388.5,421.7L387.2,419.2L388.3,416.9L387.3,416.1L383.9,417.2L381.3,412.3L378.3,411.6L376.4,408.9ZM338.4,518.2L336.9,519.2L337.3,523L340.9,529.6L343.3,529.7L343.4,528.8L341.3,529.2L338.6,524.2L337.6,519ZM345.3,608.9L346.2,611.8L347.1,610.9Z"><title>UKD</title></path>
 <path data-uf="UKE" d="M495.8,473.5L492.1,476.9L492.4,481.3L489.2,480.6L485.5,481.7L482.2,480.1L480.2,481.1L476.4,479.7L474.9,480.7L467.8,479.2L466.1,481.9L464.6,481.6L460.7,484.6L460.6,483.7L459.3,484.3L458.2,481.3L457.3,482.2L456.6,481.3L456.3,483.2L455,482.9L453.3,480.3L452.3,480.6L453.3,481.5L453.2,486L452.2,483.6L450.8,483.3L451.2,482.2L449.9,483.4L449,482.3L449.4,483.9L447.8,483.8L444.8,480.2L445.5,479.3L442.2,479.2L440.6,477L436.5,476.2L435.8,477.8L432.8,477.3L432,482.5L429.1,479.9L427.9,480.4L427.8,482.8L422.5,485.9L420.8,486.1L416.1,482.6L411.3,484.9L407.6,485L406.8,486.4L402.9,486.1L400.2,487.4L399.2,489.6L399.8,494.2L395.2,496.4L399.1,500L398,509.1L395.7,508.1L392.9,510.8L389.3,510.6L384.6,518.1L382.8,518.6L382.6,521.4L385.2,525L389,527.2L388.6,530.3L391.4,531.2L394.8,530.1L396.9,534.4L396.2,536L398.3,536.1L399.8,538.2L404,537.5L404.3,539.7L406.2,538.8L407.1,542.6L410.8,543.8L413.5,548.8L413,549.9L415.8,551.8L415.8,554.1L410.5,557.4L410.4,562.3L407.6,565.8L409.2,570.2L412.8,571.6L415.5,570.1L417.3,577.5L424.5,584.5L424.7,585.9L427.1,585.7L431.8,588.9L431.8,592.2L435.4,594.2L435.4,598.2L441.4,601.8L440.8,604.7L445.6,606.9L444.2,607.2L443.2,610.2L444.4,609.5L445.1,610.7L446,609.6L449.2,611.4L457.3,607.2L458.9,608.1L458.8,609.8L462.2,610.1L463.8,608.1L465.8,610.8L471,611.2L475.2,607.2L473.7,605.3L475.2,605.6L474.7,604.1L476.6,599.9L478.4,597.9L483.2,597.8L485,592.8L488.2,589.3L490.6,592.3L489.6,593.9L492.4,593.2L497.3,594.4L501,587.2L508.4,587.9L508.2,593.8L512.4,593.8L518.5,591.8L517.3,588.6L522.8,587.1L521,583.9L516.4,585.1L517.1,584.1L521.1,580.8L521.7,582.1L527.2,582.4L529.3,578.4L528.8,576.3L532.8,578.5L534.5,581.2L536.8,581.7L534.8,585.2L535.5,590.2L539.2,592.3L539.6,594.4L541.6,595.8L544,593.8L542.2,591.8L544.3,589.6L544.9,586.4L546.6,586.9L550.2,585.5L545,579.4L542.9,579.7L535.5,573.6L529.4,565.4L523.1,567.4L518.1,567.4L514.6,569.8L510.6,568.1L508.8,565.8L503.6,568L504.2,570.6L503.2,567.8L501.5,567.1L503.5,567L507.6,563.7L512.7,566.3L519.5,565.7L526.9,562.8L532.4,562.4L532.8,560.8L533.8,565.9L541.4,573.3L545.3,574.3L550.9,571.9L556.9,574.6L558.2,576.9L556.1,570.1L537.9,544.6L533.9,533.2L534.7,525.5L536.6,523.2L542.4,521.1L530.2,514.9L528.8,511.9L529.2,510.4L530.4,510.5L523.2,507L516.8,491.8L513.1,489L513.1,485.6L508.7,481.1L503.4,479.9L500.5,476.3L498.7,477Z"><title>UKE</title></path>
@@ -901,7 +781,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>Todas as regiões</h2>
     <p class="sub">Velocidade e latência médias por região. O mínimo para uma região ser considerada confiável é 10 testes.</p>
     <div class="tw">
-      <table id="gb-tabRegioes">
+      <table class="tabela-regioes" id="gb-tabRegioes">
         <thead><tr><th>Região</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="gb-tbRegioes"></tbody>
       </table>
@@ -910,14 +790,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div id="gb-tabState"></div>
   </section>
 <section class="panel" aria-live="polite">
-    <h2>Países do Reino Unido</h2>
-    <p class="sub">Download médio por país constituinte. Países com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por região está na seção acima.</p>
+    <h2>Regiões do Reino Unido</h2>
+    <p class="sub">Download médio por região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por região está na seção acima.</p>
     <div class="grid" id="gb-regioes"></div>
   </section>
 </div>
 
 
-<div id="mapaCH" hidden>
+<div class="mapa-pais" id="mapaCH" hidden>
   <div class="steps" id="chSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -928,7 +808,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em um cantão para ver o detalhe. A cor mostra a métrica selecionada; cantões sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="ch-stats"></div>
     <div id="ch-aviso"></div>
-    <svg class="chmap" viewBox="0 0 760.0 487.4" role="img" aria-label="Mapa da Suíça por cantão">
+    <svg class="mapa-regioes chmap" viewBox="0 0 760.0 487.4" role="img" aria-label="Mapa da Suíça por cantão">
 <path data-uf="ZH" d="M445.8 41.5 L446.8 35.7 L444.5 35.2 L452.3 25.8 L459.6 26.0 L459.3 33.7 L463.7 37.9 L470.6 38.2 L480.1 32.9 L482.9 39.4 L478.1 47.7 L471.6 44.6 L469.0 46.9 L471.1 49.6 L483.9 55.5 L485.7 57.8 L485.3 62.1 L494.6 68.0 L491.8 79.2 L495.0 87.4 L498.0 89.8 L494.8 96.6 L502.3 104.7 L506.3 111.9 L507.8 119.1 L499.6 131.0 L489.7 135.5 L480.5 134.8 L477.4 137.2 L475.1 142.9 L467.8 144.4 L459.6 150.1 L458.2 152.6 L459.6 156.5 L455.9 157.0 L449.7 153.8 L440.7 143.7 L434.0 142.6 L424.4 144.6 L414.6 141.4 L408.9 126.8 L414.4 124.4 L419.6 115.3 L414.6 116.8 L412.2 113.8 L412.5 108.0 L407.0 104.1 L412.5 96.2 L403.9 77.2 L404.8 70.0 L407.6 65.5 L415.4 54.2 L420.1 53.4 L422.3 48.0 L427.4 44.6 L432.5 44.1 L437.4 50.3 L433.7 55.6 L438.2 59.2 L442.3 49.5 L442.3 39.9 L444.5 39.0 Z"><title>ZH</title></path>
 <path data-uf="BE" d="M269.5 112.5 L271.6 114.1 L271.6 118.1 L266.5 117.5 Z M419.7 254.0 L418.1 258.6 L420.0 272.3 L412.2 273.8 L413.5 281.9 L408.4 286.3 L404.2 300.9 L389.4 311.6 L375.6 314.9 L373.7 312.2 L363.7 308.6 L345.0 306.1 L338.6 310.4 L339.9 314.4 L338.8 316.4 L328.0 323.8 L318.4 324.8 L297.9 339.9 L281.2 334.2 L276.7 339.3 L267.2 343.5 L270.4 346.0 L261.9 350.8 L244.2 350.1 L237.9 355.4 L231.6 357.5 L229.6 356.7 L229.5 352.4 L228.0 351.8 L222.0 354.1 L220.3 358.2 L214.4 361.7 L215.3 353.7 L209.8 348.6 L211.7 342.6 L210.3 335.7 L215.1 331.1 L215.5 323.7 L218.6 317.1 L218.8 310.7 L216.9 306.4 L223.7 300.4 L229.8 298.7 L229.9 285.9 L231.8 283.7 L237.6 284.4 L239.7 281.9 L240.5 273.3 L228.7 265.4 L227.3 259.2 L229.8 240.7 L229.1 232.6 L230.3 231.6 L233.4 233.3 L236.0 231.5 L236.0 223.9 L210.7 220.3 L212.4 214.5 L210.4 206.0 L215.9 200.7 L214.0 196.6 L200.1 201.2 L186.6 202.5 L179.6 199.7 L183.4 188.4 L191.4 183.3 L191.3 174.7 L182.8 170.2 L182.7 166.8 L155.4 175.1 L157.6 164.4 L154.2 158.4 L150.8 156.6 L159.5 158.9 L169.4 152.0 L175.0 151.8 L181.0 147.4 L187.5 137.5 L202.1 136.3 L205.5 124.1 L222.9 126.7 L229.8 124.6 L238.2 117.3 L241.3 120.2 L259.7 121.7 L269.8 118.9 L267.5 123.8 L259.2 127.4 L247.0 136.5 L247.4 138.2 L234.4 145.1 L243.2 157.7 L256.2 150.2 L258.2 158.0 L250.9 160.3 L248.5 167.4 L240.0 167.5 L239.2 168.7 L243.0 174.6 L249.6 173.1 L251.2 178.6 L256.0 176.1 L255.6 169.5 L262.5 165.3 L269.3 156.6 L275.7 159.4 L283.4 159.6 L289.8 153.9 L286.5 145.5 L277.6 136.3 L274.3 128.9 L285.6 127.5 L291.7 124.8 L299.3 132.8 L314.7 131.0 L315.3 136.4 L324.0 155.6 L325.5 165.6 L323.3 172.2 L323.2 185.3 L327.2 194.4 L336.5 196.5 L332.4 210.4 L329.5 214.0 L323.6 215.8 L323.5 223.1 L321.1 227.2 L322.7 234.0 L341.7 251.9 L348.4 249.0 L357.2 249.6 L371.1 256.5 L378.0 254.4 L391.7 256.6 L406.5 249.0 L412.1 253.9 L416.3 252.8 Z M215.0 213.6 L216.1 211.7 L213.5 212.4 Z"><title>BE</title></path>
 <path data-uf="LU" d="M412.8 162.2 L419.0 169.3 L412.9 173.3 L409.8 181.9 L412.6 184.1 L415.2 182.9 L421.9 184.7 L429.0 191.5 L428.4 195.9 L422.9 198.8 L417.3 194.4 L413.9 197.5 L408.4 197.4 L406.2 195.3 L399.9 197.8 L389.7 197.7 L382.6 200.1 L382.8 204.2 L373.4 205.1 L370.6 206.9 L370.8 212.2 L363.3 220.5 L359.4 219.9 L356.9 223.4 L352.3 236.7 L354.6 244.9 L351.9 249.3 L340.7 251.6 L336.4 245.8 L322.7 234.0 L321.1 227.2 L323.5 223.1 L323.6 215.8 L329.5 214.0 L332.4 210.4 L336.5 196.5 L327.2 194.4 L323.2 185.3 L323.3 172.2 L325.5 165.6 L323.5 153.7 L317.4 140.1 L335.9 136.5 L337.0 129.4 L341.6 128.9 L344.2 130.0 L347.9 137.4 L359.5 132.9 L362.1 135.5 L371.5 137.4 L371.3 140.6 L375.4 142.1 L385.6 128.0 L388.4 127.7 L393.1 131.2 L403.7 158.6 L407.9 162.0 Z"><title>LU</title></path>
@@ -995,7 +875,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>Todos os cantões</h2>
     <p class="sub">Velocidade e latência médias por cantão. O mínimo para um cantão ser considerado confiável é 10 testes.</p>
     <div class="tw">
-      <table id="ch-tabRegioes">
+      <table class="tabela-regioes" id="ch-tabRegioes">
         <thead><tr><th>Cantão</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="ch-tbRegioes"></tbody>
       </table>
@@ -1004,14 +884,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div id="ch-tabState"></div>
   </section>
 <section class="panel" aria-live="polite">
-    <h2>Grandes regiões da Suíça</h2>
-    <p class="sub">Download médio por grande região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por cantão está na seção acima.</p>
+    <h2>Regiões da Suíça</h2>
+    <p class="sub">Download médio por região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por cantão está na seção acima.</p>
     <div class="grid" id="ch-regioes"></div>
   </section>
 </div>
 
   
-<div id="mapaNL" hidden>
+<div class="mapa-pais" id="mapaNL" hidden>
   <div class="steps" id="nlSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -1022,7 +902,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em uma província para ver o detalhe. A cor mostra a métrica selecionada; províncias sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="nl-stats"></div>
     <div id="nl-aviso"></div>
-    <svg class="nlmap" viewBox="0 0 600.0 714.0" role="img" aria-label="Mapa dos Países Baixos por província">
+    <svg class="mapa-regioes nlmap" viewBox="0 0 600.0 714.0" role="img" aria-label="Mapa dos Países Baixos por província">
 <path data-uf="DR" d="M580.3 182.1 L577.4 195.0 L574.8 231.4 L571.9 236.8 L564.0 234.1 L556.3 235.2 L548.1 232.8 L533.3 233.0 L525.3 236.6 L521.7 230.2 L508.4 225.0 L503.9 225.8 L494.4 231.8 L494.5 240.5 L487.1 237.2 L483.1 238.9 L480.0 236.3 L473.4 238.7 L463.8 226.2 L455.7 226.2 L447.1 221.5 L443.9 223.4 L441.1 222.6 L433.5 205.7 L445.4 193.4 L433.4 179.0 L454.6 160.7 L462.2 161.6 L467.4 165.1 L474.9 160.1 L480.1 152.1 L480.8 149.6 L478.9 145.7 L470.5 134.5 L468.5 125.6 L461.1 121.9 L461.4 118.4 L465.9 118.7 L473.2 101.6 L486.2 89.8 L495.9 93.2 L511.6 115.0 L522.1 111.6 L528.6 113.4 L559.0 144.7 L575.0 164.1 L571.8 174.7 L576.6 177.1 L580.3 182.1 Z"><title>DR</title></path>
 <path data-uf="FL" d="M372.7 182.8 L378.1 187.8 L379.7 191.7 L398.3 203.7 L401.2 207.9 L404.6 220.9 L401.7 225.2 L412.8 229.7 L416.3 233.9 L403.8 239.2 L396.8 238.5 L387.1 244.1 L392.3 267.4 L390.6 273.7 L384.4 283.9 L377.5 290.7 L359.3 298.9 L350.9 305.0 L347.6 308.3 L340.3 325.5 L334.8 327.4 L323.7 328.8 L301.4 314.9 L282.2 312.5 L273.6 303.4 L273.4 295.2 L282.2 287.0 L287.5 287.0 L283.5 275.9 L275.9 264.8 L272.1 247.9 L298.1 231.1 L300.6 221.6 L305.4 218.3 L313.2 220.8 L315.0 195.1 L344.3 194.5 L359.6 183.8 L372.7 182.8 Z"><title>FL</title></path>
 <path data-uf="FR" d="M285.3 139.5 L306.0 120.7 L316.4 117.1 L327.0 85.7 L335.9 76.5 L341.6 74.1 L349.5 64.9 L360.1 62.5 L365.6 57.9 L410.2 38.6 L442.2 37.4 L439.7 43.7 L441.2 49.2 L449.7 54.2 L455.8 54.2 L456.2 62.1 L457.9 63.3 L452.8 68.6 L447.1 80.7 L448.4 85.7 L440.6 97.5 L440.3 108.4 L443.8 112.0 L454.5 114.0 L461.4 118.4 L461.1 121.9 L468.5 125.6 L470.5 134.5 L480.8 149.6 L475.8 159.1 L467.4 165.1 L462.2 161.6 L454.6 160.7 L433.4 179.0 L421.3 182.6 L418.2 187.2 L412.1 186.8 L406.8 182.0 L401.9 184.1 L399.0 188.4 L394.4 191.1 L387.9 190.7 L385.5 188.8 L379.7 191.7 L378.1 187.8 L372.7 182.8 L363.4 183.0 L355.9 185.5 L344.3 194.5 L315.3 195.3 L297.9 176.0 L285.3 139.5 Z M238.4 85.7 L255.2 68.1 L265.8 62.1 L273.6 63.1 L273.6 64.9 L263.0 67.7 L243.3 87.8 L238.4 85.7 Z M323.3 32.5 L348.5 26.5 L344.9 31.4 L331.4 33.3 L332.4 36.9 L330.3 38.0 L323.9 38.5 L289.8 52.2 L285.3 52.1 L283.4 48.2 L285.2 43.9 L296.3 38.5 L320.8 34.4 L323.3 32.5 Z M362.4 22.9 L399.7 21.4 L406.1 24.6 L390.7 28.1 L374.6 28.1 L363.1 32.5 L359.2 31.6 L356.4 27.8 L357.4 24.1 L360.0 21.9 L362.4 22.9 Z M446.2 12.5 L461.6 11.2 L466.0 12.5 L466.0 14.2 L437.1 22.7 L434.0 26.5 L432.3 19.4 L436.2 16.1 L446.2 12.5 Z"><title>FR</title></path>
@@ -1061,7 +941,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>Todas as províncias</h2>
     <p class="sub">Velocidade e latência médias por província. O mínimo para uma província ser considerada confiável é 10 testes.</p>
     <div class="tw">
-      <table id="nl-tabRegioes">
+      <table class="tabela-regioes" id="nl-tabRegioes">
         <thead><tr><th>Província</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="nl-tbRegioes"></tbody>
       </table>
@@ -1070,14 +950,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div id="nl-tabState"></div>
   </section>
 <section class="panel" aria-live="polite">
-    <h2>Grandes regiões dos Países Baixos</h2>
-    <p class="sub">Download médio por grande região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por província está na seção acima.</p>
+    <h2>Regiões dos Países Baixos</h2>
+    <p class="sub">Download médio por região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por província está na seção acima.</p>
     <div class="grid" id="nl-regioes"></div>
   </section>
 </div>
 
 
-<div id="mapaDE" hidden>
+<div class="mapa-pais" id="mapaDE" hidden>
   <div class="steps" id="deSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -1088,7 +968,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em um estado para ver o detalhe. A cor mostra a métrica selecionada; estados sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="de-stats"></div>
     <div id="de-aviso"></div>
-    <svg class="demap" viewBox="0 0 600.0 813.4" role="img" aria-label="Mapa da Alemanha por estado">
+    <svg class="mapa-regioes demap" viewBox="0 0 600.0 813.4" role="img" aria-label="Mapa da Alemanha por estado">
 <path data-uf="BW" d="M241.9 786.0 L223.8 773.8 L218.8 773.2 L218.0 771.7 L207.0 770.8 L199.8 773.6 L192.7 766.5 L191.0 766.4 L190.9 769.1 L187.4 769.2 L187.2 762.6 L185.1 762.5 L182.7 759.1 L180.9 762.6 L178.7 758.1 L176.0 758.7 L175.6 760.9 L170.9 761.9 L166.1 769.4 L166.1 772.2 L170.5 774.9 L177.7 772.5 L180.3 773.2 L177.2 780.1 L174.7 776.8 L170.7 778.4 L169.9 780.7 L163.7 781.0 L160.6 779.9 L159.4 777.4 L155.8 776.7 L143.3 783.2 L134.8 783.2 L133.9 780.3 L128.7 779.5 L125.3 783.6 L118.4 784.6 L115.0 782.7 L116.7 782.7 L118.3 779.4 L113.4 780.6 L113.7 778.2 L109.0 771.2 L108.6 767.8 L110.3 765.3 L109.5 759.9 L111.9 754.1 L111.7 749.5 L115.7 740.3 L112.8 731.7 L113.0 725.4 L120.0 710.9 L121.1 704.8 L124.2 701.7 L123.4 694.9 L125.9 685.3 L128.3 683.1 L128.1 673.1 L137.8 662.0 L138.6 658.3 L141.6 657.8 L143.1 654.8 L146.4 653.0 L152.3 638.9 L157.7 634.1 L163.9 621.5 L165.9 608.7 L171.9 602.0 L170.6 600.1 L173.5 588.0 L169.5 585.8 L170.9 583.6 L167.2 575.0 L167.8 572.5 L171.6 571.8 L177.6 577.9 L180.9 576.1 L179.7 569.3 L184.7 568.0 L187.5 576.4 L193.4 578.3 L194.7 580.5 L198.8 580.1 L197.9 583.3 L196.3 582.4 L195.1 583.8 L193.7 588.9 L193.8 590.9 L196.3 591.5 L199.5 586.3 L202.0 586.3 L201.2 582.7 L202.9 580.5 L208.2 580.6 L211.0 578.8 L214.3 579.9 L210.9 573.2 L222.5 572.7 L225.2 566.9 L233.6 565.0 L233.8 558.9 L231.9 558.0 L230.1 560.1 L229.9 557.7 L226.5 556.5 L226.4 553.0 L229.0 550.9 L236.9 549.9 L245.3 552.5 L248.7 551.4 L247.2 560.0 L248.7 561.1 L252.1 557.7 L253.6 561.2 L258.1 557.8 L263.7 569.2 L260.9 575.7 L262.5 576.1 L265.7 572.5 L267.4 582.8 L273.2 582.5 L277.0 576.1 L279.7 579.6 L278.7 586.8 L282.6 593.1 L279.4 594.4 L279.4 598.0 L281.5 599.9 L281.8 604.9 L279.7 605.0 L281.1 611.7 L285.7 616.8 L288.6 617.5 L288.0 621.4 L286.4 622.2 L288.5 623.4 L289.3 627.7 L294.6 629.5 L301.4 639.3 L299.6 658.4 L303.8 664.3 L300.1 667.6 L299.6 663.7 L295.7 668.0 L294.4 665.4 L290.6 663.9 L289.0 667.4 L293.2 672.3 L291.7 674.2 L292.3 681.7 L288.9 682.2 L281.4 688.7 L279.9 686.4 L275.6 688.1 L270.1 697.5 L274.9 705.5 L280.5 727.4 L277.0 740.8 L278.6 744.2 L277.0 751.3 L279.9 756.4 L276.6 759.2 L279.1 762.0 L279.7 771.0 L277.3 770.8 L276.3 773.9 L274.8 770.7 L268.3 772.8 L262.5 771.2 L252.7 778.5 L250.4 777.8 L246.2 780.2 L241.9 786.0 Z"><title>BW</title></path>
 <path data-uf="BY" d="M408.9 495.8 L407.2 495.7 L409.5 499.7 L407.5 503.3 L413.7 509.5 L414.0 516.3 L418.4 523.9 L431.8 530.6 L432.5 535.8 L436.5 538.5 L433.8 546.6 L432.5 546.2 L431.9 551.6 L427.4 555.4 L429.7 559.9 L434.7 563.0 L435.1 568.3 L438.0 570.8 L440.4 578.4 L443.0 579.7 L444.4 588.1 L450.0 592.1 L453.2 598.2 L458.3 599.3 L460.1 597.5 L467.7 602.2 L479.4 620.6 L487.3 623.2 L492.1 628.9 L492.8 633.7 L495.6 637.1 L499.2 639.5 L501.4 636.0 L507.5 638.6 L509.4 644.1 L515.1 646.8 L521.1 657.3 L519.0 662.7 L521.1 664.7 L519.8 674.8 L517.8 678.5 L515.7 678.9 L514.6 682.9 L508.5 678.3 L501.8 676.3 L497.4 677.5 L497.7 683.4 L494.2 698.0 L485.6 705.2 L469.8 709.8 L463.3 715.5 L458.7 716.8 L450.6 725.5 L452.0 730.5 L456.6 735.7 L458.7 741.2 L463.2 745.1 L467.1 753.3 L460.6 766.1 L465.3 768.0 L469.0 767.3 L472.4 772.8 L469.5 785.1 L470.1 790.2 L467.8 793.0 L463.2 792.2 L453.2 783.8 L453.7 778.8 L455.5 777.8 L451.4 773.9 L452.1 772.1 L445.0 771.2 L434.7 776.0 L430.0 769.5 L417.9 770.8 L418.1 765.3 L413.8 768.0 L415.8 774.3 L413.6 778.5 L398.1 777.9 L392.6 779.1 L390.5 781.6 L377.4 780.1 L372.9 788.0 L363.8 788.8 L360.7 792.7 L361.9 795.2 L356.8 796.2 L352.3 800.5 L350.8 800.3 L350.9 797.5 L349.5 796.9 L342.3 801.0 L335.5 800.9 L334.2 796.5 L327.6 791.0 L329.8 787.9 L327.6 786.3 L321.2 788.1 L309.6 783.0 L306.5 786.4 L303.0 786.0 L301.1 784.6 L301.3 781.2 L299.5 781.4 L298.8 790.2 L301.0 795.9 L299.4 800.3 L291.4 810.1 L281.8 813.4 L283.9 810.5 L285.1 802.8 L276.8 804.2 L274.9 799.4 L276.1 795.8 L272.9 790.7 L270.3 791.5 L267.8 785.2 L260.5 785.9 L257.1 780.2 L250.2 787.1 L242.2 786.1 L246.2 780.2 L250.4 777.8 L252.7 778.5 L262.5 771.2 L268.3 772.8 L274.8 770.7 L276.3 773.9 L277.3 770.8 L279.7 771.0 L279.1 762.0 L276.6 759.2 L279.9 756.4 L277.0 751.3 L278.6 744.2 L277.0 740.8 L280.5 727.4 L274.9 705.5 L270.1 697.5 L275.6 688.1 L279.9 686.4 L281.4 688.7 L288.9 682.2 L292.3 681.7 L291.7 674.2 L293.2 672.3 L289.0 667.4 L290.6 663.9 L294.4 665.4 L295.7 668.0 L299.6 663.7 L300.1 667.6 L303.8 664.3 L299.6 658.4 L301.4 650.6 L300.5 642.7 L302.0 641.2 L294.8 629.6 L289.3 627.7 L288.5 623.4 L286.4 622.2 L288.0 621.4 L288.6 617.5 L285.7 616.8 L281.1 611.7 L279.7 605.0 L281.8 604.9 L281.5 599.9 L279.4 598.0 L279.4 594.4 L282.6 593.1 L278.7 586.8 L279.7 579.6 L277.0 576.1 L273.2 582.5 L267.2 582.7 L265.7 572.5 L262.5 576.1 L260.9 575.7 L263.7 569.2 L257.9 557.7 L253.6 561.2 L252.1 557.7 L248.7 561.1 L247.2 560.0 L248.4 551.2 L245.3 552.5 L236.9 549.9 L228.2 551.2 L226.4 553.0 L226.5 556.5 L229.9 557.7 L230.1 560.1 L231.9 558.0 L233.7 558.7 L233.6 565.0 L225.2 566.9 L222.9 572.5 L213.2 572.9 L210.7 569.2 L213.2 566.2 L212.5 561.3 L214.8 560.1 L215.7 555.3 L213.8 553.4 L215.2 550.8 L212.4 549.4 L211.9 544.9 L210.7 546.3 L210.0 545.3 L207.7 537.8 L208.7 527.4 L207.4 523.5 L204.4 523.1 L207.2 517.8 L213.2 515.5 L216.1 517.0 L215.7 518.4 L220.9 513.6 L227.5 514.1 L232.6 519.0 L239.1 517.3 L240.6 511.2 L238.6 509.9 L239.2 504.0 L245.1 505.2 L249.2 504.1 L250.0 499.9 L254.9 496.7 L254.6 492.4 L256.9 485.4 L262.2 487.0 L270.1 483.0 L279.6 469.9 L279.9 471.4 L284.3 471.4 L286.5 475.1 L292.8 477.5 L297.6 487.1 L300.8 486.9 L304.1 491.7 L307.5 491.1 L310.1 494.6 L311.2 504.5 L318.5 507.0 L319.7 502.7 L326.7 502.9 L326.4 500.4 L318.2 495.0 L318.6 491.3 L321.0 491.3 L323.0 488.3 L333.1 488.2 L336.0 492.1 L336.7 490.6 L340.1 492.3 L344.2 490.5 L347.1 494.2 L346.2 497.2 L349.4 500.3 L350.4 498.8 L353.5 499.9 L355.2 491.2 L353.1 479.3 L359.5 474.5 L364.8 475.0 L364.4 482.4 L368.0 484.0 L368.7 487.2 L371.2 489.0 L388.2 485.4 L391.1 487.8 L397.8 485.1 L401.0 488.4 L401.6 492.2 L408.9 495.8 Z"><title>BY</title></path>
 <path data-uf="BE" d="M498.7 250.6 L500.6 256.2 L504.9 261.1 L510.1 263.6 L508.7 269.1 L511.2 268.8 L516.8 272.9 L513.5 281.4 L509.9 284.2 L508.7 279.8 L499.4 278.3 L497.7 276.4 L495.5 277.4 L495.5 280.1 L486.9 276.6 L484.2 277.6 L481.7 276.4 L477.9 278.5 L473.8 276.8 L475.2 270.4 L477.9 267.6 L477.7 257.5 L481.9 258.6 L482.1 254.6 L486.6 251.3 L488.0 254.2 L491.5 254.8 L498.7 250.6 Z"><title>BE</title></path>
@@ -1135,7 +1015,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>Todos os estados</h2>
     <p class="sub">Velocidade e latência médias por estado. O mínimo para um estado ser considerado confiável é 10 testes.</p>
     <div class="tw">
-      <table id="de-tabRegioes">
+      <table class="tabela-regioes" id="de-tabRegioes">
         <thead><tr><th>Estado</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="de-tbRegioes"></tbody>
       </table>
@@ -1145,7 +1025,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
 </div>
 
-<div id="mapaCN" hidden>
+<div class="mapa-pais" id="mapaCN" hidden>
   <div class="steps" id="cnSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -1156,7 +1036,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em uma divisão para ver o detalhe. A cor mostra a métrica selecionada; divisões sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="cn-stats"></div>
     <div id="cn-aviso"></div>
-    <svg class="cnmap" viewBox="0 0 600.0 428.5" role="img" aria-label="Mapa da China por divisão provincial">
+    <svg class="mapa-regioes cnmap" viewBox="0 0 600.0 428.5" role="img" aria-label="Mapa da China por divisão provincial">
 <path data-uf="BJ" d="M429.2 161.1 L428.6 163.0 L423.4 164.0 L424.5 168.0 L420.1 171.0 L410.6 168.6 L411.6 166.7 L410.2 164.4 L415.3 161.0 L413.2 157.5 L420.5 155.0 L419.3 153.0 L421.9 151.6 L425.3 155.6 L430.4 156.2 L427.5 158.0 L429.2 161.1 Z"><title>BJ</title></path>
 <path data-uf="TJ" d="M435.6 173.7 L432.7 175.0 L431.0 180.9 L428.2 181.7 L422.8 178.5 L424.8 174.8 L423.6 169.1 L427.4 168.7 L427.1 164.8 L429.2 161.1 L433.1 163.5 L433.3 164.7 L430.6 164.3 L430.9 167.3 L431.8 169.3 L434.6 169.6 L435.6 173.7 Z"><title>TJ</title></path>
 <path data-uf="HE" d="M431.0 180.9 L433.9 185.2 L433.1 186.9 L429.7 190.3 L423.5 190.5 L420.0 194.7 L419.3 193.0 L418.1 196.2 L415.6 196.6 L408.8 206.9 L410.5 209.9 L409.5 211.7 L401.7 211.0 L391.7 206.8 L390.8 203.9 L394.0 202.2 L393.8 199.2 L397.3 192.5 L394.2 186.6 L391.7 185.4 L391.7 182.0 L394.5 178.6 L394.8 175.5 L398.9 175.4 L401.6 169.9 L400.1 166.0 L395.5 163.9 L401.3 160.2 L399.1 159.8 L394.5 151.0 L401.5 138.6 L404.5 138.2 L404.9 144.7 L408.4 145.0 L414.7 140.8 L416.4 142.5 L419.6 139.9 L423.7 140.2 L424.6 135.3 L433.5 132.7 L436.7 139.7 L438.2 139.3 L438.5 142.6 L437.0 143.1 L439.0 148.2 L447.6 148.3 L443.8 154.2 L448.2 157.8 L450.8 157.7 L453.6 164.4 L448.9 167.3 L447.3 169.5 L448.0 171.7 L444.4 174.8 L444.1 173.8 L438.7 176.0 L435.6 173.7 L434.6 169.6 L431.8 169.3 L430.9 167.3 L430.6 164.3 L433.3 164.7 L433.1 163.5 L427.5 158.2 L430.4 156.2 L425.3 155.6 L422.2 151.6 L419.3 153.0 L420.5 155.0 L413.2 157.5 L415.3 161.0 L410.2 164.4 L411.6 166.7 L410.7 168.7 L413.5 170.2 L417.8 169.4 L419.9 171.0 L423.6 169.1 L424.8 174.8 L422.7 176.4 L423.0 178.7 L428.2 181.7 L431.0 180.9 Z M428.0 163.1 L427.3 168.8 L424.5 168.0 L423.4 164.0 L428.0 163.1 Z"><title>HE</title></path>
@@ -1233,7 +1113,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>Todas as divisões</h2>
     <p class="sub">Velocidade e latência médias por divisão provincial. O mínimo para uma divisão ser considerada confiável é 10 testes.</p>
     <div class="tw">
-      <table id="cn-tabRegioes">
+      <table class="tabela-regioes" id="cn-tabRegioes">
         <thead><tr><th>Divisão</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="cn-tbRegioes"></tbody>
       </table>
@@ -1242,13 +1122,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div id="cn-tabState"></div>
   </section>
 <section class="panel" aria-live="polite">
-    <h2>Grandes regiões da China</h2>
-    <p class="sub">Download médio por grande região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por divisão está na seção acima.</p>
+    <h2>Regiões da China</h2>
+    <p class="sub">Download médio por região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por divisão está na seção acima.</p>
     <div class="grid" id="cn-regioes"></div>
   </section>
 </div>
 
-<div id="mapaIT" hidden>
+<div class="mapa-pais" id="mapaIT" hidden>
   <div class="steps" id="itSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -1259,7 +1139,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em uma região para ver o detalhe. A cor mostra a métrica selecionada; regiões sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="it-stats"></div>
     <div id="it-aviso"></div>
-    <svg class="itmap" viewBox="0 0 600.0 777.1" role="img" aria-label="Mapa da Itália por região">
+    <svg class="mapa-regioes itmap" viewBox="0 0 600.0 777.1" role="img" aria-label="Mapa da Itália por região">
 <path data-uf="PIE" d="M62.8 76.8 L65.2 73.9 L69.7 72.8 L71.6 66.6 L75.9 64.2 L76.9 59.6 L74.3 55.2 L80.1 52.0 L87.7 43.0 L92.6 43.6 L92.4 57.0 L100.7 64.5 L104.5 66.3 L107.1 65.5 L106.9 71.6 L100.1 78.4 L100.5 84.4 L95.5 83.9 L93.6 81.5 L89.5 83.3 L88.0 88.0 L86.3 88.2 L86.6 82.5 L80.9 76.4 L68.2 79.3 L63.1 78.1 L62.8 76.8 Z M54.6 200.7 L52.3 197.1 L53.0 195.0 L37.2 198.5 L22.3 190.7 L19.1 190.6 L13.5 182.4 L13.8 179.0 L15.9 177.5 L11.7 171.0 L17.3 164.8 L18.0 161.0 L22.8 160.9 L22.0 159.0 L36.4 154.1 L38.0 156.2 L44.9 155.6 L50.5 150.9 L56.0 152.3 L60.3 150.2 L65.8 151.3 L68.4 149.5 L70.6 152.5 L76.9 152.4 L75.0 156.1 L78.1 159.0 L80.0 156.6 L83.8 158.9 L80.3 164.4 L82.9 170.9 L80.2 175.0 L80.7 178.5 L73.8 186.1 L73.8 195.1 L70.2 196.0 L70.1 199.1 L58.2 197.1 L57.2 200.1 L54.6 200.7 Z M22.0 159.0 L20.0 150.9 L16.6 149.0 L12.3 149.2 L7.2 145.9 L6.1 138.9 L2.5 137.4 L0.0 132.8 L6.7 129.2 L12.2 131.0 L17.9 125.7 L23.1 125.1 L25.5 122.4 L24.7 118.0 L28.0 113.0 L23.8 108.5 L26.6 105.6 L31.3 107.3 L47.1 100.3 L56.8 102.1 L64.3 99.4 L64.4 104.0 L72.1 110.4 L71.6 116.1 L68.1 117.8 L69.8 122.1 L72.9 127.3 L78.0 128.4 L74.1 133.2 L71.8 130.9 L65.0 133.7 L67.5 137.2 L64.7 145.8 L67.5 150.0 L65.8 151.3 L59.7 150.3 L56.0 152.3 L50.5 150.9 L44.9 155.6 L38.0 156.2 L36.4 154.1 L22.0 159.0 Z M71.6 152.8 L64.9 146.5 L67.5 137.2 L65.0 133.7 L71.8 130.9 L74.1 133.2 L75.5 131.1 L76.9 131.5 L75.9 133.1 L77.5 136.4 L81.6 138.8 L82.3 136.0 L85.6 134.9 L87.4 136.8 L89.9 141.8 L89.1 148.9 L94.9 152.9 L95.5 155.3 L91.6 157.6 L90.9 160.4 L87.8 160.5 L86.3 166.8 L88.5 168.1 L85.2 169.2 L83.7 171.8 L80.3 165.6 L83.8 158.9 L80.0 156.6 L78.1 159.0 L75.5 156.6 L76.9 152.4 L71.6 152.8 Z M70.9 116.9 L70.9 112.8 L76.9 114.2 L83.6 106.0 L84.9 96.5 L76.9 89.0 L74.3 91.4 L66.1 90.8 L64.1 88.6 L62.7 78.4 L69.1 79.2 L80.9 76.4 L86.6 82.5 L86.3 88.2 L88.0 88.0 L89.7 91.2 L89.0 92.9 L86.0 93.0 L89.8 98.1 L91.0 112.1 L95.2 114.7 L94.1 117.9 L96.2 118.7 L98.4 128.7 L95.4 126.5 L90.7 126.0 L87.2 128.3 L79.0 129.1 L72.9 127.3 L68.1 117.8 L70.9 116.9 Z M89.0 92.9 L88.0 88.0 L89.5 83.3 L93.6 81.5 L95.5 83.9 L100.5 84.4 L99.0 86.8 L104.5 94.7 L103.8 97.1 L106.5 104.7 L112.3 112.4 L107.4 114.6 L108.5 115.8 L105.8 119.3 L99.2 115.2 L96.2 118.7 L94.1 117.9 L95.3 115.2 L91.0 112.1 L90.1 99.1 L86.0 93.0 L89.0 92.9 Z M90.7 126.0 L95.4 126.5 L98.4 128.7 L104.1 138.1 L114.7 136.2 L114.8 139.7 L118.9 141.3 L123.7 150.7 L128.8 153.0 L131.1 158.5 L130.4 167.0 L126.8 167.4 L117.9 160.9 L114.5 164.1 L115.9 168.9 L111.9 169.3 L109.3 173.2 L106.9 168.0 L102.2 167.3 L98.8 172.2 L91.0 172.2 L88.2 174.6 L83.8 171.9 L85.2 169.2 L88.5 168.1 L86.3 166.8 L87.8 160.5 L90.9 160.4 L95.4 153.5 L89.5 149.7 L88.6 145.7 L89.9 141.8 L85.6 134.9 L82.3 136.0 L81.6 138.8 L77.5 136.4 L76.0 132.6 L78.0 128.4 L87.2 128.3 L90.7 126.0 Z M76.9 89.0 L84.5 95.4 L83.6 99.9 L84.9 102.5 L76.0 114.4 L71.7 112.7 L71.7 109.6 L64.4 104.0 L64.3 99.4 L66.3 96.2 L66.1 90.8 L74.3 91.4 L76.9 89.0 Z"><title>PIE</title></path>
 <path data-uf="VDA" d="M21.1 77.7 L24.5 80.7 L27.7 81.0 L39.8 78.4 L47.3 73.8 L52.4 75.0 L55.6 77.7 L61.9 78.5 L62.8 76.8 L64.1 88.6 L66.1 90.3 L66.0 97.1 L57.7 101.9 L47.1 100.3 L31.7 107.2 L27.0 105.5 L23.8 108.5 L19.1 105.5 L18.2 96.8 L10.7 93.0 L9.0 87.6 L10.0 84.4 L17.4 82.3 L21.1 77.7 Z"><title>VDA</title></path>
 <path data-uf="LOM" d="M107.1 65.5 L112.4 68.3 L109.0 73.9 L113.9 75.9 L116.3 80.5 L115.7 87.2 L118.3 91.1 L116.3 94.6 L117.3 96.1 L119.6 94.5 L120.4 96.3 L123.7 95.4 L123.7 100.5 L120.1 100.9 L119.4 98.5 L117.0 98.5 L112.5 101.7 L110.4 99.4 L105.9 102.4 L104.4 94.4 L98.8 86.2 L100.7 84.0 L100.1 78.4 L107.0 71.3 L107.1 65.5 Z M116.1 84.2 L120.8 84.7 L123.7 80.6 L119.7 75.1 L121.5 73.2 L120.6 70.9 L129.9 59.1 L133.4 56.9 L142.9 58.4 L142.1 62.0 L137.8 62.4 L135.6 64.9 L133.8 76.0 L137.3 82.1 L130.0 95.2 L126.3 93.1 L123.7 95.4 L120.4 96.3 L119.6 94.5 L117.3 96.1 L116.0 94.0 L118.3 91.1 L115.7 87.2 L116.1 84.2 Z M132.0 57.2 L134.6 50.5 L133.1 41.8 L137.4 39.1 L140.1 41.5 L142.6 39.3 L143.1 47.6 L147.7 52.7 L154.7 53.2 L157.0 49.2 L159.4 50.0 L167.0 47.9 L169.3 48.9 L173.2 58.0 L177.0 57.2 L179.1 55.1 L175.7 50.1 L178.2 45.7 L172.4 42.8 L172.7 37.0 L175.5 32.2 L180.8 30.7 L186.5 36.0 L193.8 36.1 L195.7 39.4 L202.5 42.3 L203.2 45.2 L202.2 47.6 L196.7 50.2 L193.5 49.4 L187.1 54.1 L185.7 57.9 L180.1 61.1 L179.6 68.9 L176.0 68.9 L176.0 66.6 L165.5 69.7 L152.2 69.3 L147.3 72.0 L146.4 68.5 L141.6 65.7 L142.9 58.4 L132.0 57.2 Z M179.6 68.9 L184.2 71.6 L180.7 72.8 L176.0 77.6 L177.8 81.9 L174.2 87.2 L174.3 93.1 L167.5 95.2 L164.6 99.2 L165.6 111.2 L162.0 109.2 L161.4 111.3 L159.4 110.9 L156.7 107.4 L154.7 110.5 L151.1 108.1 L149.2 109.0 L146.4 105.4 L147.3 99.2 L143.3 89.5 L146.8 87.2 L144.2 82.8 L147.9 76.4 L145.5 72.0 L152.2 69.3 L165.5 69.7 L176.0 66.6 L176.0 68.9 L179.6 68.9 Z M165.6 111.2 L164.6 99.2 L167.5 95.2 L174.3 93.1 L174.2 87.2 L177.8 81.9 L176.0 77.6 L180.7 72.8 L184.2 71.6 L179.6 68.9 L179.2 62.1 L185.7 57.9 L187.1 54.1 L193.5 49.4 L197.7 49.8 L200.2 51.8 L200.8 57.1 L199.1 65.2 L194.2 73.7 L196.3 75.1 L197.6 83.7 L200.5 86.5 L204.6 85.4 L205.7 83.1 L213.6 83.9 L203.5 98.9 L204.4 111.7 L202.1 114.1 L194.7 112.6 L194.4 117.7 L187.7 126.1 L183.8 122.6 L182.2 124.2 L170.4 119.2 L165.5 115.7 L165.6 111.2 Z M165.6 111.2 L165.5 115.7 L171.5 119.9 L182.2 124.2 L183.8 122.6 L187.3 127.5 L195.3 130.0 L195.7 132.4 L192.0 133.9 L191.9 136.9 L198.0 135.1 L194.0 140.9 L199.6 139.8 L194.5 144.0 L196.3 145.1 L193.4 144.0 L191.2 140.3 L188.7 140.8 L180.3 136.6 L174.7 137.2 L171.0 131.4 L166.9 132.5 L167.2 131.0 L160.7 127.8 L156.3 122.0 L151.5 119.1 L150.2 115.6 L147.9 116.9 L144.3 114.3 L146.4 105.4 L149.2 109.0 L151.1 108.1 L154.7 110.5 L156.7 107.4 L159.4 110.9 L161.4 111.3 L162.0 109.2 L165.6 111.2 Z M194.7 133.4 L195.3 130.0 L190.8 129.6 L187.1 126.0 L189.3 125.3 L194.4 117.7 L194.7 112.6 L202.1 114.1 L206.5 111.4 L206.2 118.3 L209.4 120.1 L211.1 119.2 L220.8 126.5 L225.3 133.1 L231.7 132.2 L231.3 135.5 L235.2 135.8 L235.2 137.5 L242.7 143.1 L236.7 142.4 L229.7 144.3 L225.6 142.3 L215.8 145.5 L209.6 143.5 L209.1 141.3 L206.0 140.4 L201.4 144.9 L197.3 145.4 L194.5 144.0 L199.4 139.5 L194.0 140.9 L198.0 135.1 L191.9 136.9 L192.0 133.9 L194.7 133.4 Z M145.7 96.5 L147.4 103.4 L144.6 109.5 L142.8 108.3 L139.1 114.9 L139.8 119.2 L135.7 117.7 L129.3 119.7 L122.9 119.4 L121.4 117.9 L119.9 122.0 L113.9 115.7 L105.9 102.4 L110.4 99.4 L112.5 101.7 L119.4 98.5 L121.0 101.1 L123.7 100.5 L123.4 98.0 L126.2 98.0 L126.4 100.5 L129.5 100.1 L137.1 103.6 L143.9 99.6 L145.7 96.5 Z M147.3 72.0 L145.5 72.0 L147.8 77.0 L144.2 82.8 L146.8 87.2 L143.3 89.5 L145.0 94.7 L142.5 96.1 L141.4 94.7 L136.6 95.1 L133.1 87.9 L137.3 82.1 L133.8 76.0 L136.0 63.8 L142.1 62.0 L141.9 66.5 L146.4 68.5 L147.3 72.0 Z M145.0 94.7 L143.9 99.6 L137.1 103.6 L129.5 100.1 L126.4 100.5 L126.2 98.0 L123.4 98.0 L124.0 93.9 L127.2 93.3 L130.0 95.2 L133.2 90.0 L135.0 90.5 L136.6 95.1 L141.4 94.7 L142.5 96.1 L145.0 94.7 Z M144.6 109.5 L144.3 114.3 L147.9 116.9 L150.2 115.6 L151.5 119.1 L156.3 122.0 L161.7 128.6 L164.9 129.5 L165.8 133.6 L162.5 133.3 L162.2 135.1 L158.9 132.1 L158.6 134.3 L155.0 134.7 L152.8 133.5 L153.0 131.3 L149.6 132.1 L147.5 128.7 L136.4 123.2 L137.8 118.8 L139.8 119.2 L138.9 115.6 L141.9 109.4 L143.5 108.2 L144.6 109.5 Z M112.3 112.4 L119.9 122.0 L121.4 117.9 L122.9 119.4 L129.3 119.7 L131.8 117.8 L136.3 117.8 L137.8 118.8 L136.4 123.2 L147.8 129.1 L148.0 134.0 L142.1 133.0 L136.2 144.8 L136.1 147.0 L138.8 149.7 L136.1 155.9 L136.3 160.1 L133.4 158.8 L132.9 161.0 L130.9 161.0 L128.6 152.7 L123.7 150.7 L118.9 141.3 L114.8 139.7 L114.7 136.2 L104.1 138.1 L99.2 130.6 L95.5 120.2 L97.7 115.6 L101.9 115.8 L105.8 119.3 L108.5 115.8 L107.4 114.6 L112.3 112.4 Z"><title>LOM</title></path>
@@ -1314,7 +1194,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>Todas as regiões</h2>
     <p class="sub">Velocidade e latência médias por região. O mínimo para uma região ser considerada confiável é 10 testes.</p>
     <div class="tw">
-      <table id="it-tabRegioes">
+      <table class="tabela-regioes" id="it-tabRegioes">
         <thead><tr><th>Região</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="it-tbRegioes"></tbody>
       </table>
@@ -1323,13 +1203,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div id="it-tabState"></div>
   </section>
 <section class="panel" aria-live="polite">
-    <h2>Grandes regiões da Itália</h2>
-    <p class="sub">Download médio por grande região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por região está na seção acima.</p>
+    <h2>Regiões da Itália</h2>
+    <p class="sub">Download médio por região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por região está na seção acima.</p>
     <div class="grid" id="it-regioes"></div>
   </section>
 </div>
 
-<div id="mapaIN" hidden>
+<div class="mapa-pais" id="mapaIN" hidden>
   <div class="steps" id="inSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -1340,7 +1220,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em um estado ou território para ver o detalhe. A cor mostra a métrica selecionada; estados e territórios sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="in-stats"></div>
     <div id="in-aviso"></div>
-    <svg class="inmap" viewBox="0 0 600.0 632.9" role="img" aria-label="Mapa da Índia por estado e território">
+    <svg class="mapa-regioes inmap" viewBox="0 0 600.0 632.9" role="img" aria-label="Mapa da Índia por estado e território">
 <path data-uf="AN" d="M529.3 626.7 L527.6 632.9 L523.8 624.6 L527.1 622.0 L529.3 626.7 Z M525.4 619.2 L523.1 621.6 L524.7 617.5 L525.4 619.2 Z M519.2 606.3 L519.8 608.1 L516.7 606.4 L518.0 604.9 L519.2 606.3 Z M521.3 604.5 L520.4 605.4 L519.6 601.9 L520.8 600.3 L521.3 604.5 Z M506.5 578.2 L507.0 580.1 L504.9 580.4 L505.3 577.5 L506.5 578.2 Z M501.9 544.3 L500.9 549.7 L497.8 549.6 L498.7 542.5 L500.7 541.5 L501.9 544.3 Z M503.8 530.1 L502.1 530.9 L502.9 528.0 L503.8 530.1 Z M511.3 518.1 L511.4 519.5 L509.5 517.6 L510.0 516.4 L511.3 518.1 Z M511.5 489.0 L511.2 493.8 L509.1 493.7 L507.9 497.0 L509.7 498.2 L510.2 505.8 L509.1 508.0 L507.3 507.7 L508.7 509.8 L505.4 515.5 L505.0 519.9 L505.5 518.5 L506.3 519.4 L503.9 524.9 L505.5 524.6 L504.6 528.3 L500.7 520.4 L501.6 518.7 L502.6 520.2 L503.9 512.4 L506.2 512.6 L504.7 504.0 L507.3 487.6 L509.4 483.2 L511.3 482.6 L512.0 486.5 L510.0 487.6 L511.5 489.0 Z"><title>AN</title></path>
 <path data-uf="AP" d="M249.2 483.9 L246.4 479.2 L246.3 481.6 L245.4 479.9 L244.6 482.1 L248.8 484.9 L245.6 485.1 L244.2 483.4 L242.6 487.1 L238.5 488.7 L238.9 490.3 L232.2 487.9 L231.6 490.4 L226.3 494.2 L217.3 493.9 L211.6 503.0 L208.5 502.4 L207.4 498.4 L209.8 497.0 L212.0 498.1 L210.9 496.6 L214.1 489.2 L210.2 488.1 L210.0 482.2 L203.8 480.7 L204.0 476.3 L200.8 476.9 L201.1 474.0 L198.1 474.5 L195.6 478.5 L191.1 479.8 L189.9 476.6 L184.8 475.2 L184.5 478.3 L181.1 478.3 L182.1 475.1 L179.3 469.6 L181.2 469.4 L184.2 473.1 L187.8 473.0 L189.8 475.6 L188.6 470.5 L191.5 469.0 L189.7 465.8 L189.6 467.9 L184.6 465.6 L183.4 468.1 L180.0 467.5 L179.0 464.8 L180.4 462.9 L178.3 462.6 L176.5 459.7 L178.2 452.9 L176.1 451.5 L177.0 449.1 L182.6 451.1 L184.6 448.1 L181.2 440.0 L183.6 436.5 L182.6 431.9 L186.5 429.7 L200.3 431.0 L204.5 432.9 L207.4 428.3 L212.7 427.1 L218.6 428.4 L223.4 423.7 L227.3 424.0 L228.4 416.6 L238.8 413.2 L242.6 415.3 L245.0 411.0 L243.7 409.3 L246.6 406.6 L248.7 406.6 L251.5 410.7 L255.7 411.7 L255.5 408.6 L251.4 407.7 L251.6 405.4 L253.1 406.4 L255.6 404.1 L261.0 406.0 L262.6 402.9 L272.4 399.0 L275.8 391.6 L279.9 388.8 L279.6 387.1 L285.4 384.2 L289.5 385.3 L291.3 384.2 L290.9 380.6 L293.5 373.7 L297.7 380.1 L300.9 375.7 L303.1 377.3 L305.9 376.5 L305.7 371.0 L307.7 368.4 L313.1 366.3 L311.2 363.3 L314.3 363.8 L314.6 361.5 L315.7 362.9 L317.7 360.3 L320.2 364.7 L321.5 363.1 L323.5 367.3 L328.9 367.8 L332.5 367.2 L335.3 362.4 L341.3 359.7 L339.6 364.3 L327.9 378.6 L314.4 386.8 L312.1 391.4 L310.1 391.4 L311.2 392.5 L310.0 394.1 L292.1 404.7 L289.7 408.7 L291.0 410.5 L292.1 409.2 L290.9 416.4 L279.7 422.1 L272.5 420.7 L269.3 421.8 L264.3 434.1 L262.2 432.4 L261.9 428.5 L260.0 435.4 L259.4 431.7 L257.2 431.2 L249.2 435.8 L244.6 449.1 L247.5 460.8 L247.1 465.6 L244.4 468.6 L246.3 468.1 L249.2 483.9 Z"><title>AP</title></path>
 <path data-uf="AR" d="M578.1 143.2 L581.4 143.1 L584.3 149.4 L582.3 149.9 L578.2 155.7 L586.7 155.4 L591.9 157.7 L594.2 156.7 L599.2 160.2 L599.4 167.3 L597.1 167.2 L589.7 173.8 L594.7 185.2 L589.8 183.2 L586.5 179.1 L575.0 181.3 L556.6 194.7 L555.3 186.1 L562.5 181.0 L570.0 180.9 L572.2 178.9 L571.6 177.1 L569.7 178.2 L567.4 171.2 L571.3 165.1 L557.8 167.3 L541.8 173.7 L535.9 172.7 L535.9 175.4 L527.8 182.6 L527.4 184.9 L519.9 188.2 L510.8 188.0 L504.2 185.6 L491.5 188.7 L489.6 184.7 L491.7 180.6 L490.4 177.2 L484.3 176.9 L481.6 175.0 L482.4 169.8 L480.9 168.3 L488.9 171.1 L494.8 168.0 L496.1 169.7 L501.7 168.4 L505.0 165.3 L503.0 163.7 L503.8 162.1 L514.7 157.5 L514.2 155.5 L516.9 151.7 L519.6 150.2 L529.5 150.0 L530.8 146.4 L538.1 142.5 L536.9 139.7 L543.3 136.0 L546.9 139.3 L559.0 142.2 L561.5 141.5 L563.1 137.6 L566.2 138.2 L566.8 135.5 L574.9 134.9 L576.9 137.7 L579.5 137.3 L575.6 140.6 L576.0 144.3 L578.1 143.2 Z"><title>AR</title></path>
@@ -1425,9 +1305,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 <section class="panel" aria-live="polite">
     <h2>Todos os estados e territórios</h2>
-    <p class="sub">Velocidade e latência médias por estado e território. O mínimo para ser considerado confiável é 10 testes.</p>
+    <p class="sub">Velocidade e latência médias por estado e território. O mínimo para um estado ou território ser considerado confiável é 10 testes.</p>
     <div class="tw">
-      <table id="in-tabRegioes">
+      <table class="tabela-regioes" id="in-tabRegioes">
         <thead><tr><th>Estado/Território</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="in-tbRegioes"></tbody>
       </table>
@@ -1437,7 +1317,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
 </div>
 
-<div id="mapaAU" hidden>
+<div class="mapa-pais" id="mapaAU" hidden>
   <div class="steps" id="auSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -1448,7 +1328,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em um estado ou território para ver o detalhe. A cor mostra a métrica selecionada; estados e territórios sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="au-stats"></div>
     <div id="au-aviso"></div>
-    <svg class="aumap" viewBox="0 0 600.0 499.1" role="img" aria-label="Mapa da Austrália por estado e território">
+    <svg class="mapa-regioes aumap" viewBox="0 0 600.0 499.1" role="img" aria-label="Mapa da Austrália por estado e território">
 <path data-uf="NSW" d="M527.3 274.3 L528.5 284.8 L525.2 290.8 L520.5 311.8 L521.8 314.6 L519.8 322.7 L514.8 330.8 L514.7 336.6 L508.5 340.3 L510.1 341.3 L505.1 343.2 L500.6 349.1 L500.2 352.4 L497.7 352.5 L499.1 353.7 L498.3 358.5 L495.9 359.4 L497.7 359.8 L492.1 367.2 L493.6 368.0 L491.1 371.9 L492.7 374.9 L490.7 374.1 L484.2 384.3 L483.6 392.9 L480.1 404.1 L482.4 406.6 L481.1 406.9 L481.3 410.2 L457.3 399.7 L458.5 397.2 L454.5 388.3 L449.0 387.5 L447.1 389.3 L444.5 388.8 L445.3 391.4 L444.1 391.7 L442.8 389.5 L436.3 387.9 L432.5 389.0 L423.2 385.8 L416.9 386.3 L416.4 389.7 L413.4 390.2 L405.1 382.2 L398.4 378.9 L395.5 375.3 L395.0 370.6 L388.0 367.7 L384.9 370.4 L382.9 364.1 L378.4 360.9 L371.9 362.4 L364.8 359.5 L364.8 286.7 L468.3 286.7 L475.0 280.6 L485.6 279.9 L495.3 282.8 L499.6 289.2 L502.0 286.0 L507.9 285.2 L507.2 280.0 L514.0 276.0 L522.1 277.3 L527.3 274.3 Z M473.3 378.9 L470.4 375.8 L466.2 378.5 L465.8 383.2 L467.9 386.5 L470.0 386.2 L470.6 380.0 L473.3 378.9 Z"><title>NSW</title></path>
 <path data-uf="VIC" d="M481.3 410.2 L478.0 410.2 L477.5 412.8 L475.1 414.1 L459.7 414.7 L452.6 417.0 L440.8 427.2 L432.7 427.6 L433.5 430.5 L435.9 429.0 L434.9 433.9 L432.1 429.9 L428.7 430.4 L427.3 426.7 L424.5 427.1 L421.6 425.0 L424.0 422.8 L422.8 420.7 L420.1 420.8 L419.7 423.3 L416.0 424.7 L412.5 422.1 L416.5 422.2 L418.3 419.6 L415.9 415.3 L408.6 419.0 L412.9 419.4 L412.2 421.4 L409.0 421.6 L397.7 429.7 L384.3 422.7 L374.7 421.1 L372.0 423.6 L369.9 423.1 L364.4 418.1 L364.4 359.0 L371.9 362.4 L374.5 360.7 L380.8 362.0 L385.0 370.5 L388.0 367.7 L395.0 370.6 L395.5 375.3 L398.4 378.9 L405.1 382.2 L413.4 390.2 L416.4 389.7 L416.9 386.3 L423.2 385.8 L432.5 389.0 L436.3 387.9 L442.8 389.5 L444.1 391.7 L445.3 391.4 L444.5 388.8 L447.1 389.3 L449.0 387.5 L454.5 388.3 L458.5 397.2 L457.3 399.7 L481.3 410.2 Z M422.5 421.8 L420.4 423.1 L420.6 421.6 L422.5 421.8 Z"><title>VIC</title></path>
 <path data-uf="QLD" d="M325.8 105.9 L329.6 108.9 L338.9 111.1 L341.9 117.3 L351.8 122.8 L358.4 121.8 L362.8 119.0 L364.1 112.8 L368.6 105.3 L373.3 84.9 L371.6 76.1 L372.6 70.7 L370.9 67.1 L373.8 58.2 L372.4 54.3 L375.3 49.7 L377.0 53.2 L377.9 50.4 L375.5 49.5 L377.4 48.5 L375.1 48.5 L374.5 46.6 L372.5 47.9 L375.6 40.1 L376.7 39.4 L376.7 41.6 L378.2 40.6 L377.1 38.5 L379.7 24.8 L384.9 21.0 L384.3 24.8 L385.5 23.6 L387.4 25.2 L389.1 31.1 L389.0 37.7 L394.0 39.6 L391.8 44.8 L396.4 48.9 L395.4 52.8 L397.8 52.1 L397.7 65.4 L400.9 74.9 L403.0 76.5 L406.4 72.7 L407.7 73.6 L410.1 71.4 L412.6 77.1 L421.2 82.7 L419.9 89.8 L422.8 99.0 L421.9 104.5 L426.8 112.4 L429.2 110.7 L428.2 113.4 L431.7 121.8 L429.9 130.5 L434.1 134.7 L433.3 139.8 L441.5 146.0 L443.0 144.2 L444.5 147.6 L448.2 147.6 L448.2 146.2 L451.6 153.6 L453.4 152.0 L454.8 154.6 L459.3 155.6 L460.9 159.0 L463.0 156.9 L463.7 159.2 L465.9 159.6 L467.9 163.9 L464.8 162.5 L464.3 164.4 L466.5 169.0 L469.4 169.1 L471.7 171.9 L472.5 178.0 L475.0 178.4 L474.4 182.1 L477.3 192.3 L479.3 190.6 L482.3 194.5 L480.7 189.5 L482.4 187.2 L484.2 190.6 L489.6 194.0 L489.1 189.8 L491.5 191.8 L490.4 192.7 L492.4 195.2 L491.3 198.7 L492.3 207.0 L501.8 215.5 L503.7 215.6 L503.0 213.8 L504.8 214.5 L509.3 222.7 L513.8 225.8 L515.1 231.2 L519.6 232.8 L519.2 238.4 L520.9 242.7 L521.5 240.5 L523.3 242.2 L521.6 247.7 L523.4 258.8 L521.2 260.5 L526.5 269.1 L527.3 274.3 L522.1 277.3 L514.0 276.0 L507.2 280.0 L507.9 285.2 L502.0 286.0 L499.6 289.2 L495.3 282.8 L485.6 279.9 L475.0 280.6 L468.3 286.7 L364.8 286.7 L364.8 243.2 L325.8 243.2 L325.8 105.9 Z M525.5 228.5 L521.4 240.2 L520.0 236.7 L521.0 231.5 L523.8 228.6 L522.5 226.0 L524.3 224.2 L525.5 228.5 Z M498.2 209.3 L497.5 210.9 L494.4 206.7 L497.8 206.7 L498.2 209.3 Z M433.9 132.6 L432.6 133.8 L431.0 130.6 L433.7 130.5 L433.9 132.6 Z M348.3 104.5 L340.7 109.0 L342.5 104.9 L348.3 104.5 Z M381.1 20.7 L380.2 22.2 L379.2 21.0 L380.3 19.6 L381.1 20.7 Z"><title>QLD</title></path>
@@ -1477,9 +1357,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 <section class="panel" aria-live="polite">
     <h2>Todos os estados e territórios</h2>
-    <p class="sub">Velocidade e latência médias por estado e território. O mínimo para ser considerado confiável é 10 testes.</p>
+    <p class="sub">Velocidade e latência médias por estado e território. O mínimo para um estado ou território ser considerado confiável é 10 testes.</p>
     <div class="tw">
-      <table id="au-tabRegioes">
+      <table class="tabela-regioes" id="au-tabRegioes">
         <thead><tr><th>Estado/Território</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="au-tbRegioes"></tbody>
       </table>
@@ -1489,7 +1369,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
 </div>
 
-<div id="mapaKR" hidden>
+<div class="mapa-pais" id="mapaKR" hidden>
   <div class="steps" id="krSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -1500,7 +1380,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em uma divisão para ver o detalhe. A cor mostra a métrica selecionada; divisões sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="kr-stats"></div>
     <div id="kr-aviso"></div>
-    <svg class="krmap" viewBox="0 0 600.0 637.4" role="img" aria-label="Mapa da Coreia do Sul por divisão">
+    <svg class="mapa-regioes krmap" viewBox="0 0 600.0 637.4" role="img" aria-label="Mapa da Coreia do Sul por divisão">
 <path data-uf="11" d="M232.2 110.6 L235.6 110.8 L237.2 113.6 L238.9 119.9 L238.0 126.1 L244.8 125.3 L245.3 128.7 L242.5 130.3 L243.3 133.3 L238.3 138.5 L232.8 140.5 L231.7 138.0 L219.5 140.3 L216.7 136.7 L212.0 134.7 L211.5 131.3 L207.4 126.0 L208.8 123.0 L214.5 125.0 L218.8 123.0 L219.5 119.1 L223.8 118.7 L229.2 111.2 L232.2 110.6 Z"><title>11</title></path>
 <path data-uf="26" d="M436.2 406.5 L428.7 408.1 L429.0 413.9 L426.9 414.9 L423.4 411.5 L419.4 418.7 L417.0 416.8 L417.3 420.3 L413.3 419.8 L413.7 410.0 L417.3 404.7 L418.3 397.7 L421.5 394.7 L428.0 395.1 L436.2 406.5 Z"><title>26</title></path>
 <path data-uf="27" d="M388.1 307.2 L393.1 312.1 L394.2 324.5 L391.1 325.9 L389.8 331.8 L387.7 333.1 L379.1 331.4 L375.7 335.5 L367.4 326.3 L372.0 323.1 L370.5 321.5 L373.1 317.4 L372.5 312.0 L377.0 308.3 L388.1 307.2 Z"><title>27</title></path>
@@ -1549,7 +1429,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>Todas as divisões</h2>
     <p class="sub">Velocidade e latência médias por divisão. O mínimo para uma divisão ser considerada confiável é 10 testes.</p>
     <div class="tw">
-      <table id="kr-tabRegioes">
+      <table class="tabela-regioes" id="kr-tabRegioes">
         <thead><tr><th>Divisão</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="kr-tbRegioes"></tbody>
       </table>
@@ -1559,7 +1439,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
 </div>
 
-<div id="mapaID" hidden>
+<div class="mapa-pais" id="mapaID" hidden>
   <div class="steps" id="idSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -1570,7 +1450,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em uma província para ver o detalhe. A cor mostra a métrica selecionada; províncias sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="id-stats"></div>
     <div id="id-aviso"></div>
-    <svg class="idmap" viewBox="0 0 600.0 219.9" role="img" aria-label="Mapa da Indonésia por província">
+    <svg class="mapa-regioes idmap" viewBox="0 0 600.0 219.9" role="img" aria-label="Mapa da Indonésia por província">
 <path data-uf="AC" d="M40.3 48.6 L35.7 47.4 L33.8 39.8 L31.2 38.8 L24.4 29.1 L19.1 27.8 L7.2 16.6 L2.4 8.1 L2.6 4.4 L7.8 3.7 L18.2 9.1 L25.6 8.3 L28.9 10.0 L32.4 8.6 L37.8 13.3 L39.0 17.8 L42.7 20.2 L39.9 21.7 L36.1 28.4 L38.9 33.7 L37.2 34.7 L37.8 39.0 L39.7 40.5 L40.3 48.6 Z M19.1 45.7 L17.3 46.4 L10.2 42.5 L9.0 40.2 L11.7 39.2 L19.1 45.7 Z"><title>AC</title></path>
 <path data-uf="SU" d="M54.0 73.9 L48.3 56.8 L49.7 55.2 L40.3 48.6 L39.7 40.5 L37.8 39.0 L37.2 34.7 L38.9 33.7 L36.1 28.4 L41.3 21.1 L42.5 21.2 L41.3 23.5 L42.4 22.6 L61.8 35.7 L64.8 38.7 L65.2 43.2 L65.8 41.6 L66.7 44.2 L67.8 41.8 L69.2 43.7 L68.9 52.1 L70.9 56.1 L66.0 59.2 L68.0 62.1 L67.4 67.3 L61.3 65.6 L63.9 70.6 L59.4 69.9 L54.0 73.9 Z M45.5 83.2 L45.5 84.6 L42.6 84.1 L44.6 80.4 L45.5 83.2 Z M45.3 79.3 L46.1 82.2 L42.9 77.3 L45.3 79.3 Z M38.1 64.2 L37.4 69.1 L35.1 69.7 L26.8 58.7 L31.4 57.4 L38.1 64.2 Z"><title>SU</title></path>
 <path data-uf="SB" d="M78.5 109.6 L69.0 87.9 L60.3 76.2 L54.0 73.9 L59.4 69.9 L63.9 70.6 L61.3 65.6 L67.4 67.3 L68.6 71.3 L75.4 73.9 L76.3 81.4 L89.1 92.2 L84.4 99.5 L79.6 99.5 L82.5 107.2 L78.5 109.6 Z M70.3 118.8 L67.6 116.0 L68.1 113.4 L71.2 116.6 L70.3 118.8 Z M67.8 112.4 L65.3 114.3 L64.8 109.8 L67.8 112.4 Z M62.8 107.2 L59.9 106.8 L59.4 103.8 L62.8 107.2 Z M55.6 98.6 L53.6 100.8 L50.5 99.2 L46.7 92.9 L47.6 89.8 L50.7 89.2 L55.6 98.6 Z"><title>SB</title></path>
@@ -1651,7 +1531,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>Todas as províncias</h2>
     <p class="sub">Velocidade e latência médias por província. O mínimo para uma província ser considerada confiável é 10 testes.</p>
     <div class="tw">
-      <table id="id-tabRegioes">
+      <table class="tabela-regioes" id="id-tabRegioes">
         <thead><tr><th>Província</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="id-tbRegioes"></tbody>
       </table>
@@ -1660,13 +1540,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div id="id-tabState"></div>
   </section>
 <section class="panel" aria-live="polite">
-    <h2>Grandes regiões da Indonésia</h2>
-    <p class="sub">Download médio por grande região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por província está na seção acima.</p>
+    <h2>Regiões da Indonésia</h2>
+    <p class="sub">Download médio por região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por província está na seção acima.</p>
     <div class="grid" id="id-regioes"></div>
   </section>
 </div>
 
-<div id="mapaMX" hidden>
+<div class="mapa-pais" id="mapaMX" hidden>
   <div class="steps" id="mxSteps" role="group" aria-label="Métrica do mapa">
     <button class="step" data-m="d" aria-pressed="true">Download</button>
     <button class="step" data-m="p" aria-pressed="false">Latência</button>
@@ -1677,7 +1557,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <p class="sub">Toque em um estado para ver o detalhe. A cor mostra a métrica selecionada; estados sem dados ou com poucos testes ficam em cinza.</p>
     <div class="grid" id="mx-stats"></div>
     <div id="mx-aviso"></div>
-    <svg class="mxmap" viewBox="0 0 600.0 375.7" role="img" aria-label="Mapa do México por estado">
+    <svg class="mapa-regioes mxmap" viewBox="0 0 600.0 375.7" role="img" aria-label="Mapa do México por estado">
 <path data-uf="AGU" d="M313.1 221.2 L305.2 228.4 L295.7 226.7 L293.9 224.6 L297.7 215.5 L300.8 215.2 L304.6 211.9 L310.2 215.9 L310.5 219.0 L313.1 221.2 Z"><title>AGU</title></path>
 <path data-uf="BCN" d="M69.1 0.0 L63.1 8.7 L65.1 14.6 L65.1 16.6 L63.2 15.4 L68.0 21.9 L65.9 32.1 L69.3 37.1 L70.3 52.3 L75.3 60.6 L78.8 61.4 L89.7 70.9 L91.8 79.0 L94.4 78.0 L95.0 80.9 L98.0 81.1 L99.8 87.0 L104.6 88.3 L106.2 97.5 L81.6 97.5 L80.4 92.2 L82.0 88.0 L79.5 83.9 L77.6 83.8 L64.4 69.0 L60.3 67.9 L50.6 61.2 L50.6 58.2 L48.5 56.8 L48.0 48.9 L45.3 47.8 L45.1 45.8 L44.8 48.7 L43.9 46.2 L43.8 39.5 L38.5 36.3 L38.4 30.9 L32.1 24.0 L32.6 21.8 L30.7 19.9 L32.7 20.2 L33.3 18.0 L28.5 14.5 L23.7 5.3 L23.6 3.7 L69.1 0.0 Z M60.1 90.4 L60.9 94.6 L59.5 96.9 L57.0 95.8 L60.1 90.4 Z M99.1 75.4 L99.4 77.1 L92.3 70.9 L90.9 65.6 L94.2 67.3 L94.7 70.4 L98.5 71.1 L99.1 75.4 Z M2.2 74.9 L1.5 79.5 L0.0 74.4 L1.8 72.9 L2.2 74.9 Z"><title>BCN</title></path>
 <path data-uf="BCS" d="M161.7 175.5 L162.3 177.4 L160.9 177.0 L159.8 172.4 L161.7 175.5 Z M125.3 170.9 L126.2 174.0 L120.5 169.5 L125.3 170.9 Z M152.4 169.5 L152.0 171.9 L150.7 168.4 L152.4 169.5 Z M145.1 157.5 L148.6 162.0 L146.4 161.3 L145.1 157.5 Z M118.7 167.4 L117.3 164.4 L114.9 163.8 L118.3 154.0 L116.6 162.7 L118.7 167.4 Z M138.1 138.9 L135.7 142.9 L136.3 137.9 L138.5 137.3 L138.1 138.9 Z M81.4 97.5 L106.3 97.5 L107.5 102.8 L113.9 106.8 L117.5 114.7 L121.6 116.2 L120.3 118.6 L124.8 127.0 L126.8 126.8 L124.2 124.0 L124.1 120.3 L129.0 124.4 L128.9 127.3 L131.2 128.1 L133.8 143.4 L137.3 148.5 L139.2 148.8 L141.4 156.5 L145.6 161.9 L144.6 168.7 L147.0 174.9 L152.4 176.6 L150.4 176.6 L151.7 177.9 L152.3 173.4 L154.2 173.1 L158.4 176.9 L158.8 179.2 L161.8 178.9 L164.3 187.1 L168.6 189.4 L169.4 194.7 L167.4 198.6 L160.5 203.5 L158.6 203.0 L152.7 189.7 L131.2 173.5 L126.7 168.1 L124.2 169.7 L120.5 162.1 L121.3 164.8 L120.0 162.8 L119.2 164.4 L118.8 159.5 L117.9 162.1 L117.5 160.5 L120.1 149.7 L119.1 144.6 L118.7 149.1 L117.3 139.8 L113.0 133.9 L107.6 132.1 L100.6 126.4 L99.5 122.4 L97.6 123.4 L99.0 118.8 L96.6 123.3 L92.8 122.2 L90.4 124.1 L86.3 119.2 L82.7 118.6 L79.3 115.3 L74.8 114.7 L73.2 109.7 L63.8 103.3 L62.8 100.4 L73.3 102.1 L76.8 100.1 L77.4 102.9 L80.8 105.7 L81.4 103.9 L83.7 104.6 L84.3 103.3 L81.5 101.5 L80.6 103.5 L79.9 98.6 L77.5 99.5 L78.9 97.5 L80.8 99.0 L81.4 97.5 Z"><title>BCS</title></path>
@@ -1756,7 +1636,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h2>Todos os estados</h2>
     <p class="sub">Velocidade e latência médias por estado. O mínimo para um estado ser considerado confiável é 10 testes.</p>
     <div class="tw">
-      <table id="mx-tabRegioes">
+      <table class="tabela-regioes" id="mx-tabRegioes">
         <thead><tr><th>Estado</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
         <tbody id="mx-tbRegioes"></tbody>
       </table>
@@ -1796,13 +1676,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h3>De onde vem a região de cada teste</h3>
     <p>A região de cada teste (só o código — UF no Brasil, por exemplo RS ou SP; estado nos Estados Unidos, por exemplo CA ou TX; província no Japão, por exemplo 13 para Tóquio; região na França, por exemplo IDF; região no Reino Unido, por exemplo UKI para Londres; cantão na Suíça, por exemplo ZH para Zurique; província nos Países Baixos, por exemplo NH para Holanda do Norte; estado na Alemanha, por exemplo BY para Baviera; divisão provincial na China, por exemplo GD para Guangdong; região na Itália, por exemplo LOM para Lombardia; estado ou território na Índia, por exemplo MH para Maharashtra, e na Austrália, por exemplo NSW para Nova Gales do Sul; divisão na Coreia do Sul, por exemplo 11 para Seul; província na Indonésia, por exemplo JB para Java Ocidental; estado no México, por exemplo JAL para Jalisco) é identificada a partir do endereço IP do teste ou do GPS do aparelho, quando o usuário permite a localização. Testes feitos antes de 11 de dezembro de 2026 não têm região registrada e aparecem como “não identificado” — por isso os mapas nascem quase vazios e vão se preenchendo com os testes novos.</p>
     <h3>Quantidade mínima de amostras</h3>
-    <p>Cada estado, província ou região precisa de pelo menos 10 testes no período para ser considerado confiável. Com menos que isso, aparece como “amostra insuficiente”: os valores são mostrados, mas não são usados para destacar o melhor estado, província, região ou cantão nem para colorir o mapa com a cor cheia. Os agrupamentos (regiões do Brasil, dos Estados Unidos e do Japão e países do Reino Unido) seguem o mesmo mínimo de 10 testes.</p>
+    <p>Cada estado, província, cantão, região ou divisão precisa de pelo menos 10 testes no período para ser considerado confiável. Com menos que isso, aparece como “amostra insuficiente”: os valores são mostrados, mas não são usados para destacar o melhor resultado nem para colorir o mapa com a cor cheia. Os agrupamentos regionais seguem o mesmo mínimo de 10 testes.</p>
     <h3>O que as cores significam</h3>
-    <p>No modo download, a cor vai do vermelho (menos de 10 Mbps) ao verde (100 Mbps ou mais), passando por laranja e verde-claro. No modo latência, a cor vai do verde (menos de 20 ms) ao vermelho (100 ms ou mais). Estados, províncias e regiões sem nenhum teste ficam em cinza escuro; com poucos testes, em cinza intermediário.</p>
+    <p>No modo download, a cor vai do vermelho (menos de 10 Mbps) ao verde (100 Mbps ou mais), passando por laranja e verde-claro. No modo latência, a cor vai do verde (menos de 20 ms) ao vermelho (100 ms ou mais). Estados, províncias, cantões, regiões e divisões sem nenhum teste ficam em cinza escuro; com poucos testes, em cinza intermediário.</p>
     <h3>O que não aparece aqui</h3>
-    <p>O mapa mostra só agregados por estado, província e região. Municípios não aparecem no mapa público: a cidade de cada teste fica só no registro privado de pesquisa, visível apenas para o dono do site. Nenhum dado individual é exibido: sem IP, sem coordenadas, sem cidade e sem informações que permitam identificar quem fez cada teste.</p>
+    <p>O mapa mostra só agregados por estado, província, cantão, região e divisão. Municípios não aparecem no mapa público: a cidade de cada teste fica só no registro privado de pesquisa, visível apenas para o dono do site. Nenhum dado individual é exibido: sem IP, sem coordenadas, sem cidade e sem informações que permitam identificar quem fez cada teste.</p>
     <h3>O que estes dados representam</h3>
-    <p>Os resultados representam as medições coletadas por esta plataforma, feitas por quem usou o teste de velocidade do site. Eles não representam necessariamente toda a qualidade da internet de cada estado, província ou região, nem todo o país selecionado.</p>
+    <p>Os resultados representam as medições coletadas por esta plataforma, feitas por quem usou o teste de velocidade do site. Eles não representam necessariamente toda a qualidade da internet de cada estado, província, cantão, região ou divisão, nem todo o país selecionado.</p>
   </details>
 
 
@@ -2110,7 +1990,7 @@ function obsRenderRegioes(fh){
     var tests=[];
     REGIOES[reg].forEach(function(uf){fh.forEach(function(r){if(r.uf===uf)tests.push(r);});});
     var g=aggr(tests);
-    if(!g)return '<div class="regiao"><b>'+reg+'</b><span>Sem dados neste período.</span><span>O estado (UF) só passou a ser registrado em 11 de dezembro de 2026.</span></div>';
+    if(!g)return '<div class="regiao"><b>'+reg+'</b><span>Sem dados neste período.</span><span>O estado só passou a ser registrado em 11 de dezembro de 2026.</span></div>';
     var conf=g.n>=MIN_REGIAO;
     return '<div class="regiao"><b>'+reg+'</b><span class="rv">'+f(g.avgD,"d")+' Mbps</span><span>Download médio · '+g.n.toLocaleString("pt-BR")+' testes · ping '+f(g.avgP,"p")+' ms</span><span>'+(conf?"":"Amostra insuficiente (mínimo de "+MIN_REGIAO+" testes)")+'</span></div>';
   }).join("");
@@ -2121,7 +2001,7 @@ function corLatencia(v){if(v<20)return"#22c55e";if(v<50)return"#84cc16";if(v<100
 function mapaRenderStats(fh){
   if(!fh.length){
     if(histState==="loading"){$("mapa-stats").innerHTML=Array.from({length:3},function(){return '<div class="stat"><span class="sk" style="width:58%;height:12px"></span><b class="sk" style="width:42%;height:22px;margin-top:8px"></b><i class="sk" style="width:48%;height:10px;margin-top:8px"></i></div>'}).join("");return;}
-    $("mapa-stats").innerHTML=stat("Estados com dados","0","","de 27 estados","var(--dl)")+stat("Testes com UF","0","","de 0 no período","var(--dl)")+stat("Última atualização","–","","nenhuma medição","var(--ok)");return;
+    $("mapa-stats").innerHTML=stat("Estados com dados","0","","de 27 estados","var(--dl)")+stat("Testes com estado","0","","de 0 no período","var(--dl)")+stat("Última atualização","–","","nenhuma medição","var(--ok)");return;
   }
   var comUF=fh.filter(function(r){return r.uf});
   var ufs=Object.keys(mapaBYUF).length;
@@ -2129,7 +2009,7 @@ function mapaRenderStats(fh){
   var first=Math.min.apply(null,fh.map(function(r){return r.at}));
   $("mapa-stats").innerHTML=
     stat("Estados com dados",ufs,"","de 27 estados","var(--dl)")+
-    stat("Testes com UF",comUF.length.toLocaleString("pt-BR"),"","de "+fh.length.toLocaleString("pt-BR")+" no período","var(--dl)")+
+    stat("Testes com estado",comUF.length.toLocaleString("pt-BR"),"","de "+fh.length.toLocaleString("pt-BR")+" no período","var(--dl)")+
     stat("Última atualização",dtFmt(last),"","última medição registrada","var(--ok)");
   
 }
@@ -2210,7 +2090,7 @@ function mapaRenderTabela(){
     if((a.g?a.g.n:0)===0&&(b.g?b.g.n:0)===0)return a.nome.localeCompare(b.nome,"pt-BR");
     if((a.g?a.g.n:0)===0)return 1;
     if((b.g?b.g.n:0)===0)return -1;
-    return b.g.avgD-a.g.avgD;
+    return (b.g.avgD-a.g.avgD)||a.nome.localeCompare(b.nome,"pt-BR");
   });
   var comDados=rows.filter(function(r){return r.g&&r.g.n>0});
   var semDados=rows.length-comDados.length;
@@ -2350,7 +2230,7 @@ function usRenderTabela(){
     if((a.g?a.g.n:0)===0&&(b.g?b.g.n:0)===0)return a.nome.localeCompare(b.nome,"pt-BR");
     if((a.g?a.g.n:0)===0)return 1;
     if((b.g?b.g.n:0)===0)return -1;
-    return b.g.avgD-a.g.avgD;
+    return (b.g.avgD-a.g.avgD)||a.nome.localeCompare(b.nome,"pt-BR");
   });
   var comDados=rows.filter(function(r){return r.g&&r.g.n>0});
   var semDados=rows.length-comDados.length;
@@ -2386,7 +2266,7 @@ function usRenderRegioes(fh){
     var tests=[];
     REGIOES_US[reg].forEach(function(uf){fh.forEach(function(r){if(r.us===uf)tests.push(r);});});
     var g=aggr(tests);
-    if(!g)return '<div class="regiao"><b>'+reg+'</b><span>Sem dados neste período.</span><span>O estado americano só passou a ser registrado em 11 de dezembro de 2026.</span></div>';
+    if(!g)return '<div class="regiao"><b>'+reg+'</b><span>Sem dados neste período.</span><span>O estado só passou a ser registrado em 11 de dezembro de 2026.</span></div>';
     var conf=g.n>=MIN_REGIAO;
     return '<div class="regiao"><b>'+reg+'</b><span class="rv">'+f(g.avgD,"d")+' Mbps</span><span>Download médio · '+g.n.toLocaleString("pt-BR")+' testes · ping '+f(g.avgP,"p")+' ms</span><span>'+(conf?"":"Amostra insuficiente (mínimo de "+MIN_REGIAO+" testes)")+'</span></div>';
   }).join("");
@@ -2499,7 +2379,7 @@ function novoRenderTabela(cfg){
     if((a.g?a.g.n:0)===0&&(b.g?b.g.n:0)===0)return a.nome.localeCompare(b.nome,"pt-BR");
     if((a.g?a.g.n:0)===0)return 1;
     if((b.g?b.g.n:0)===0)return -1;
-    return b.g.avgD-a.g.avgD;
+    return (b.g.avgD-a.g.avgD)||a.nome.localeCompare(b.nome,"pt-BR");
   });
   var comDados=rows.filter(function(r){return r.g&&r.g.n>0});
   var semDados=rows.length-comDados.length;
