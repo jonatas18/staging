@@ -21,7 +21,7 @@
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/mapa-mundial/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-UCgad6Dq+a4p9NS9viODAJOW0WYvBQs0QcVqu+98KBc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-ts3zB6c9JNHbup2ya0E/cV0igXLvMiDwDRwUaw8Lk8w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -266,9 +266,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .globo-panel::before{inset:0;width:auto;height:auto;border-radius:inherit;background-image:radial-gradient(circle,rgba(226,237,247,.72) 0 1.15px,transparent 1.95px),radial-gradient(circle,rgba(186,220,255,.58) 0 0.95px,transparent 1.75px),radial-gradient(circle,rgba(255,255,255,.8) 0 1.25px,transparent 2.05px),radial-gradient(circle,rgba(226,237,247,.48) 0 0.85px,transparent 1.65px),radial-gradient(circle,rgba(205,232,255,.66) 0 1.05px,transparent 1.85px),radial-gradient(circle,rgba(255,238,204,.56) 0 0.95px,transparent 1.75px),radial-gradient(circle,rgba(226,237,247,.64) 0 1.05px,transparent 1.85px),radial-gradient(circle,rgba(186,220,255,.44) 0 0.85px,transparent 1.65px),radial-gradient(circle,rgba(255,255,255,.54) 0 0.95px,transparent 1.75px);background-size:181px 157px,223px 191px,157px 139px,239px 211px,193px 173px,263px 227px,149px 167px,281px 241px,317px 271px;background-position:12px 18px,67px 91px,131px 37px,29px 143px,173px 119px,97px 211px,211px 67px,53px 257px,149px 293px;background-repeat:repeat}
 .globo-panel::after{inset:0;width:auto;height:auto;border-radius:inherit;background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1.4px,rgba(255,255,255,.26) 2.7px,transparent 5.5px),radial-gradient(circle,rgba(205,232,255,.95) 0 1.4px,rgba(205,232,255,.26) 2.7px,transparent 5.5px),radial-gradient(circle,rgba(255,242,214,.95) 0 1.4px,rgba(255,242,214,.26) 2.7px,transparent 5.5px),radial-gradient(circle,rgba(224,242,254,.95) 0 1.4px,rgba(224,242,254,.26) 2.7px,transparent 5.5px),radial-gradient(circle,rgba(255,255,255,.95) 0 1.4px,rgba(255,255,255,.26) 2.7px,transparent 5.5px),radial-gradient(circle,rgba(186,220,255,.95) 0 1.4px,rgba(186,220,255,.26) 2.7px,transparent 5.5px);background-size:211px 179px,257px 223px,293px 241px,337px 281px,359px 307px,389px 331px;background-position:41px 63px,151px 29px,83px 171px,211px 113px,27px 239px,263px 197px;background-repeat:repeat}
 .globo-panel>*{position:relative;z-index:1}
-.globo-wrap{position:relative;width:min(100%,560px);aspect-ratio:1;margin:2px auto 0;border-radius:50%;overflow:hidden;background:#0d2136;box-shadow:0 0 13px rgba(56,189,248,.42)}
+.globo-wrap{position:relative;width:min(100%,560px);aspect-ratio:1;margin:2px auto 0;border-radius:50%;overflow:hidden;background:transparent;box-shadow:0 0 13px rgba(56,189,248,.42)}
 .globo-brilho{position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:inset -18px -14px 42px rgba(0,0,0,.42),inset 12px 10px 30px rgba(255,255,255,.05),inset 0 0 0 1.4px rgba(56,189,248,.55)}
-#globoMundial{display:block;width:100%;height:100%;border-radius:50%;background:#0d2136;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
+#globoMundial{display:block;width:100%;height:100%;border-radius:50%;background:transparent;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent}
 #globoMundial:active{cursor:grabbing}
 #globoMundial:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .globo-info{min-height:24px;margin:8px 0 0;text-align:center;color:var(--ink);font-size:.9rem;font-weight:600}
@@ -362,12 +362,22 @@ function mundoOrientacaoInicial(){
   return mundoQuatMultiplicar(mundoQuatEixo(8*rad,0),mundoQuatEixo(0,48*rad));
 }
 function mundoAplicarRotacao(ax,ay){
+  if(globe&&mundoTHREE){
+    /* Trackball: quaternion pequeno nos eixos da tela (dy em X, dx em
+       Y), pré-multiplicado — nunca rotation.x/y direto. */
+    var ang=Math.hypot(ax,ay);
+    if(ang<1e-12)return;
+    var eixo=new mundoTHREE.Vector3(ax/ang,ay/ang,0);
+    var q=new mundoTHREE.Quaternion().setFromAxisAngle(eixo,ang);
+    globe.quaternion.premultiply(q);
+    return;
+  }
   mundoQuat=mundoQuatMultiplicar(mundoQuatEixo(ax,ay),mundoQuat);
   var n=Math.hypot(mundoQuat[0],mundoQuat[1],mundoQuat[2],mundoQuat[3])||1;
   mundoQuat=[mundoQuat[0]/n,mundoQuat[1]/n,mundoQuat[2]/n,mundoQuat[3]/n];
 }
-let mundoCounts={},mundoSel="BR",mundoQuat=mundoOrientacaoInicial(),mundoHits=[],mundoLand=null,mundoCentros=null,mundoGrade=null,mundoLandMovimento=null,mundoFronteiras=null,mundoFronteirasMovimento=null,mundoBolhas=[],mundoMaximo=0;
-let mundoCanvas=null,mundoCtx=null,mundoIniciado=false,mundoArrastando=false,mundoMovido=false;
+let mundoCounts={},mundoSel="BR",mundoQuat=mundoOrientacaoInicial(),mundoHits=[],mundoLand=null,mundoCentros=null,mundoFronteiras=null,mundoBolhas=[],mundoMaximo=0;
+let mundoCanvas=null,mundoIniciado=false,mundoArrastando=false,mundoMovido=false;
 let mundoInicioX=0,mundoInicioY=0,mundoUltimoX=0,mundoUltimoY=0,mundoUltimoMovimento=0,mundoUltimoToque=0;
 /* Velocidade angular do arrasto (rad/ms nos eixos X/Y da tela), para a inércia ao soltar. */
 let mundoVelEixoX=0,mundoVelEixoY=0,mundoInercia=false;
@@ -377,7 +387,6 @@ let mundoZoom=1,mundoZoomAte=0;
 const MUNDO_ZOOM_MIN=1,MUNDO_ZOOM_MAX=3;
 let mundoPonteiros=new Map(),mundoPinca=null;
 function mundoLimitarZoom(z){return Math.max(MUNDO_ZOOM_MIN,Math.min(MUNDO_ZOOM_MAX,z));}
-let mundoScratch=null,mundoClipScratch=null;
 const mundoReduzido=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 function mundoNome(cc){
   if(PAIS_NOME[cc])return PAIS_NOME[cc];
@@ -391,143 +400,28 @@ function mundoUnitario(lon,lat,saida,indice){
 }
 function mundoDecodificar(){
   if(mundoLand)return;
-  var bin=atob(MUNDO_LAND),pos=0;
-  function lerVarint(){var n=0,desloc=0,b;do{b=bin.charCodeAt(pos++);n|=(b&127)<<desloc;desloc+=7;}while(b&128);return n;}
-  function lerDelta(){var n=lerVarint();return (n>>1)^-(n&1);}
-  var total=lerVarint(),maior=0;mundoLand=[];mundoLandMovimento=[];
-  for(var i=0;i<total;i++){
-    var qtd=lerVarint(),x=0,y=0,bruto=[];
-    for(var j=0;j<qtd;j++){x+=lerDelta();y+=lerDelta();bruto.push(x/10-180,y/10-90);}
-    if(qtd<3)continue;
-    /* Vetores unitários e densificação são pré-calculados uma única vez.
-       Durante o giro, cada quadro só aplica a rotação (sem trigonometria
-       nem alocação por ponto), o que evita o piscar no celular. */
-    var unidades=new Float32Array(qtd*3);
-    for(var u=0;u<qtd;u++)mundoUnitario(bruto[u*2],bruto[u*2+1],unidades,u*3);
-    var pontos=[];
-    for(var e=0;e<qtd;e++){
-      var a=e*3,b=((e+1)%qtd)*3;
-      pontos.push(unidades[a],unidades[a+1],unidades[a+2]);
-      var d=Math.max(-1,Math.min(1,unidades[a]*unidades[b]+unidades[a+1]*unidades[b+1]+unidades[a+2]*unidades[b+2]));
-      var ang=Math.acos(d),passos=Math.floor(ang/0.03);
-      if(passos>0&&ang>1e-6){
-        var s=Math.sin(ang);
-        for(var k=1;k<=passos;k++){
-          var t=k/(passos+1),ka=Math.sin((1-t)*ang)/s,kb=Math.sin(t*ang)/s;
-          pontos.push(unidades[a]*ka+unidades[b]*kb,unidades[a+1]*ka+unidades[b+1]*kb,unidades[a+2]*ka+unidades[b+2]*kb);
-        }
-      }
+  function decodificar(dados,minimo){
+    var bin=atob(dados),pos=0,aneis=[];
+    function lerVarint(){var n=0,desloc=0,b;do{b=bin.charCodeAt(pos++);n|=(b&127)<<desloc;desloc+=7;}while(b&128);return n;}
+    function lerDelta(){var n=lerVarint();return (n>>1)^-(n&1);}
+    var total=lerVarint();
+    for(var i=0;i<total;i++){
+      var qtd=lerVarint(),x=0,y=0,bruto=[];
+      for(var j=0;j<qtd;j++){x+=lerDelta();y+=lerDelta();bruto.push(x/10-180,y/10-90);}
+      if(qtd>=minimo)aneis.push(bruto);
     }
-    var pts=new Float32Array(pontos),n=pts.length/3;
-    if(n>maior)maior=n;
-    var cx=0,cy=0,cz=0;
-    for(var p=0;p<pts.length;p+=3){cx+=pts[p];cy+=pts[p+1];cz+=pts[p+2];}
-    var norma=Math.hypot(cx,cy,cz);
-    if(norma<1e-6){cx=pts[0];cy=pts[1];cz=pts[2];norma=1;}
-    cx/=norma;cy/=norma;cz/=norma;
-    var raio=0;
-    for(var q=0;q<pts.length;q+=3){
-      var dot=Math.max(-1,Math.min(1,cx*pts[q]+cy*pts[q+1]+cz*pts[q+2]));
-      var dist=Math.acos(dot);if(dist>raio)raio=dist;
-    }
-    var limite=raio>=Math.PI/2?-2:-Math.sin(raio);
-    mundoLand.push({pts:pts,cx:cx,cy:cy,cz:cz,limite:limite});
-    /* Versão simplificada para o giro: menos pontos para projetar e
-       rasterizar enquanto o dedo está movendo; detalhe completo ao parar. */
-    var simples=[];
-    if(n<16)simples=pts;
-    else{
-      var ultimo=0;simples.push(pts[0],pts[1],pts[2]);
-      for(var si=1;si<n;si++){
-        var dotSimples=pts[si*3]*pts[ultimo*3]+pts[si*3+1]*pts[ultimo*3+1]+pts[si*3+2]*pts[ultimo*3+2];
-        if(dotSimples<0.99995){simples.push(pts[si*3],pts[si*3+1],pts[si*3+2]);ultimo=si;}
-      }
-      if(simples.length<9)simples=pts;
-    }
-    mundoLandMovimento.push({pts:simples instanceof Float32Array?simples:new Float32Array(simples),cx:cx,cy:cy,cz:cz,limite:limite});
+    return aneis;
   }
-  mundoScratch=new Float32Array(maior*3);
-  mundoClipScratch=new Float32Array((maior*4+4096)*5);
+  /* Mesmos dados Natural Earth de antes, em lon/lat: alimentam a
+     textura equirretangular da esfera three.js. */
+  mundoLand=decodificar(MUNDO_LAND,3);
+  mundoFronteiras=decodificar(MUNDO_FRONTEIRAS,2);
   mundoCentros={};
   MUNDO_CENTROS.split(";").forEach(function(par){
     var p=par.split(":"),xy=p[1].split(","),vetor=new Float32Array(3);
     mundoUnitario(+xy[0]/10,+xy[1]/10,vetor,0);
-    mundoCentros[p[0]]={x:vetor[0],y:vetor[1],z:vetor[2]};
+    mundoCentros[p[0]]={x:vetor[0],y:vetor[1],z:vetor[2],lon:+xy[0]/10,lat:+xy[1]/10};
   });
-  mundoGrade=[];
-  var lon,lat,linha,indice;
-  for(lon=-180;lon<180;lon+=45){
-    linha=new Float32Array(17*3);indice=0;
-    for(lat=-80;lat<=80;lat+=10){mundoUnitario(lon,lat,linha,indice*3);indice++;}
-    mundoGrade.push(linha);
-  }
-  for(lat=-60;lat<=60;lat+=30){
-    linha=new Float32Array(37*3);indice=0;
-    for(lon=-180;lon<=180;lon+=10){mundoUnitario(lon,lat,linha,indice*3);indice++;}
-    mundoGrade.push(linha);
-  }
-  mundoDecodificarFronteiras();
-}
-function mundoDecodificarFronteiras(){
-  /* Divisões entre países: só os trechos de fronteira compartilhados por
-     dois países (Natural Earth 1:110m, domínio público); a costa já vem
-     dos contornos dos continentes. Mesmo formato compacto do MUNDO_LAND. */
-  if(mundoFronteiras)return;
-  var bin=atob(MUNDO_FRONTEIRAS),pos=0;
-  function lerVarint(){var n=0,desloc=0,b;do{b=bin.charCodeAt(pos++);n|=(b&127)<<desloc;desloc+=7;}while(b&128);return n;}
-  function lerDelta(){var n=lerVarint();return (n>>1)^-(n&1);}
-  var total=lerVarint();mundoFronteiras=[];mundoFronteirasMovimento=[];
-  for(var i=0;i<total;i++){
-    var qtd=lerVarint(),x=0,y=0,bruto=[];
-    for(var j=0;j<qtd;j++){x+=lerDelta();y+=lerDelta();bruto.push(x/10-180,y/10-90);}
-    if(qtd<2)continue;
-    var unidades=new Float32Array(qtd*3);
-    for(var u=0;u<qtd;u++)mundoUnitario(bruto[u*2],bruto[u*2+1],unidades,u*3);
-    /* Densifica trechos longos ao longo do círculo máximo, como a costa. */
-    var pontos=[];
-    for(var e=0;e<qtd;e++){
-      var a=e*3;
-      pontos.push(unidades[a],unidades[a+1],unidades[a+2]);
-      if(e+1>=qtd)break;
-      var b=(e+1)*3;
-      var d=Math.max(-1,Math.min(1,unidades[a]*unidades[b]+unidades[a+1]*unidades[b+1]+unidades[a+2]*unidades[b+2]));
-      var ang=Math.acos(d),passos=Math.floor(ang/0.04);
-      if(passos>0&&ang>1e-6){
-        var s=Math.sin(ang);
-        for(var k=1;k<=passos;k++){
-          var t=k/(passos+1),ka=Math.sin((1-t)*ang)/s,kb=Math.sin(t*ang)/s;
-          pontos.push(unidades[a]*ka+unidades[b]*kb,unidades[a+1]*ka+unidades[b+1]*kb,unidades[a+2]*ka+unidades[b+2]*kb);
-        }
-      }
-    }
-    var pts=new Float32Array(pontos),n=pts.length/3;
-    var cx=0,cy=0,cz=0;
-    for(var p=0;p<pts.length;p+=3){cx+=pts[p];cy+=pts[p+1];cz+=pts[p+2];}
-    var norma=Math.hypot(cx,cy,cz);
-    if(norma<1e-6){cx=pts[0];cy=pts[1];cz=pts[2];norma=1;}
-    cx/=norma;cy/=norma;cz/=norma;
-    var raio=0;
-    for(var q=0;q<pts.length;q+=3){
-      var dot=Math.max(-1,Math.min(1,cx*pts[q]+cy*pts[q+1]+cz*pts[q+2]));
-      var dist=Math.acos(dot);if(dist>raio)raio=dist;
-    }
-    var limite=raio>=Math.PI/2?-2:-Math.sin(raio);
-    mundoFronteiras.push({pts:pts,cx:cx,cy:cy,cz:cz,limite:limite});
-    /* Versão simplificada para giro/zoom, detalhe completo ao parar. */
-    var simples=[];
-    if(n<16)simples=pts;
-    else{
-      var ultimo=0;simples.push(pts[0],pts[1],pts[2]);
-      for(var si=1;si<n;si++){
-        var dotSimples=pts[si*3]*pts[ultimo*3]+pts[si*3+1]*pts[ultimo*3+1]+pts[si*3+2]*pts[ultimo*3+2];
-        if(dotSimples<0.99995){simples.push(pts[si*3],pts[si*3+1],pts[si*3+2]);ultimo=si;}
-      }
-      if(simples.length<6)simples=pts;
-      else if(simples[simples.length-3]!==pts[pts.length-3]||simples[simples.length-2]!==pts[pts.length-2]||simples[simples.length-1]!==pts[pts.length-1])
-        simples.push(pts[pts.length-3],pts[pts.length-2],pts[pts.length-1]);
-    }
-    mundoFronteirasMovimento.push({pts:simples instanceof Float32Array?simples:new Float32Array(simples),cx:cx,cy:cy,cz:cz,limite:limite});
-  }
 }
 function mundoContagens(){
   var cut=periodDays?Date.now()-periodDays*86400000:0,counts={};
@@ -553,204 +447,374 @@ function mundoInfo(){
   }
   el.innerHTML=mundoTextoTestes(total)+" · "+paises.length.toLocaleString("en-US")+" "+(paises.length===1?"country":"countries")+" <span>"+"in this period · drag to rotate"+"</span>";
 }
-function mundoAdicionarClip(qtd,x,y,z,codigo){
-  var i=qtd*5;
-  mundoClipScratch[i]=x;mundoClipScratch[i+1]=y;mundoClipScratch[i+2]=z;mundoClipScratch[i+3]=codigo;mundoClipScratch[i+4]=NaN;
-  return qtd+1;
+
+/* Motor 3D (three.js/WebGL): a esfera usa uma textura equirretangular
+   gerada uma única vez a partir dos mesmos dados Natural Earth acima.
+   Continentes, fronteiras, bolhas e marcador são filhos do grupo
+   "globe" e giram juntos; a orientação é sempre globe.quaternion. */
+let mundoTHREE=null,mundoRenderer=null,mundoScene=null,mundoCamera=null,globe=null;
+let mundoBolhasGrupo=null,mundoHitMeshes=[],mundoRaycaster=null;
+let mundoMarcador=null,mundoMarcadorAnel=null,mundoLocalizacao=null;
+let mundoIntro=null,mundoInteragiu=false,mundoDestruido=false,mundoCarregandoThree=false;
+function mundoVetorLonLat(lon,lat,raio){
+  var v=new Float32Array(3);mundoUnitario(lon,lat,v,0);
+  return new mundoTHREE.Vector3(v[0]*raio,v[1]*raio,v[2]*raio);
 }
-function mundoAdicionarIntersecao(qtd,ax,ay,az,bx,by,bz,codigo){
-  /* Interseção exata do arco de círculo máximo a->b com o horizonte (z=0):
-     o ponto da corda com z=0, normalizado, cai sobre o limbo. */
-  var t=az/(az-bz),x=ax+(bx-ax)*t,y=ay+(by-ay)*t,n=Math.hypot(x,y)||1;
-  return mundoAdicionarClip(qtd,x/n,y/n,0,codigo);
+function mundoOrientacaoPara(lon,lat){
+  /* Quaternion que traz lon/lat para o centro da vista, com o norte
+     local apontando para cima na tela (mesma vista inicial de antes). */
+  var u=mundoVetorLonLat(lon,lat,1);
+  var polo=new mundoTHREE.Vector3(0,1,0);
+  var leste=new mundoTHREE.Vector3().crossVectors(polo,u);
+  if(leste.lengthSq()<1e-8)leste.set(1,0,0);else leste.normalize();
+  var norte=new mundoTHREE.Vector3().crossVectors(u,leste).normalize();
+  var m=new mundoTHREE.Matrix4().set(
+    leste.x,leste.y,leste.z,0,
+    norte.x,norte.y,norte.z,0,
+    u.x,u.y,u.z,0,
+    0,0,0,1);
+  return new mundoTHREE.Quaternion().setFromRotationMatrix(m);
 }
-function mundoDesenhar(movendo){
-  if(!mundoCanvas||!mundoCtx||!mundoLand)return;
+function mundoCaminhoTextura(ctx,anel,fechar,deslocamento,W,H){
+  var lonAtual=0,lonAnterior=null;
+  for(var i=0;i<anel.length;i+=2){
+    var lon=anel[i],lat=anel[i+1];
+    if(lonAnterior===null)lonAtual=lon;
+    else{
+      var delta=((lon-lonAnterior+540)%360)-180;
+      lonAtual+=delta;
+    }
+    lonAnterior=lon;
+    var x=(lonAtual+deslocamento+180)/360*W,y=(90-lat)/180*H;
+    if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  if(fechar){
+    /* Antártida: o anel cerca o polo sul; fecha pela borda inferior da
+       textura para o polo não virar oceano. */
+    var minLat=90,maxLon=-999,minLon=999;
+    for(var j=1;j<anel.length;j+=2)if(anel[j]<minLat)minLat=anel[j];
+    for(var k=0;k<anel.length;k+=2){if(anel[k]<minLon)minLon=anel[k];if(anel[k]>maxLon)maxLon=anel[k];}
+    if(minLat<-80&&maxLon-minLon>300){
+      ctx.lineTo((180+deslocamento+180)/360*W,H);
+      ctx.lineTo((-180+deslocamento+180)/360*W,H);
+    }
+    ctx.closePath();
+  }
+}
+function mundoTexturaTerra(){
+  var W=2048,H=1024,canvas=document.createElement("canvas");
+  canvas.width=W;canvas.height=H;
+  var ctx=canvas.getContext("2d");
+  ctx.fillStyle="#0d2136";ctx.fillRect(0,0,W,H);
+  /* Grade discreta, como no desenho anterior. */
+  ctx.strokeStyle="#122f45";ctx.lineWidth=1.2;ctx.beginPath();
+  for(var lon=-180;lon<180;lon+=45){var gx=(lon+180)/360*W;ctx.moveTo(gx,(90-80)/180*H);ctx.lineTo(gx,(90+80)/180*H);}
+  for(var lat=-60;lat<=60;lat+=30){var gy=(90-lat)/180*H;ctx.moveTo(0,gy);ctx.lineTo(W,gy);}
+  ctx.stroke();
+  var deslocamentos=[-360,0,360],d,i;
+  /* Continentes preenchidos (mesma cor de antes). As cópias deslocadas
+     tratam anéis que cruzam o antimeridiano (Rússia, Fiji, Antártida). */
+  ctx.fillStyle="#2b3d55";
+  for(d=0;d<deslocamentos.length;d++){
+    ctx.beginPath();
+    for(i=0;i<mundoLand.length;i++)mundoCaminhoTextura(ctx,mundoLand[i],true,deslocamentos[d],W,H);
+    ctx.fill("evenodd");
+  }
+  /* Divisões entre países, discretas, sobre os continentes. */
+  if(mundoFronteiras){
+    ctx.strokeStyle="#46586e";ctx.lineWidth=1.25;ctx.lineJoin="bevel";
+    for(d=0;d<deslocamentos.length;d++){
+      ctx.beginPath();
+      for(i=0;i<mundoFronteiras.length;i++)mundoCaminhoTextura(ctx,mundoFronteiras[i],false,deslocamentos[d],W,H);
+      ctx.stroke();
+    }
+  }
+  /* Costa por cima, como antes. */
+  ctx.strokeStyle="#68829e";ctx.lineWidth=1.35;ctx.lineJoin="bevel";
+  for(d=0;d<deslocamentos.length;d++){
+    ctx.beginPath();
+    for(i=0;i<mundoLand.length;i++)mundoCaminhoTextura(ctx,mundoLand[i],true,deslocamentos[d],W,H);
+    ctx.stroke();
+  }
+  var textura=new mundoTHREE.CanvasTexture(canvas);
+  textura.wrapS=mundoTHREE.RepeatWrapping;
+  textura.wrapT=mundoTHREE.ClampToEdgeWrapping;
+  textura.colorSpace=mundoTHREE.SRGBColorSpace;
+  textura.anisotropy=Math.min(8,mundoRenderer.capabilities.getMaxAnisotropy());
+  return textura;
+}
+function mundoTexturaBolha(bolha,selecionado){
+  var S=160,canvas=document.createElement("canvas");canvas.width=S;canvas.height=S;
+  var ctx=canvas.getContext("2d"),c=S/2;
+  if(selecionado){ctx.beginPath();ctx.arc(c,c,72,0,Math.PI*2);ctx.fillStyle="rgba(45,212,191,.20)";ctx.fill();}
+  ctx.beginPath();ctx.arc(c,c,58,0,Math.PI*2);
+  ctx.fillStyle=selecionado?"#2dd4bf":"rgba(226,232,240,.94)";ctx.fill();
+  ctx.strokeStyle=selecionado?"rgba(255,255,255,.95)":"rgba(15,23,34,.42)";ctx.lineWidth=5;ctx.stroke();
+  ctx.fillStyle=selecionado?"#04211c":"#172334";
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  var fonte=bolha.rotulo.length>3?42:bolha.rotulo.length>2?50:58;
+  ctx.font="700 "+fonte+"px system-ui,-apple-system,Segoe UI,sans-serif";
+  ctx.fillText(bolha.rotulo,c,c+2);
+  var textura=new mundoTHREE.CanvasTexture(canvas);
+  textura.colorSpace=mundoTHREE.SRGBColorSpace;
+  return textura;
+}
+function mundoDescartarObjeto(obj){
+  obj.traverse(function(o){
+    if(o.geometry)o.geometry.dispose();
+    if(o.material){
+      var materiais=Array.isArray(o.material)?o.material:[o.material];
+      materiais.forEach(function(m){
+        if(m.map)m.map.dispose();
+        if(m.uniforms&&m.uniforms.mapa&&m.uniforms.mapa.value)m.uniforms.mapa.value.dispose();
+        m.dispose();
+      });
+    }
+  });
+}
+function mundoAtualizarBolhas3D(){
+  if(!globe||!mundoBolhasGrupo)return;
+  while(mundoBolhasGrupo.children.length){
+    var filho=mundoBolhasGrupo.children[0];
+    mundoBolhasGrupo.remove(filho);mundoDescartarObjeto(filho);
+  }
+  mundoHitMeshes=[];
+  var geoHit=new mundoTHREE.SphereGeometry(1,12,8);
+  mundoBolhas.forEach(function(bolha){
+    var centro=bolha.centro;
+    var pos=new mundoTHREE.Vector3(centro.x,centro.y,centro.z).multiplyScalar(1.012);
+    var selecionado=bolha.cc===mundoSel;
+    var sprite=new mundoTHREE.Sprite(new mundoTHREE.SpriteMaterial({
+      map:mundoTexturaBolha(bolha,selecionado),transparent:true,depthTest:true,depthWrite:false
+    }));
+    sprite.position.copy(pos);sprite.renderOrder=3;
+    sprite.userData={cc:bolha.cc,n:bolha.n,rotulo:bolha.rotulo};
+    mundoBolhasGrupo.add(sprite);
+    /* Área de toque confortável (raio mínimo de 22px em tela), maior
+       que o desenho da bolha; o toque é resolvido por raycast. */
+    var hit=new mundoTHREE.Mesh(geoHit,new mundoTHREE.MeshBasicMaterial({
+      transparent:true,opacity:0,depthWrite:false,depthTest:false,colorWrite:false
+    }));
+    hit.position.copy(pos);hit.userData={cc:bolha.cc,sprite:sprite};
+    mundoBolhasGrupo.add(hit);mundoHitMeshes.push(hit);
+    bolha.sprite=sprite;bolha.hit=hit;
+  });
+  mundoPedirDesenho();
+}
+function mundoCriarMarcador(lat,lon){
+  if(!globe)return;
+  if(mundoMarcador){globe.remove(mundoMarcador);mundoDescartarObjeto(mundoMarcador);mundoMarcador=null;mundoMarcadorAnel=null;}
+  var normal=mundoVetorLonLat(lon,lat,1);
+  mundoMarcador=new mundoTHREE.Group();
+  mundoMarcador.position.copy(normal).multiplyScalar(1.018);
+  mundoMarcador.quaternion.setFromUnitVectors(new mundoTHREE.Vector3(0,0,1),normal);
+  var ponto=new mundoTHREE.Mesh(
+    new mundoTHREE.CircleGeometry(.012,24),
+    new mundoTHREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95,depthTest:true,depthWrite:false}));
+  ponto.renderOrder=5;
+  var miolo=new mundoTHREE.Mesh(
+    new mundoTHREE.CircleGeometry(.007,24),
+    new mundoTHREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:1,depthTest:true,depthWrite:false}));
+  miolo.position.z=.001;miolo.renderOrder=6;
+  mundoMarcadorAnel=new mundoTHREE.Mesh(
+    new mundoTHREE.RingGeometry(.016,.020,40),
+    new mundoTHREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:.75,side:mundoTHREE.DoubleSide,depthTest:true,depthWrite:false}));
+  mundoMarcadorAnel.position.z=.0005;mundoMarcadorAnel.renderOrder=4;
+  mundoMarcador.add(mundoMarcadorAnel);mundoMarcador.add(ponto);mundoMarcador.add(miolo);
+  globe.add(mundoMarcador);
+  mundoPedirDesenho();
+}
+function mundoCentralizarLocalizacao(lat,lon){
+  if(!globe||mundoInteragiu)return;
+  var destino=mundoOrientacaoPara(lon,lat);
+  if(mundoReduzido){globe.quaternion.copy(destino);mundoIntro=null;mundoPedirDesenho();return;}
+  mundoIntro={inicio:performance.now(),duracao:1900,de:globe.quaternion.clone(),para:destino};
+  mundoAgendar();
+}
+function mundoDetectarLocalizacao(){
+  /* Localização aproximada por IP, só para exibir o marcador e centrar
+     o globo na tela do visitante; nada é gravado no banco. */
+  var controle=("AbortController" in window)?new AbortController():null;
+  var timer=controle?setTimeout(function(){controle.abort();},3500):0;
+  fetch("https://ipapi.co/json/",controle?{signal:controle.signal}:undefined)
+    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
+    .then(function(d){
+      if(timer)clearTimeout(timer);
+      var lat=+d.latitude,lon=+d.longitude;
+      if(!isFinite(lat)||!isFinite(lon)||lat<-90||lat>90||lon<-180||lon>180)return;
+      mundoLocalizacao={lat:lat,lon:lon};
+      mundoCriarMarcador(lat,lon);
+      mundoCentralizarLocalizacao(lat,lon);
+    })
+    .catch(function(){if(timer)clearTimeout(timer);});
+}
+function mundoAtualizarCamera(){
+  if(!mundoCamera)return;
+  /* Zoom 1x–3x como distância da câmera: o raio aparente do globo
+     cresce na mesma proporção de antes. */
+  var f=.965*mundoZoom,t=Math.tan(mundoCamera.fov*Math.PI/360);
+  mundoCamera.position.set(0,0,Math.sqrt(1+1/(f*t*f*t)));
+  mundoCamera.lookAt(0,0,0);
+}
+function mundoRedimensionar(){
+  if(!mundoRenderer||!mundoCanvas)return;
   var tamanho=mundoCanvas.clientWidth||320;
   mundoUltimoTamanho=tamanho;
-  /* DPR limitado a 1,5: no iPhone o canvas cai de ~632px para ~474px de
-     lado (44% menos pixels para preencher) sem perda visual relevante. */
-  var dpr=Math.min(1.5,window.devicePixelRatio||1);
-  var px=Math.max(1,Math.round(tamanho*dpr));
-  if(mundoCanvas.width!==px||mundoCanvas.height!==px){mundoCanvas.width=px;mundoCanvas.height=px;}
-  var ctx=mundoCtx,cx=tamanho/2,cy=tamanho/2,R=(tamanho/2-3)*mundoZoom;
-  /* O oceano é pintado no próprio canvas a cada quadro (canvas opaco):
-     nenhum quadro intermediário transparente/branco aparece ao girar.
-     Sombra e aro continuam camadas CSS; o recorte circular também é CSS
-     (.globo-wrap), sem clip de canvas a cada quadro. */
-  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle="#0d2136";ctx.fillRect(0,0,px,px);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  var limiar=movendo?7.29:1.96,limiarGrade=movendo?16:9;
-  var qw=mundoQuat[0],qx=mundoQuat[1],qy=mundoQuat[2],qz=mundoQuat[3];
-  var m00=1-2*(qy*qy+qz*qz),m01=2*(qx*qy-qw*qz),m02=2*(qx*qz+qw*qy);
-  var m10=2*(qx*qy+qw*qz),m11=1-2*(qx*qx+qz*qz),m12=2*(qy*qz-qw*qx);
-  var m20=2*(qx*qz-qw*qy),m21=2*(qy*qz+qw*qx),m22=1-2*(qx*qx+qy*qy);
-  /* Grade: vetores pré-calculados, um único caminho e um único stroke. */
-  var grade=new Path2D();
-  for(var gi=0;gi<mundoGrade.length;gi++){
-    var linha=mundoGrade[gi],caneta=false,ax=0,ay=0,az=0,ultimoGradeX=0,ultimoGradeY=0;
-    for(var gp=0;gp<linha.length;gp+=3){
-      var ex=linha[gp],ey=linha[gp+1],ez=linha[gp+2];
-      var x=m00*ex+m01*ey+m02*ez,y=m10*ex+m11*ey+m12*ez,z=m20*ex+m21*ey+m22*ez;
-      if(gp>0){
-        var dentroA=az>=0,dentroB=z>=0;
-        if(dentroA&&dentroB){
-          if(!caneta){grade.moveTo(cx+R*ax,cy-R*ay);ultimoGradeX=cx+R*ax;ultimoGradeY=cy-R*ay;caneta=true;}
-          var gx=cx+R*x,gy=cy-R*y;
-          if((gx-ultimoGradeX)*(gx-ultimoGradeX)+(gy-ultimoGradeY)*(gy-ultimoGradeY)>limiarGrade){grade.lineTo(gx,gy);ultimoGradeX=gx;ultimoGradeY=gy;}
-        }else if(dentroA!==dentroB){
-          var t=az/(az-z),ix=ax+(x-ax)*t,iy=ay+(y-ay)*t,inorma=Math.hypot(ix,iy)||1;
-          ix/=inorma;iy/=inorma;
-          if(dentroA){
-            if(!caneta)grade.moveTo(cx+R*ax,cy-R*ay);
-            grade.lineTo(cx+R*ix,cy-R*iy);caneta=false;
-          }else{
-            grade.moveTo(cx+R*ix,cy-R*iy);ultimoGradeX=cx+R*ix;ultimoGradeY=cy-R*iy;caneta=true;
-            var gx2=cx+R*x,gy2=cy-R*y;
-            if((gx2-ultimoGradeX)*(gx2-ultimoGradeX)+(gy2-ultimoGradeY)*(gy2-ultimoGradeY)>limiarGrade){grade.lineTo(gx2,gy2);ultimoGradeX=gx2;ultimoGradeY=gy2;}
-          }
-        }else caneta=false;
-      }
-      ax=x;ay=y;az=z;
-    }
+  mundoRenderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  mundoRenderer.setSize(tamanho,tamanho,false);
+  mundoCamera.aspect=1;mundoCamera.updateProjectionMatrix();
+  mundoAtualizarCamera();
+}
+function mundoCriarCena(){
+  mundoRenderer=new mundoTHREE.WebGLRenderer({canvas:mundoCanvas,antialias:true,alpha:true,powerPreference:"high-performance"});
+  mundoRenderer.setClearColor(0x000000,0);
+  mundoRenderer.outputColorSpace=mundoTHREE.SRGBColorSpace;
+  mundoScene=new mundoTHREE.Scene();
+  mundoCamera=new mundoTHREE.PerspectiveCamera(35,1,.1,20);
+  globe=new mundoTHREE.Group();globe.name="globe";
+  mundoScene.add(globe);
+  var inicial=mundoOrientacaoInicial();
+  globe.quaternion.set(inicial[1],inicial[2],inicial[3],inicial[0]);
+  /* Esfera base com a textura dos continentes; o shader amostra por
+     lon/lat da posição no objeto, então a textura casa exatamente com
+     as coordenadas dos dados e das bolhas. */
+  var esfera=new mundoTHREE.Mesh(
+    new mundoTHREE.SphereGeometry(1,64,44),
+    new mundoTHREE.ShaderMaterial({
+      uniforms:{mapa:{value:mundoTexturaTerra()}},
+      vertexShader:[
+        "varying vec3 vPos;varying vec3 vNormal;varying vec3 vVista;",
+        "void main(){vPos=normalize(position);",
+        "vec4 mv=modelViewMatrix*vec4(position,1.0);",
+        "vNormal=normalize(normalMatrix*normal);vVista=normalize(-mv.xyz);",
+        "gl_Position=projectionMatrix*mv;}"
+      ].join("\n"),
+      fragmentShader:[
+        "uniform sampler2D mapa;varying vec3 vPos;varying vec3 vNormal;varying vec3 vVista;",
+        "void main(){",
+        "float lon=atan(vPos.x,vPos.z);float lat=asin(clamp(vPos.y,-1.0,1.0));",
+        "vec2 uv=vec2(lon/6.28318530718+.5,lat/3.14159265359+.5);",
+        "vec3 cor=texture2D(mapa,uv).rgb;",
+        "vec3 n=normalize(vNormal);vec3 v=normalize(vVista);",
+        "float frente=max(dot(n,v),0.0);",
+        "cor*=0.80+0.20*smoothstep(0.0,1.0,frente);",
+        "float fresnel=pow(1.0-frente,3.0);",
+        "cor+=vec3(0.16,0.45,0.85)*fresnel*0.38+vec3(0.35,0.25,0.75)*fresnel*0.10;",
+        "gl_FragColor=vec4(cor,1.0);",
+        "#include <colorspace_fragment>",
+        "}"
+      ].join("\n")
+    }));
+  esfera.name="terra";globe.add(esfera);
+  /* Atmosfera: halo sutil na borda (fresnel, blending aditivo). */
+  var atmosfera=new mundoTHREE.Mesh(
+    new mundoTHREE.SphereGeometry(1.035,48,32),
+    new mundoTHREE.ShaderMaterial({
+      transparent:true,blending:mundoTHREE.AdditiveBlending,side:mundoTHREE.BackSide,depthWrite:false,
+      vertexShader:[
+        "varying vec3 vNormal;varying vec3 vVista;",
+        "void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);",
+        "vNormal=normalize(normalMatrix*normal);vVista=normalize(-mv.xyz);",
+        "gl_Position=projectionMatrix*mv;}"
+      ].join("\n"),
+      fragmentShader:[
+        "varying vec3 vNormal;varying vec3 vVista;",
+        "void main(){float f=pow(1.0-abs(dot(normalize(vNormal),normalize(vVista))),3.5);",
+        "gl_FragColor=vec4(vec3(0.20,0.55,0.95)*f*0.55,f*0.55);",
+        "#include <colorspace_fragment>",
+        "}"
+      ].join("\n")
+    }));
+  atmosfera.name="atmosfera";atmosfera.renderOrder=1;globe.add(atmosfera);
+  mundoBolhasGrupo=new mundoTHREE.Group();mundoBolhasGrupo.name="bolhas";
+  globe.add(mundoBolhasGrupo);
+  mundoRaycaster=new mundoTHREE.Raycaster();
+  mundoRedimensionar();
+  mundoAtualizarBolhas3D();
+  if(mundoLocalizacao)mundoCriarMarcador(mundoLocalizacao.lat,mundoLocalizacao.lon);
+  /* Animação inicial: parte um pouco girado e centraliza suavemente
+     (no Brasil, ou na localização detectada quando ela chegar). */
+  if(!mundoReduzido&&!mundoInteragiu){
+    var destino=globe.quaternion.clone();
+    var desvio=new mundoTHREE.Quaternion().setFromAxisAngle(new mundoTHREE.Vector3(0,1,0),-.65);
+    globe.quaternion.premultiply(desvio);
+    mundoIntro={inicio:performance.now(),duracao:2600,de:globe.quaternion.clone(),para:destino};
   }
-  ctx.strokeStyle="#122f45";ctx.lineWidth=.75;ctx.lineJoin="bevel";ctx.stroke(grade);
-  var preenchimento=new Path2D(),aneis=movendo?mundoLandMovimento:mundoLand;
-  for(var ai=0;ai<aneis.length;ai++){
-    var anel=aneis[ai];
-    /* Anel totalmente no lado oculto nem entra no desenho. */
-    if(m20*anel.cx+m21*anel.cy+m22*anel.cz<anel.limite)continue;
-    var pts=anel.pts,n=pts.length/3,rot=mundoScratch;
-    for(var pi=0;pi<pts.length;pi+=3){
-      var px0=pts[pi],py0=pts[pi+1],pz0=pts[pi+2];
-      rot[pi]=m00*px0+m01*py0+m02*pz0;
-      rot[pi+1]=m10*px0+m11*py0+m12*pz0;
-      rot[pi+2]=m20*px0+m21*py0+m22*pz0;
-    }
-    var clipQtd=0,ultimaSaida=-1,ocultoX=0,ocultoY=0,ocultoN=0,primeiroOcultoAngulo=NaN;
-    for(var ci=0;ci<n;ci++){
-      var anterior=((ci+n-1)%n)*3,atual=ci*3;
-      var aX=rot[anterior],aY=rot[anterior+1],aZ=rot[anterior+2];
-      var bX=rot[atual],bY=rot[atual+1],bZ=rot[atual+2];
-      var dentroAtual=bZ>=0,dentroAnterior=aZ>=0;
-      if(dentroAtual!==dentroAnterior){
-        var indiceIntersecao=clipQtd;
-        clipQtd=mundoAdicionarIntersecao(clipQtd,aX,aY,aZ,bX,bY,bZ,dentroAnterior?1:2);
-        if(dentroAnterior){
-          ultimaSaida=indiceIntersecao;ocultoX=0;ocultoY=0;ocultoN=0;
-        }else{
-          /* O trecho oculto entre a saída e esta entrada indica de que
-             lado do limbo o arco de fechamento deve passar. */
-          var anguloOculto=ocultoN?Math.atan2(ocultoY,ocultoX):NaN;
-          if(ultimaSaida>=0)mundoClipScratch[ultimaSaida*5+4]=anguloOculto;
-          else primeiroOcultoAngulo=anguloOculto;
-          ultimaSaida=-1;ocultoX=0;ocultoY=0;ocultoN=0;
-        }
-      }
-      if(dentroAtual)clipQtd=mundoAdicionarClip(clipQtd,bX,bY,bZ,0);
-      else{ocultoX+=bX;ocultoY+=bY;ocultoN++;}
-    }
-    if(ultimaSaida>=0&&isNaN(mundoClipScratch[ultimaSaida*5+4]))
-      mundoClipScratch[ultimaSaida*5+4]=ocultoN?Math.atan2(ocultoY,ocultoX):primeiroOcultoAngulo;
-    if(clipQtd>=3){
-      var area=0;
-      for(var aj=0;aj<clipQtd;aj++){
-        var p=aj*5,q=((aj+1)%clipQtd)*5;
-        area+=mundoClipScratch[p]*mundoClipScratch[q+1]-mundoClipScratch[q]*mundoClipScratch[p+1];
-      }
-      var dir=area>=0?1:-1,ultimoFillX=0,ultimoFillY=0,primeiroFill=true;
-      for(var fi=0;fi<clipQtd;fi++){
-        var f=fi*5,prox=((fi+1)%clipQtd)*5;
-        var fx=mundoClipScratch[f],fy=mundoClipScratch[f+1];
-        var telaX=cx+R*fx,telaY=cy-R*fy;
-        if(primeiroFill){preenchimento.moveTo(telaX,telaY);ultimoFillX=telaX;ultimoFillY=telaY;primeiroFill=false;}
-        else if(n<16||(telaX-ultimoFillX)*(telaX-ultimoFillX)+(telaY-ultimoFillY)*(telaY-ultimoFillY)>limiar){preenchimento.lineTo(telaX,telaY);ultimoFillX=telaX;ultimoFillY=telaY;}
-        /* Fecha ao longo do arco do limbo, nunca com corda reta. */
-        if(mundoClipScratch[f+3]===1&&mundoClipScratch[prox+3]===2){
-          var a0=Math.atan2(fy,fx),a1=Math.atan2(mundoClipScratch[prox+1],mundoClipScratch[prox]);
-          var dirArco=dir,anguloOculto=mundoClipScratch[f+4];
-          if(!isNaN(anguloOculto)){
-            var deltaCCW=(a1-a0)%(Math.PI*2);if(deltaCCW<=0)deltaCCW+=Math.PI*2;
-            var meioCCW=a0+deltaCCW/2,meioCW=a0-(Math.PI*2-deltaCCW)/2;
-            var distCCW=Math.abs(Math.atan2(Math.sin(meioCCW-anguloOculto),Math.cos(meioCCW-anguloOculto)));
-            var distCW=Math.abs(Math.atan2(Math.sin(meioCW-anguloOculto),Math.cos(meioCW-anguloOculto)));
-            dirArco=distCCW<=distCW?1:-1;
-          }
-          var delta=(a1-a0)*dirArco;
-          while(delta<=0)delta+=Math.PI*2;
-          var passosArco=Math.max(1,Math.ceil(delta/0.04));
-          for(var k=1;k<passosArco;k++){
-            var ang=a0+dirArco*delta*k/passosArco;
-            ultimoFillX=cx+R*Math.cos(ang);ultimoFillY=cy-R*Math.sin(ang);
-            preenchimento.lineTo(ultimoFillX,ultimoFillY);
-          }
-        }
-      }
-      preenchimento.closePath();
-    }
-  }
-  ctx.fillStyle="#2b3d55";ctx.fill(preenchimento);
-  /* Divisões entre países: traço discreto sobre os continentes, recortado
-     no horizonte como a grade; a costa é desenhada por cima em seguida. */
-  if(mundoFronteiras){
-    var fronteiras=new Path2D(),tracos=movendo?mundoFronteirasMovimento:mundoFronteiras;
-    for(var fi2=0;fi2<tracos.length;fi2++){
-      var traco=tracos[fi2];
-      if(m20*traco.cx+m21*traco.cy+m22*traco.cz<traco.limite)continue;
-      var fpts=traco.pts,canetaF=false,fax=0,fay=0,faz=0,ultimoFX=0,ultimoFY=0;
-      for(var fp=0;fp<fpts.length;fp+=3){
-        var fex=fpts[fp],fey=fpts[fp+1],fez=fpts[fp+2];
-        var fx2=m00*fex+m01*fey+m02*fez,fy2=m10*fex+m11*fey+m12*fez,fz2=m20*fex+m21*fey+m22*fez;
-        if(fp>0){
-          var dentroFA=faz>=0,dentroFB=fz2>=0;
-          if(dentroFA&&dentroFB){
-            if(!canetaF){fronteiras.moveTo(cx+R*fax,cy-R*fay);ultimoFX=cx+R*fax;ultimoFY=cy-R*fay;canetaF=true;}
-            var ftx=cx+R*fx2,fty=cy-R*fy2;
-            if((ftx-ultimoFX)*(ftx-ultimoFX)+(fty-ultimoFY)*(fty-ultimoFY)>limiar){fronteiras.lineTo(ftx,fty);ultimoFX=ftx;ultimoFY=fty;}
-          }else if(dentroFA!==dentroFB){
-            var ft=faz/(faz-fz2),fix=fax+(fx2-fax)*ft,fiy=fay+(fy2-fay)*ft,finorma=Math.hypot(fix,fiy)||1;
-            fix/=finorma;fiy/=finorma;
-            if(dentroFA){
-              if(!canetaF)fronteiras.moveTo(cx+R*fax,cy-R*fay);
-              fronteiras.lineTo(cx+R*fix,cy-R*fiy);canetaF=false;
-            }else{
-              fronteiras.moveTo(cx+R*fix,cy-R*fiy);ultimoFX=cx+R*fix;ultimoFY=cy-R*fiy;canetaF=true;
-              var ftx2=cx+R*fx2,fty2=cy-R*fy2;
-              if((ftx2-ultimoFX)*(ftx2-ultimoFX)+(fty2-ultimoFY)*(fty2-ultimoFY)>limiar){fronteiras.lineTo(ftx2,fty2);ultimoFX=ftx2;ultimoFY=fty2;}
-            }
-          }else canetaF=false;
-        }
-        fax=fx2;fay=fy2;faz=fz2;
-      }
-    }
-    ctx.strokeStyle="#46586e";ctx.lineWidth=.6;ctx.lineJoin="bevel";ctx.stroke(fronteiras);
-  }
-  ctx.strokeStyle="#68829e";ctx.lineWidth=.65;ctx.lineJoin="bevel";ctx.stroke(preenchimento);
-  mundoHits.length=0;
+  mundoUltimoToque=performance.now();
+  mundoPedirDesenho();mundoAgendarAuto();
+}
+function mundoCarregarThree(){
+  if(mundoTHREE||mundoCarregandoThree)return;
+  mundoCarregandoThree=true;
+  import("https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js")
+    .catch(function(){return import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");})
+    .then(function(modulo){
+      mundoTHREE=modulo;
+      if(mundoDestruido)return;
+      mundoCriarCena();
+      mundoDetectarLocalizacao();
+    })
+    .catch(function(){mundoCarregandoThree=false;});
+}
+function mundoDesenhar(){
+  if(!mundoRenderer||!mundoScene||!mundoCamera||!globe||mundoDestruido)return;
+  mundoAtualizarCamera();
+  var tamanho=mundoCanvas.clientWidth||320;
   var escala=Math.max(.82,Math.min(1.22,tamanho/360));
-  ctx.textAlign="center";ctx.textBaseline="middle";
-  for(var bi=0;bi<mundoBolhas.length;bi++){
-    var bolha=mundoBolhas[bi],centro=bolha.centro;
-    var bx=m00*centro.x+m01*centro.y+m02*centro.z;
-    var by=m10*centro.x+m11*centro.y+m12*centro.z,bz=m20*centro.x+m21*centro.y+m22*centro.z;
-    if(bz<=.025)continue;
-    /* Bolhas menores; com zoom crescem só um pouco em tela (expoente
-       0,15), sem ficar gigantes nem sumir. */
-    var escalaBolha=escala*Math.pow(mundoZoom,.15);
+  var escalaBolha=escala*Math.pow(mundoZoom,.15);
+  var tFov=Math.tan(mundoCamera.fov*Math.PI/360);
+  var distCamera=mundoCamera.position.z;
+  mundoHits.length=0;
+  var mundoPos=new mundoTHREE.Vector3(),proj=new mundoTHREE.Vector3();
+  mundoBolhas.forEach(function(bolha){
+    if(!bolha.sprite||!bolha.hit)return;
+    bolha.sprite.getWorldPosition(mundoPos);
+    var visivel=mundoPos.z>.025;
+    bolha.sprite.visible=visivel;bolha.hit.visible=visivel;
+    if(!visivel)return;
     var raio=(5+5*Math.sqrt(bolha.n/Math.max(1,mundoMaximo)))*escalaBolha;
     if(bolha.rotulo.length>2)raio=Math.max(raio,(4+bolha.rotulo.length*2.1)*escalaBolha);
-    var xBolha=cx+R*bx,yBolha=cy-R*by,selecionado=bolha.cc===mundoSel;
-    ctx.globalAlpha=.48+.52*Math.min(1,bz*1.7);
-    if(selecionado){ctx.beginPath();ctx.arc(xBolha,yBolha,raio+3*escalaBolha,0,Math.PI*2);ctx.fillStyle="rgba(45,212,191,.20)";ctx.fill();}
-    ctx.beginPath();ctx.arc(xBolha,yBolha,raio,0,Math.PI*2);
-    ctx.fillStyle=selecionado?"#2dd4bf":"rgba(226,232,240,.94)";ctx.fill();
-    ctx.strokeStyle=selecionado?"rgba(255,255,255,.95)":"rgba(15,23,34,.42)";ctx.lineWidth=1.2;ctx.stroke();
-    ctx.fillStyle=selecionado?"#04211c":"#172334";
-    ctx.font="700 "+Math.max(7,Math.min(9.5,raio*.85))+"px system-ui,-apple-system,Segoe UI,sans-serif";
-    ctx.fillText(bolha.rotulo,xBolha,yBolha+.5);
-    mundoHits.push({cc:bolha.cc,x:xBolha,y:yBolha,r:Math.max(22,raio+4)});
+    /* Sprite com o mesmo tamanho em tela de antes (~18px a maior),
+       crescendo só um pouco com o zoom. */
+    var diametroMundo=(raio*2)*Math.max(.2,distCamera-mundoPos.z)*tFov/(tamanho/2);
+    var escalaSprite=diametroMundo*(160/116);
+    bolha.sprite.scale.set(escalaSprite,escalaSprite,1);
+    bolha.sprite.material.opacity=.48+.52*Math.min(1,mundoPos.z*1.7);
+    var raioHitMundo=Math.max(22,raio+4)*Math.max(.2,distCamera-mundoPos.z)*tFov/(tamanho/2);
+    bolha.hit.scale.setScalar(raioHitMundo);
+    proj.copy(mundoPos).project(mundoCamera);
+    mundoHits.push({cc:bolha.cc,x:(proj.x*.5+.5)*tamanho,y:(-proj.y*.5+.5)*tamanho,r:Math.max(22,raio+4)});
+  });
+  if(mundoMarcador){
+    mundoMarcador.getWorldPosition(mundoPos);
+    mundoMarcador.visible=mundoPos.z>0;
+    if(mundoMarcadorAnel&&!mundoReduzido){
+      var fase=(performance.now()%1800)/1800;
+      var s=1+fase*2.6;
+      mundoMarcadorAnel.scale.set(s,s,1);
+      mundoMarcadorAnel.material.opacity=.75*(1-fase);
+    }
   }
-  ctx.globalAlpha=1;
+  mundoRenderer.render(mundoScene,mundoCamera);
+}
+function mundoRaycastBolha(clientX,clientY){
+  if(!mundoRaycaster||!mundoCamera||!mundoHitMeshes.length)return null;
+  var rect=mundoCanvas.getBoundingClientRect();
+  var ndc=new mundoTHREE.Vector2(
+    ((clientX-rect.left)/rect.width)*2-1,
+    -((clientY-rect.top)/rect.height)*2+1);
+  mundoRaycaster.setFromCamera(ndc,mundoCamera);
+  var visiveis=mundoHitMeshes.filter(function(h){return h.visible;});
+  var acertos=mundoRaycaster.intersectObjects(visiveis,false);
+  return acertos.length?acertos[0].object.userData.cc:null;
+}
+function mundoDescartar(){
+  if(mundoDestruido)return;mundoDestruido=true;
+  if(mundoRaf){cancelAnimationFrame(mundoRaf);mundoRaf=0;}
+  if(mundoAutoTimer){clearTimeout(mundoAutoTimer);mundoAutoTimer=0;}
+  if(mundoScene)mundoDescartarObjeto(mundoScene);
+  if(mundoRenderer){mundoRenderer.dispose();mundoRenderer.forceContextLoss();}
+  mundoRenderer=null;mundoScene=null;mundoCamera=null;globe=null;
 }
 function mundoAgendar(){
   if(mundoRaf||!mundoVisivel||document.hidden)return;
@@ -769,10 +833,18 @@ function mundoAgendarAuto(){
 }
 function mundoQuadro(agora){
   mundoRaf=0;
-  if(!mundoVisivel||document.hidden){mundoUltimoFrame=0;mundoInercia=false;mundoVelEixoX=0;mundoVelEixoY=0;return;}
+  if(mundoDestruido||!mundoVisivel||document.hidden){mundoUltimoFrame=0;mundoInercia=false;mundoVelEixoX=0;mundoVelEixoY=0;return;}
   var dt=mundoUltimoFrame?Math.min(50,agora-mundoUltimoFrame):16;
-  var auto=!mundoReduzido&&!mundoArrastando&&!mundoInercia&&agora-mundoUltimoToque>7000;
-  var terminouInercia=false;
+  var introAtiva=false;
+  if(mundoIntro&&globe&&!mundoArrastando){
+    var t=Math.min(1,(agora-mundoIntro.inicio)/mundoIntro.duracao);
+    var suave=t*t*(3-2*t);
+    globe.quaternion.copy(mundoIntro.de).slerp(mundoIntro.para,suave);
+    introAtiva=t<1;
+    if(!introAtiva)mundoIntro=null;
+    mundoPrecisaDesenhar=true;
+  }
+  var auto=!mundoReduzido&&!introAtiva&&!mundoArrastando&&!mundoInercia&&agora-mundoUltimoToque>7000;
   if(mundoInercia&&!mundoArrastando){
     /* Inércia: continua girando com a velocidade do arrasto, decaindo
        ~x0,95 por quadro (ajustado pelo tempo real do quadro). */
@@ -781,32 +853,31 @@ function mundoQuadro(agora){
     mundoVelEixoX*=decaimento;mundoVelEixoY*=decaimento;
     mundoUltimoToque=agora;mundoPrecisaDesenhar=true;
     if(Math.hypot(mundoVelEixoX,mundoVelEixoY)<.00002){
-      mundoInercia=false;mundoVelEixoX=0;mundoVelEixoY=0;terminouInercia=true;
+      mundoInercia=false;mundoVelEixoX=0;mundoVelEixoY=0;
       mundoAgendarAuto();
     }
   }else if(auto){
-    /* Rotação automática lenta em torno do eixo vertical da tela,
-       na mesma direção e velocidade de antes. */
+    /* Rotação automática lenta em torno do eixo vertical da tela. */
     mundoAplicarRotacao(0,-dt*.00055*Math.PI/180);
     mundoPrecisaDesenhar=true;
   }
-  if(auto||mundoInercia||terminouInercia){mundoPrecisaDesenhar=false;mundoDesenhar(true);}
-  else if(mundoPrecisaDesenhar){mundoPrecisaDesenhar=false;mundoDesenhar(mundoArrastando||agora<mundoZoomAte);}
-  if(terminouInercia)mundoPrecisaDesenhar=true; /* redesenha com detalhe completo ao parar */
+  var pulso=!!(mundoMarcador&&mundoMarcador.visible&&!mundoReduzido);
+  if(mundoPrecisaDesenhar||pulso){mundoPrecisaDesenhar=false;mundoDesenhar();}
   mundoUltimoFrame=agora;
-  if(auto||mundoInercia||mundoPrecisaDesenhar)mundoAgendar();
+  if(auto||introAtiva||mundoInercia||pulso||mundoPrecisaDesenhar)mundoAgendar();
 }
 function mundoSelecionar(cc){
   mundoSel=cc;mundoUltimoToque=performance.now();
   if(MUNDO_MAPEADOS[cc]){window.location.href="/en/estatisticas/?pais="+cc;return;}
-  mundoInfo();mundoPedirDesenho();mundoAgendarAuto();
+  mundoInfo();mundoAtualizarBolhas3D();mundoPedirDesenho();mundoAgendarAuto();
 }
 function mundoIniciar(){
   if(mundoIniciado)return;mundoIniciado=true;
   mundoDecodificar();
   mundoCanvas=$("globoMundial");if(!mundoCanvas)return;
-  mundoCtx=mundoCanvas.getContext("2d",{alpha:false});
+  mundoCarregarThree();
   function mundoPausarAuto(){
+    mundoInteragiu=true;mundoIntro=null;
     mundoUltimoToque=performance.now();
     if(mundoAutoTimer){clearTimeout(mundoAutoTimer);mundoAutoTimer=0;}
   }
@@ -891,11 +962,8 @@ function mundoIniciar(){
       mundoInercia=true;mundoUltimoFrame=performance.now();
     }else{mundoVelEixoX=0;mundoVelEixoY=0;}
     if(!eraPinca&&!mundoMovido){
-      var rect=mundoCanvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
-      for(var i=mundoHits.length-1;i>=0;i--){
-        var h=mundoHits[i];
-        if(Math.hypot(x-h.x,y-h.y)<=h.r){mundoSelecionar(h.cc);break;}
-      }
+      var ccToque=mundoRaycastBolha(e.clientX,e.clientY);
+      if(ccToque)mundoSelecionar(ccToque);
     }
     if(mundoMovido)mundoPedirDesenho();
     if(!mundoInercia)mundoAgendarAuto();
@@ -934,7 +1002,7 @@ function mundoIniciar(){
     else if(e.key==="ArrowDown")mundoAplicarRotacao(-passo,0);
     else if(e.key==="+"||e.key==="=")mundoZoom=mundoLimitarZoom(mundoZoom*1.2);
     else if(e.key==="-"||e.key==="_")mundoZoom=mundoLimitarZoom(mundoZoom/1.2);
-    else if(e.key==="0"){mundoZoom=1;mundoQuat=mundoOrientacaoInicial();}
+    else if(e.key==="0"){mundoZoom=1;mundoQuat=mundoOrientacaoInicial();if(globe)globe.quaternion.set(mundoQuat[1],mundoQuat[2],mundoQuat[3],mundoQuat[0]);}
     else if(e.key==="Enter"||e.key===" "){
       var centro=(mundoCanvas.clientWidth||320)/2,melhor=null,dist=1e9;
       mundoHits.forEach(function(h){var d=Math.hypot(h.x-centro,h.y-centro);if(d<dist){dist=d;melhor=h;}});
@@ -955,7 +1023,7 @@ function mundoIniciar(){
   }else{mundoVisivel=true;mundoPedirDesenho();mundoAgendarAuto();}
   if("ResizeObserver" in window)new ResizeObserver(function(){
     var largura=mundoCanvas.clientWidth||0;
-    if(largura&&Math.abs(largura-mundoUltimoTamanho)>.5)mundoPedirDesenho();
+    if(largura&&Math.abs(largura-mundoUltimoTamanho)>.5){mundoRedimensionar();mundoPedirDesenho();}
   }).observe(mundoCanvas);
   document.addEventListener("visibilitychange",function(){
     if(document.hidden){
@@ -963,6 +1031,9 @@ function mundoIniciar(){
       if(mundoRaf){cancelAnimationFrame(mundoRaf);mundoRaf=0;}
       if(mundoAutoTimer){clearTimeout(mundoAutoTimer);mundoAutoTimer=0;}
     }else{mundoPedirDesenho();mundoAgendarAuto();}
+  });
+  window.addEventListener("pagehide",function(e){
+    if(!e.persisted)mundoDescartar();
   });
 }
 function mundoRefresh(){
@@ -973,7 +1044,7 @@ function mundoRefresh(){
     return {cc:cc,n:n,rotulo:n.toLocaleString("en-US"),centro:mundoCentros[cc]};
   });
   if(mundoSel&&!mundoCounts[mundoSel]&&!MUNDO_MAPEADOS[mundoSel])mundoSel=null;
-  mundoInfo();mundoPedirDesenho();
+  mundoInfo();mundoAtualizarBolhas3D();mundoPedirDesenho();
 }
 
 
