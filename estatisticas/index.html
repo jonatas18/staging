@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-wh382F59lL9dW2TOpZcGnR7IscWrJRrOQ+HmG2uS8UY=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-dmRkG/WecTP0YKL7RFP8dIKQ94T9pXvBlQMPottg6W4=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="stylesheet" href="/loading.css">
 <script src="/loading.js"></script>
 <style>
@@ -181,7 +181,7 @@ td.best{font-weight:700}
   .filters select,.btn{min-height:48px}
   #mapaSteps .step{min-height:48px}
   #usSteps .step{min-height:48px}
-  .paisseg-btn{min-height:52px}
+  .paismenu select{min-height:52px}
   .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
   #mapa-tabEstados{min-width:560px}
   #us-tabEstados{min-width:560px}
@@ -196,17 +196,13 @@ td.best{font-weight:700}
 @media (prefers-reduced-motion:reduce){.livedot::after{animation:none;opacity:0}}
 
 html{background:var(--bg)}
-/* seletor de país (topo da página) */
-.paisseg{position:relative;display:flex;padding:5px;border:1px solid var(--edge);border-radius:16px;background:linear-gradient(180deg,#0d1622,#0a1119);box-shadow:0 1px 0 #ffffff0d inset,0 10px 26px -14px #000d}
-.paisseg-thumb{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);border-radius:11px;background:linear-gradient(135deg,#0ea5e9,#6366f1);box-shadow:0 6px 18px -6px #38bdf880,0 0 0 1px #38bdf866 inset;transition:transform .35s cubic-bezier(.4,0,.2,1)}
-.paisseg[data-sel="US"] .paisseg-thumb{transform:translateX(100%)}
-.paisseg-btn{position:relative;z-index:1;flex:1;min-height:48px;padding:10px 8px;border:0;border-radius:11px;background:transparent;color:var(--muted);font:inherit;font-size:.95rem;font-weight:600;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:color .25s ease,transform .12s ease;-webkit-tap-highlight-color:transparent}
-.paisseg-btn .flag{font-size:1.15rem;line-height:1}
-.paisseg-btn[aria-pressed=true]{color:#fff;text-shadow:0 1px 4px #0006}
-.paisseg-btn:active{transform:scale(.97)}
-.paisseg-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.paisseg-hint{margin:-4px 4px 0;text-align:center}
-@media (prefers-reduced-motion:reduce){.paisseg-thumb,.paisseg-btn{transition:none}.paisseg-btn:active{transform:none}}
+/* menu de país (topo da página) */
+.paismenu{display:flex;align-items:center;gap:10px}
+.paismenu label{color:var(--muted);font-size:.85rem;font-weight:600;flex:none}
+.paismenu select{flex:1;min-width:0;min-height:48px;padding:10px 42px 10px 14px;border:1px solid var(--line);border-radius:14px;background-color:#0d1622;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237d91a6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>"),linear-gradient(180deg,#0d1622,#0a1119);background-repeat:no-repeat;background-position:right 14px center,0 0;background-size:14px,auto;box-shadow:0 1px 0 #ffffff0d inset,0 10px 26px -14px #000d;color:var(--ink);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent}
+.paismenu select:hover{border-color:var(--dl)}
+.paismenu select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.pais-hint{margin:-4px 4px 0}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
 </style>
 </head>
@@ -220,12 +216,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div><h1>Estatísticas</h1><p><span class="livetitle"><span class="livedot" aria-hidden="true"></span>Ao Vivo</span> · Estatísticas gerais da plataforma, com dados reais das medições</p></div>
   </header>
 
-  <div class="paisseg" id="paisSeg" data-sel="BR" role="group" aria-label="País">
-    <span class="paisseg-thumb" aria-hidden="true"></span>
-    <button class="paisseg-btn" data-c="BR" aria-pressed="true"><span class="flag" aria-hidden="true">🇧🇷</span>Brasil</button>
-    <button class="paisseg-btn" data-c="US" aria-pressed="false"><span class="flag" aria-hidden="true">🇺🇸</span>Estados Unidos</button>
+  <div class="paismenu">
+    <label for="paisMenu">País:</label>
+    <select id="paisMenu" aria-label="País">
+      <option value="BR" selected>🇧🇷 Brasil</option>
+      <option value="US">🇺🇸 Estados Unidos</option>
+    </select>
   </div>
-  <p class="hint paisseg-hint">O país selecionado vale para a página inteira.</p>
+  <p class="hint pais-hint">O país selecionado vale para a página inteira.</p>
 
   <div class="aviso" id="avisoPais"><b>O que este painel representa.</b> Os números abaixo são as medições feitas por quem usou o teste de velocidade neste site. Eles descrevem os testes coletados aqui — não são uma amostra representativa do Brasil nem de toda a base de clientes de nenhuma operadora.</div>
 
@@ -1171,8 +1169,7 @@ function usRefresh(fh){
 function aplicarPais(c){
   paisSel=c;
   $("mapaBR").hidden=c==="US";$("mapaUS").hidden=c!=="US";
-  var seg=$("paisSeg");seg.dataset.sel=c;
-  seg.querySelectorAll(".paisseg-btn").forEach(x=>x.setAttribute("aria-pressed",x.dataset.c===c));
+  $("paisMenu").value=c;
 }
 function refresh(){
   atualizarAvisoPais();
@@ -1206,10 +1203,7 @@ $("mapa-tbEstados").addEventListener("click",function(e){
   mapaRenderMapa();mapaRenderDetalhe();
   var det=$("mapa-detTitulo");if(det)det.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
-document.querySelectorAll("#paisSeg .paisseg-btn").forEach(b=>b.onclick=()=>{
-  aplicarPais(b.dataset.c);
-  refresh();
-});
+$("paisMenu").addEventListener("change",function(){aplicarPais(this.value);refresh();});
 document.querySelectorAll("#usSteps .step").forEach(b=>b.onclick=()=>{usCur=b.dataset.m;usRenderMapa();});
 $("us-verTodos").addEventListener("click",function(){
   var t=$("us-tabEstados");
