@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://staging.jonatasnapivosk.com.br/mapa-mundial/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/mapa-mundial/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/mapa-mundial/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-yqHQdajirYJ2FRQvPz+CsJmMlQW/0CxOcj+MnSQ1+Ok=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-+MV0tf1J3mYtldO8srI+wfJeHtT4cI384dWwtt9V8ys=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -694,16 +694,16 @@ function mundoDesenhar(movendo){
     /* Bolhas menores; com zoom crescem só um pouco em tela (expoente
        0,15), sem ficar gigantes nem sumir. */
     var escalaBolha=escala*Math.pow(mundoZoom,.15);
-    var raio=(6.5+7.5*Math.sqrt(bolha.n/Math.max(1,mundoMaximo)))*escalaBolha;
-    if(bolha.rotulo.length>2)raio=Math.max(raio,(5.5+bolha.rotulo.length*2.6)*escalaBolha);
+    var raio=(5+5*Math.sqrt(bolha.n/Math.max(1,mundoMaximo)))*escalaBolha;
+    if(bolha.rotulo.length>2)raio=Math.max(raio,(4+bolha.rotulo.length*2.1)*escalaBolha);
     var xBolha=cx+R*bx,yBolha=cy-R*by,selecionado=bolha.cc===mundoSel;
     ctx.globalAlpha=.48+.52*Math.min(1,bz*1.7);
-    if(selecionado){ctx.beginPath();ctx.arc(xBolha,yBolha,raio+4*escalaBolha,0,Math.PI*2);ctx.fillStyle="rgba(45,212,191,.20)";ctx.fill();}
+    if(selecionado){ctx.beginPath();ctx.arc(xBolha,yBolha,raio+3*escalaBolha,0,Math.PI*2);ctx.fillStyle="rgba(45,212,191,.20)";ctx.fill();}
     ctx.beginPath();ctx.arc(xBolha,yBolha,raio,0,Math.PI*2);
     ctx.fillStyle=selecionado?"#2dd4bf":"rgba(226,232,240,.94)";ctx.fill();
     ctx.strokeStyle=selecionado?"rgba(255,255,255,.95)":"rgba(15,23,34,.42)";ctx.lineWidth=1.2;ctx.stroke();
     ctx.fillStyle=selecionado?"#04211c":"#172334";
-    ctx.font="700 "+Math.max(8,Math.min(11,raio*.72))+"px system-ui,-apple-system,Segoe UI,sans-serif";
+    ctx.font="700 "+Math.max(7,Math.min(9.5,raio*.85))+"px system-ui,-apple-system,Segoe UI,sans-serif";
     ctx.fillText(bolha.rotulo,xBolha,yBolha+.5);
     mundoHits.push({cc:bolha.cc,x:xBolha,y:yBolha,r:Math.max(22,raio+4)});
   }
