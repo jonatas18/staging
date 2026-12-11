@@ -1,14 +1,27 @@
 /* Gerado por prepare_staging.py — apenas para o aviso de staging. */
+/* O body do site é display:flex em linha: um banner em fluxo viraria uma
+   coluna ao lado do conteúdo. Por isso a faixa é fixa no topo, de ponta a
+   ponta, e o body ganha margin-top da mesma altura para nada ficar atrás
+   dela nem espremido. */
 .staging-banner {
-  position: sticky !important;
+  position: fixed !important;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 2147483647;
   display: block !important;
   visibility: visible !important;
+  box-sizing: border-box;
+  height: calc(34px + env(safe-area-inset-top, 0px));
   background: #b45309;
   color: #ffffff;
-  font: 600 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 600 13px/20px system-ui, -apple-system, "Segoe UI", sans-serif;
   text-align: center;
-  padding: 8px 12px;
+  padding: calc(7px + env(safe-area-inset-top, 0px)) 12px 7px;
   letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+body {
+  margin-top: calc(34px + env(safe-area-inset-top, 0px)) !important;
 }
