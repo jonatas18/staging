@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-bJUCvIL6K/BV1oW6gOntuqFiWUkLmNYSHeq9DzqEErY=' 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-KYVR6eyAEPdtMMdnhU98odKWG+guNZznxEFxRn3BkTY=' 'sha256-ZHTLrfiy5pdTr8IvcXl7Y0cF1ljnyHEad7g+m2Xs+Gk=' 'sha256-XsyFQqErhEpHHI6trMC9ZBJbegt7rQn9fGAgnghLquQ=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-bJUCvIL6K/BV1oW6gOntuqFiWUkLmNYSHeq9DzqEErY=' 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-KYVR6eyAEPdtMMdnhU98odKWG+guNZznxEFxRn3BkTY=' 'sha256-ZHTLrfiy5pdTr8IvcXl7Y0cF1ljnyHEad7g+m2Xs+Gk=' 'sha256-k3DMi2obGq0ST6ECTwkZlkGIU3cKuzwGwYtkYH9KWwQ=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -925,6 +925,27 @@ function chDoTeste(cc){
     return chFromEstado(g.region);
   }catch(e){return "";}
 }
+// província holandesa do teste (sigla de 2 letras, só quando o país é os
+// Países Baixos): mesmo padrão dos outros países — o ipapi devolve a sigla
+// em region_code (ex. NH, ou NL-NH) e o nome em region; o ip-api, em region
+// e regionName; o GPS (Nominatim) devolve o nome da província em holandês,
+// inglês ou português, convertido pela tabela abaixo. Sem identificação,
+// fica vazio — nunca inventado.
+var NL_NOMES={"drenthe":"DR","flevoland":"FL","friesland":"FR","fryslan":"FR","frisia":"FR","gelderland":"GE","gueldria":"GE","groningen":"GR","groninga":"GR","limburg":"LI","limburgo":"LI","noord brabant":"NB","north brabant":"NB","brabante do norte":"NB","noord holland":"NH","north holland":"NH","holanda do norte":"NH","overijssel":"OV","zuid holland":"ZH","south holland":"ZH","holanda do sul":"ZH","utrecht":"UT","utreque":"UT","zeeland":"ZE","zelandia":"ZE"};
+var NL_VALIDAS={DR:1,FL:1,FR:1,GE:1,GR:1,LI:1,NB:1,NH:1,OV:1,ZH:1,UT:1,ZE:1};
+function nlFromEstado(s){if(!s)return "";var c=String(s).toUpperCase().replace(/[^A-Z]/g,"");if(/^NL[A-Z]{2}$/.test(c))c=c.slice(2);if(c.length===2&&NL_VALIDAS[c])return c;var n=normEstado(s).replace(/^(provincie|province of|province|provincia) /,"");return NL_NOMES[n]||"";}
+function nlDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="NL")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=nlFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=nlFromEstado(g.regionCode);
+    if(u)return u;
+    return nlFromEstado(g.region);
+  }catch(e){return "";}
+}
 const ccP=(function(){
   function tryIpapi(){return fetch("https://ipapi.co/json/").then(function(r){if(!r.ok)throw new Error("ipapi "+r.status);return r.json();}).then(geoFromIpapi);}
   function tryIpApi(){return fetch("https://ip-api.com/json/?fields=status,countryCode,country,city,region,regionName,lat,lon,query").then(function(r){if(!r.ok)throw new Error("ipapi2 "+r.status);return r.json();}).then(function(d){if(!d||d.status!=="success")throw new Error("ipapi2 fail");myCC=d.countryCode?String(d.countryCode).toUpperCase():"";myGeo=d.query?{ip:String(d.query),country:String(d.country||""),city:String(d.city||""),region:String(d.regionName||""),regionCode:String(d.region||"").toUpperCase(),lat:isFinite(+d.lat)?+d.lat:0,lon:isFinite(+d.lon)?+d.lon:0}:null;return myCC;});}
@@ -1189,6 +1210,7 @@ function pushGlobal(r){
     if(r.fr)pub.fr=r.fr;
     if(r.gb)pub.gb=r.gb;
     if(r.ch)pub.ch=r.ch;
+    if(r.nl)pub.nl=r.nl;
     if(typeof r.loss==="number"&&isFinite(r.loss))pub.loss=Math.round(r.loss*10)/10;
     // registro privado de pesquisa (só o dono lê): IP, localização e os dados do teste.
     // localização: prefere o GPS do aparelho (quando permitido), que é o lugar real do teste;
@@ -1212,6 +1234,7 @@ function pushGlobal(r){
       if(r.fr)rec.fr=r.fr;
       if(r.gb)rec.gb=r.gb;
       if(r.ch)rec.ch=r.ch;
+      if(r.nl)rec.nl=r.nl;
       if(typeof r.loss==="number"&&isFinite(r.loss))rec.loss=Math.round(r.loss*10)/10;
     }catch(e2){rec=null;}
     // O registro e o carimbo de throttle são gravados separadamente: se o throttle falhar, o registro já está salvo.
@@ -1401,6 +1424,7 @@ function saveHist(r){
   r.fr=frDoTeste(r.cc);
   r.gb=gbDoTeste(r.cc);
   r.ch=chDoTeste(r.cc);
+  r.nl=nlDoTeste(r.cc);
   r.brw=detectBrowser();
   r.isp=(meta&&meta.asOrganization)||"";
   r.dev=detectDevice();

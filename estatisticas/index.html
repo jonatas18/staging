@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L9rE+Cw+rMCkHdK796YOlVqPy+ONCIMW8aBqmfMBjrE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co https://ip-api.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-n9juKZ2v5EiBSeW4zIZoFIcPkumQbz76hOVjVNOgJG0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co https://ip-api.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -76,7 +76,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:.78rem}
   .row .nm{font-size:.8rem}
 }
 @media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
-@media (prefers-reduced-motion:reduce){.fill,.step,.donut .slice{transition:none}.brmap path,.jpmap path,.frmap path,.gbmap path,.chmap path{transition:none}}
+@media (prefers-reduced-motion:reduce){.fill,.step,.donut .slice{transition:none}.brmap path,.jpmap path,.frmap path,.gbmap path,.chmap,.nlmap path{transition:none}}
 
 /* filtros (mesclado do Observatório) */
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -166,18 +166,20 @@ td.best{font-weight:700}
 .usmap path.sel,.usmap circle.sel{stroke:#38bdf8;stroke-width:2.5}
 .usmap path.sem,.usmap circle.sem{fill:#1a2635}
 .usmap path.insuf,.usmap circle.insuf{fill:#2a3b4d}
-.jpmap,.frmap,.gbmap,.chmap{width:100%;height:auto;display:block}
+.jpmap,.frmap,.gbmap,.chmap,.nlmap{width:100%;height:auto;display:block}
 .gbmap{max-width:540px;margin:0 auto}
-.jpmap path,.frmap path,.gbmap path,.chmap path{fill:#1a2635;stroke:#0f1722;stroke-width:1.2;cursor:pointer;transition:fill .3s ease}
-.jpmap path:hover,.frmap path:hover,.gbmap path:hover,.chmap path:hover{stroke:#38bdf8;stroke-width:2}
-.jpmap path.sel,.frmap path.sel,.gbmap path.sel,.chmap path.sel{stroke:#38bdf8;stroke-width:2.5}
-.jpmap path.sem,.frmap path.sem,.gbmap path.sem,.chmap path.sem{fill:#1a2635}
-.jpmap path.insuf,.frmap path.insuf,.gbmap path.insuf,.chmap path.insuf{fill:#2a3b4d}
-.jpmap .maplabel,.frmap .maplabel,.gbmap .maplabel,.chmap .maplabel{dominant-baseline:central}
+.nlmap{max-width:460px;margin:0 auto}
+.nlmap .maplabel{font-size:15px}
+.jpmap path,.frmap path,.gbmap path,.chmap,.nlmap path{fill:#1a2635;stroke:#0f1722;stroke-width:1.2;cursor:pointer;transition:fill .3s ease}
+.jpmap path:hover,.frmap path:hover,.gbmap path:hover,.chmap,.nlmap path:hover{stroke:#38bdf8;stroke-width:2}
+.jpmap path.sel,.frmap path.sel,.gbmap path.sel,.chmap,.nlmap path.sel{stroke:#38bdf8;stroke-width:2.5}
+.jpmap path.sem,.frmap path.sem,.gbmap path.sem,.chmap,.nlmap path.sem{fill:#1a2635}
+.jpmap path.insuf,.frmap path.insuf,.gbmap path.insuf,.chmap,.nlmap path.insuf{fill:#2a3b4d}
+.jpmap .maplabel,.frmap .maplabel,.gbmap .maplabel,.chmap,.nlmap .maplabel{dominant-baseline:central}
 .frmap .maplabel{font-size:14px}
 .gbmap .maplabel{font-size:17px}
-#mapaBR,#mapaUS,#mapaJP,#mapaFR,#mapaGB,#mapaCH{display:flex;flex-direction:column;gap:12px}
-#mapaBR[hidden],#mapaUS[hidden],#mapaJP[hidden],#mapaFR[hidden],#mapaGB[hidden],#mapaCH[hidden]{display:none}
+#mapaBR,#mapaUS,#mapaJP,#mapaFR,#mapaGB,#mapaCH,#mapaNL{display:flex;flex-direction:column;gap:12px}
+#mapaBR[hidden],#mapaUS[hidden],#mapaJP[hidden],#mapaFR[hidden],#mapaGB[hidden],#mapaCH,#mapaNL[hidden]{display:none}
 .maplabel{font-size:11px;font-weight:600;fill:#e6edf5;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#0f1722;stroke-width:3px;stroke-linejoin:round}
 .maplabel.dim{fill:#7d91a6}
 .legenda{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:.75rem;margin-top:10px}
@@ -241,7 +243,7 @@ td.best{font-weight:700}
   #jpSteps .step{min-height:48px}
   #frSteps .step{min-height:48px}
   #gbSteps .step{min-height:48px}
-  #chSteps .step{min-height:48px}
+  #chSteps .step,#nlSteps .step{min-height:48px}
   .paismenu select{min-height:52px}
   .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
   #mapa-tabEstados{min-width:560px}
@@ -293,6 +295,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <option value="FR">França</option>
       <option value="GB">Reino Unido</option>
       <option value="CH">Suíça</option>
+      <option value="NL">Países Baixos</option>
     </select>
   </div>
   <p class="hint pais-hint">O país é detectado automaticamente e vale para a página inteira. Você pode mudar no menu; a escolha fica salva neste navegador.</p>
@@ -353,7 +356,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
 
 
-  <!-- Mapas por país: Brasil, Estados Unidos, Japão, França, Reino Unido e Suíça -->
+  <!-- Mapas por país: Brasil, Estados Unidos, Japão, França, Reino Unido, Suíça e Países Baixos -->
 <div id="mapaBR">
   <!-- Mapa de qualidade (mesclado do Mapa) -->
   <div class="steps" id="mapaSteps" role="group" aria-label="Métrica do mapa">
@@ -960,7 +963,73 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </section>
 </div>
 
-  <section class="panel" id="distribuicoes" aria-live="polite">
+  
+<div id="mapaNL" hidden>
+  <div class="steps" id="nlSteps" role="group" aria-label="Métrica do mapa">
+    <button class="step" data-m="d" aria-pressed="true">Download</button>
+    <button class="step" data-m="p" aria-pressed="false">Latência</button>
+  </div>
+
+<section class="panel" aria-live="polite">
+    <h2>Mapa dos Países Baixos por província</h2>
+    <p class="sub">Toque em uma província para ver o detalhe. A cor mostra a métrica selecionada; províncias sem dados ou com poucos testes ficam em cinza.</p>
+    <div class="grid" id="nl-stats"></div>
+    <div id="nl-aviso"></div>
+    <svg class="nlmap" viewBox="0 0 600.0 714.0" role="img" aria-label="Mapa dos Países Baixos por província">
+<path data-uf="DR" d="M580.3 182.1 L577.4 195.0 L574.8 231.4 L571.9 236.8 L564.0 234.1 L556.3 235.2 L548.1 232.8 L533.3 233.0 L525.3 236.6 L521.7 230.2 L508.4 225.0 L503.9 225.8 L494.4 231.8 L494.5 240.5 L487.1 237.2 L483.1 238.9 L480.0 236.3 L473.4 238.7 L463.8 226.2 L455.7 226.2 L447.1 221.5 L443.9 223.4 L441.1 222.6 L433.5 205.7 L445.4 193.4 L433.4 179.0 L454.6 160.7 L462.2 161.6 L467.4 165.1 L474.9 160.1 L480.1 152.1 L480.8 149.6 L478.9 145.7 L470.5 134.5 L468.5 125.6 L461.1 121.9 L461.4 118.4 L465.9 118.7 L473.2 101.6 L486.2 89.8 L495.9 93.2 L511.6 115.0 L522.1 111.6 L528.6 113.4 L559.0 144.7 L575.0 164.1 L571.8 174.7 L576.6 177.1 L580.3 182.1 Z"><title>DR</title></path>
+<path data-uf="FL" d="M372.7 182.8 L378.1 187.8 L379.7 191.7 L398.3 203.7 L401.2 207.9 L404.6 220.9 L401.7 225.2 L412.8 229.7 L416.3 233.9 L403.8 239.2 L396.8 238.5 L387.1 244.1 L392.3 267.4 L390.6 273.7 L384.4 283.9 L377.5 290.7 L359.3 298.9 L350.9 305.0 L347.6 308.3 L340.3 325.5 L334.8 327.4 L323.7 328.8 L301.4 314.9 L282.2 312.5 L273.6 303.4 L273.4 295.2 L282.2 287.0 L287.5 287.0 L283.5 275.9 L275.9 264.8 L272.1 247.9 L298.1 231.1 L300.6 221.6 L305.4 218.3 L313.2 220.8 L315.0 195.1 L344.3 194.5 L359.6 183.8 L372.7 182.8 Z"><title>FL</title></path>
+<path data-uf="FR" d="M285.3 139.5 L306.0 120.7 L316.4 117.1 L327.0 85.7 L335.9 76.5 L341.6 74.1 L349.5 64.9 L360.1 62.5 L365.6 57.9 L410.2 38.6 L442.2 37.4 L439.7 43.7 L441.2 49.2 L449.7 54.2 L455.8 54.2 L456.2 62.1 L457.9 63.3 L452.8 68.6 L447.1 80.7 L448.4 85.7 L440.6 97.5 L440.3 108.4 L443.8 112.0 L454.5 114.0 L461.4 118.4 L461.1 121.9 L468.5 125.6 L470.5 134.5 L480.8 149.6 L475.8 159.1 L467.4 165.1 L462.2 161.6 L454.6 160.7 L433.4 179.0 L421.3 182.6 L418.2 187.2 L412.1 186.8 L406.8 182.0 L401.9 184.1 L399.0 188.4 L394.4 191.1 L387.9 190.7 L385.5 188.8 L379.7 191.7 L378.1 187.8 L372.7 182.8 L363.4 183.0 L355.9 185.5 L344.3 194.5 L315.3 195.3 L297.9 176.0 L285.3 139.5 Z M238.4 85.7 L255.2 68.1 L265.8 62.1 L273.6 63.1 L273.6 64.9 L263.0 67.7 L243.3 87.8 L238.4 85.7 Z M323.3 32.5 L348.5 26.5 L344.9 31.4 L331.4 33.3 L332.4 36.9 L330.3 38.0 L323.9 38.5 L289.8 52.2 L285.3 52.1 L283.4 48.2 L285.2 43.9 L296.3 38.5 L320.8 34.4 L323.3 32.5 Z M362.4 22.9 L399.7 21.4 L406.1 24.6 L390.7 28.1 L374.6 28.1 L363.1 32.5 L359.2 31.6 L356.4 27.8 L357.4 24.1 L360.0 21.9 L362.4 22.9 Z M446.2 12.5 L461.6 11.2 L466.0 12.5 L466.0 14.2 L437.1 22.7 L434.0 26.5 L432.3 19.4 L436.2 16.1 L446.2 12.5 Z"><title>FR</title></path>
+<path data-uf="GE" d="M533.4 368.2 L530.1 369.7 L524.1 378.8 L519.2 380.5 L518.1 383.1 L518.4 387.0 L534.5 395.5 L539.3 401.0 L539.6 405.9 L529.1 419.1 L524.9 421.4 L511.1 421.9 L495.6 427.2 L485.3 434.4 L472.2 431.4 L472.8 439.7 L466.9 441.3 L466.5 437.3 L458.0 434.9 L454.4 429.8 L448.3 430.8 L433.0 422.1 L427.7 425.0 L437.5 436.0 L426.3 433.0 L402.5 442.7 L402.0 445.0 L405.5 447.7 L407.6 452.6 L407.3 457.8 L404.0 460.6 L396.0 452.4 L391.9 453.6 L391.8 457.0 L375.8 456.2 L360.4 446.6 L357.6 440.6 L350.6 439.0 L340.6 440.6 L335.4 437.8 L326.1 442.5 L319.8 442.0 L316.7 443.7 L314.6 452.9 L306.9 460.0 L278.3 463.2 L276.9 462.7 L278.7 454.5 L272.9 450.5 L267.4 451.0 L259.2 443.8 L258.0 433.7 L262.5 433.4 L276.1 427.3 L275.7 423.4 L285.8 404.3 L291.8 403.9 L296.9 401.2 L305.7 406.1 L313.5 401.7 L322.8 402.5 L329.3 399.0 L336.0 400.4 L348.0 407.7 L353.3 409.0 L353.4 401.5 L346.5 391.0 L343.5 369.2 L341.0 369.8 L340.7 374.9 L336.7 377.6 L330.3 374.9 L334.9 366.9 L336.6 367.0 L337.2 361.2 L331.3 355.0 L324.3 353.0 L323.4 351.3 L325.7 346.1 L319.2 340.0 L321.0 327.8 L323.7 328.8 L340.3 325.5 L347.6 308.3 L350.9 305.0 L359.3 298.9 L377.5 290.7 L384.4 283.9 L390.6 273.7 L392.4 263.3 L396.3 263.6 L401.5 272.9 L403.7 274.1 L418.0 266.0 L420.9 267.5 L428.0 277.0 L434.2 289.5 L434.2 293.1 L431.9 299.2 L425.9 301.7 L426.8 304.5 L423.8 314.1 L429.8 319.7 L432.5 330.7 L435.6 332.6 L435.3 336.1 L437.2 338.5 L441.2 335.5 L463.5 337.5 L472.7 333.2 L477.3 333.7 L490.4 350.8 L505.4 350.3 L507.6 353.9 L515.0 353.0 L517.8 355.8 L516.4 363.5 L533.4 368.2 Z"><title>GE</title></path>
+<path data-uf="GR" d="M599.4 79.5 L599.5 94.8 L595.9 106.8 L599.4 133.2 L597.7 150.4 L594.3 158.9 L580.3 182.1 L576.6 177.1 L571.8 174.7 L575.0 164.1 L559.0 144.7 L527.7 112.7 L522.1 111.6 L511.6 115.0 L495.9 93.2 L486.2 89.8 L477.7 96.6 L473.2 101.6 L468.4 114.3 L464.6 119.4 L454.5 114.0 L445.1 112.5 L441.7 110.2 L439.5 102.9 L440.6 97.5 L448.0 86.8 L447.1 80.7 L452.2 69.7 L457.9 63.0 L456.2 62.1 L455.8 54.2 L449.7 54.2 L441.2 49.2 L439.7 43.7 L442.2 37.4 L455.9 36.9 L461.7 40.4 L467.0 36.9 L490.2 30.3 L527.0 24.8 L542.4 27.3 L548.3 31.5 L553.6 52.4 L561.0 58.9 L572.2 64.0 L574.9 63.1 L578.1 65.1 L582.4 63.1 L580.5 66.7 L581.6 74.0 L586.4 76.7 L599.4 79.5 Z M481.9 0.4 L492.7 3.7 L490.6 5.6 L485.0 3.7 L481.9 0.4 Z"><title>GR</title></path>
+<path data-uf="LI" d="M404.8 460.3 L403.7 464.0 L409.8 464.5 L416.6 469.7 L414.5 476.8 L418.1 481.5 L428.6 486.2 L426.0 495.5 L426.7 498.6 L443.3 520.5 L445.2 533.4 L443.2 548.6 L445.6 551.4 L443.3 562.4 L436.2 569.1 L423.3 591.1 L422.0 596.1 L422.7 606.5 L426.3 608.6 L434.1 603.1 L437.7 604.4 L432.9 608.1 L436.1 611.2 L410.5 630.9 L403.5 642.0 L400.6 642.4 L394.5 636.7 L390.2 639.0 L393.6 658.7 L401.9 655.6 L408.2 657.3 L413.8 656.6 L413.2 667.8 L423.1 673.4 L422.0 687.3 L420.3 689.5 L414.6 690.4 L412.9 700.5 L410.7 702.7 L408.3 702.1 L412.7 710.1 L412.4 713.4 L380.9 712.9 L374.6 707.5 L369.1 712.7 L364.6 710.7 L366.5 701.9 L357.2 696.9 L354.6 693.0 L354.3 687.3 L365.5 674.4 L369.9 672.4 L376.4 660.2 L369.9 660.2 L378.5 643.9 L376.4 641.0 L377.6 635.1 L380.6 635.9 L381.8 634.3 L383.8 629.0 L382.8 625.4 L389.2 623.6 L385.6 619.7 L388.3 614.6 L386.5 610.2 L379.1 611.2 L371.2 603.2 L360.0 604.4 L354.7 599.9 L343.2 594.8 L353.2 591.0 L355.5 580.6 L362.6 569.5 L393.7 560.0 L403.0 552.1 L393.8 536.4 L387.9 505.8 L401.3 508.5 L413.1 505.1 L418.4 508.2 L420.9 506.0 L417.2 492.2 L410.4 483.3 L411.4 480.8 L409.0 478.1 L406.9 468.9 L395.7 464.7 L394.9 458.5 L391.8 457.0 L391.9 453.6 L395.6 452.3 L400.1 457.8 L404.8 460.3 Z"><title>LI</title></path>
+<path data-uf="NB" d="M229.7 544.8 L228.5 540.4 L229.8 529.1 L222.8 524.1 L215.4 526.5 L203.3 541.6 L199.6 543.7 L185.7 543.2 L182.7 541.0 L184.5 531.1 L181.3 528.6 L168.4 532.5 L160.2 537.4 L162.1 539.5 L160.6 545.9 L166.3 554.9 L165.5 559.3 L162.6 560.9 L155.3 560.4 L145.2 556.2 L142.3 543.5 L142.5 537.0 L145.6 536.2 L147.7 530.4 L146.4 524.9 L143.2 520.8 L137.3 517.9 L139.5 508.8 L133.8 500.1 L133.0 495.2 L130.4 493.2 L132.2 487.8 L153.4 483.0 L159.5 478.8 L164.3 470.0 L186.3 473.1 L201.8 467.2 L206.7 467.1 L216.8 453.2 L224.6 446.0 L237.1 444.6 L243.1 439.1 L258.7 440.3 L259.2 443.8 L267.4 451.0 L272.9 450.5 L278.7 454.5 L276.9 462.7 L278.3 463.2 L309.8 458.5 L314.6 452.9 L316.7 443.7 L319.8 442.0 L326.1 442.5 L335.4 437.8 L340.6 440.6 L350.6 439.0 L357.6 440.6 L360.4 446.6 L375.8 456.2 L391.8 457.0 L394.9 458.5 L395.7 464.7 L406.9 468.9 L409.0 478.1 L411.4 480.8 L410.4 483.3 L417.2 492.2 L420.9 503.9 L418.4 508.2 L413.1 505.1 L401.3 508.5 L387.9 505.8 L393.8 536.4 L403.0 552.1 L393.7 560.0 L362.6 569.5 L355.5 580.6 L353.2 591.0 L343.2 594.8 L340.7 583.3 L334.2 577.1 L330.8 576.7 L317.9 584.2 L290.9 584.2 L290.8 575.1 L288.1 571.6 L279.1 571.8 L276.5 570.3 L273.3 560.8 L267.9 554.8 L267.5 546.8 L269.8 538.5 L266.7 532.5 L261.6 528.8 L259.2 529.4 L254.2 540.5 L246.7 549.4 L243.3 550.3 L234.4 546.7 L223.5 546.3 L220.2 544.9 L221.1 541.8 L229.7 544.8 Z"><title>NB</title></path>
+<path data-uf="NH" d="M180.6 310.4 L194.5 267.1 L201.1 217.8 L205.8 193.5 L212.4 176.6 L215.8 152.2 L217.6 150.0 L227.2 151.5 L228.8 150.0 L229.9 151.9 L227.6 159.7 L231.2 164.3 L237.6 166.2 L243.7 165.8 L253.9 158.1 L269.5 153.5 L285.3 139.5 L297.9 176.0 L315.0 195.1 L313.2 220.8 L305.4 218.3 L300.6 221.6 L298.1 231.1 L272.1 247.9 L275.9 264.8 L283.5 275.9 L287.5 287.0 L282.2 287.0 L273.4 295.2 L273.6 303.4 L282.2 312.5 L301.4 314.9 L314.6 323.9 L298.4 325.8 L288.8 348.2 L285.7 350.4 L277.1 349.9 L264.3 353.1 L262.6 343.9 L266.4 335.5 L262.0 328.0 L267.5 324.9 L258.7 325.4 L255.2 323.3 L246.9 325.9 L243.5 330.9 L237.3 331.8 L216.2 342.9 L212.1 336.3 L192.0 341.8 L186.9 339.9 L186.6 338.0 L189.9 327.1 L196.5 316.2 L186.9 316.5 L179.2 313.0 L180.6 310.4 Z M240.6 113.6 L240.6 115.2 L243.7 115.2 L240.6 122.5 L236.3 129.0 L228.9 135.0 L225.4 141.7 L220.2 143.2 L214.7 141.0 L211.7 134.6 L215.8 120.4 L219.6 114.2 L227.0 108.0 L234.6 94.1 L239.5 94.4 L240.1 95.8 L239.5 99.6 L243.3 107.6 L243.3 111.6 L240.6 113.6 Z"><title>NH</title></path>
+<path data-uf="OV" d="M525.3 236.6 L522.6 238.6 L523.9 241.2 L522.9 247.7 L529.1 253.6 L517.9 258.2 L521.5 275.0 L528.7 280.6 L553.5 286.1 L561.5 284.7 L564.9 281.2 L574.4 296.6 L576.6 303.1 L575.3 312.4 L571.0 323.5 L573.2 337.3 L566.2 341.5 L557.8 352.2 L551.1 355.1 L542.7 367.2 L533.4 368.2 L516.4 363.5 L517.9 359.7 L517.1 354.1 L513.8 352.7 L507.6 353.9 L505.4 350.3 L490.4 350.8 L477.3 333.7 L472.7 333.2 L463.5 337.5 L441.2 335.5 L438.1 338.6 L436.0 337.3 L435.6 332.6 L432.5 330.7 L429.8 319.7 L423.8 314.1 L426.8 304.5 L425.9 301.7 L431.9 299.2 L434.2 293.1 L434.2 289.5 L428.0 277.0 L420.9 267.5 L418.0 266.0 L408.5 272.6 L402.5 273.7 L396.3 263.6 L392.4 263.3 L389.3 249.1 L387.1 247.2 L388.9 242.1 L396.8 238.5 L403.8 239.2 L416.3 233.9 L412.8 229.7 L401.7 225.2 L404.6 220.9 L401.2 207.9 L398.3 203.7 L379.7 191.7 L385.5 188.8 L387.9 190.7 L394.4 191.1 L399.0 188.4 L401.9 184.1 L406.8 182.0 L412.1 186.8 L418.2 187.2 L421.3 182.6 L433.4 179.0 L445.4 193.4 L433.5 205.7 L438.9 219.7 L441.8 223.1 L447.1 221.5 L455.7 226.2 L463.8 226.2 L473.4 238.7 L480.0 236.3 L483.1 238.9 L487.1 237.2 L494.5 240.5 L494.4 231.8 L503.9 225.8 L508.4 225.0 L521.7 230.2 L525.3 236.6 Z"><title>OV</title></path>
+<path data-uf="ZH" d="M118.7 485.5 L119.0 479.5 L121.0 477.2 L129.0 475.7 L123.4 471.1 L112.6 467.7 L106.7 450.7 L98.5 444.1 L95.6 446.4 L81.4 449.6 L80.0 442.6 L95.6 434.6 L103.9 435.6 L108.8 438.1 L113.5 435.6 L106.4 425.8 L108.2 419.1 L103.0 400.9 L104.9 397.3 L112.2 398.9 L118.2 397.9 L123.5 394.4 L145.8 367.2 L164.8 339.1 L180.6 310.4 L179.2 313.0 L186.9 316.5 L196.5 316.2 L189.9 327.1 L186.9 339.9 L195.8 341.7 L212.1 336.3 L214.5 342.1 L216.2 342.9 L221.1 339.7 L224.9 345.3 L235.9 353.2 L234.5 354.3 L236.0 361.8 L230.1 360.2 L224.7 365.4 L229.2 368.2 L231.2 377.7 L238.2 377.7 L231.0 382.5 L226.0 390.1 L226.7 391.7 L233.8 390.7 L234.5 393.8 L229.9 396.7 L239.7 410.8 L240.8 409.2 L245.9 408.7 L255.6 400.9 L262.0 402.4 L267.3 397.7 L275.8 395.4 L281.3 402.5 L285.8 404.3 L275.7 423.4 L276.1 427.3 L262.5 433.4 L258.0 433.7 L258.7 440.3 L243.1 439.1 L237.1 444.6 L224.6 446.0 L216.8 453.2 L206.7 467.1 L201.8 467.2 L186.3 473.1 L164.3 470.0 L159.5 478.8 L153.4 483.0 L132.1 487.9 L121.8 482.7 L118.7 485.5 Z"><title>ZH</title></path>
+<path data-uf="UT" d="M321.0 327.8 L319.2 340.0 L325.7 346.1 L323.4 351.3 L324.3 353.0 L331.3 355.0 L337.2 361.2 L336.6 367.0 L334.9 366.9 L330.3 374.9 L336.7 377.6 L340.7 374.9 L341.0 369.8 L343.5 369.2 L346.5 391.0 L353.4 401.5 L353.3 409.0 L348.0 407.7 L336.0 400.4 L329.3 399.0 L322.8 402.5 L313.5 401.7 L305.7 406.1 L296.9 401.2 L291.8 403.9 L284.3 404.0 L281.3 402.5 L277.7 396.9 L273.6 394.9 L267.3 397.7 L262.0 402.4 L255.6 400.9 L245.9 408.7 L240.8 409.2 L239.7 410.8 L229.9 396.7 L234.5 393.8 L233.8 390.7 L226.7 391.7 L226.0 390.1 L231.0 382.5 L238.2 377.7 L231.2 377.7 L229.2 368.2 L224.7 365.4 L230.1 360.2 L236.0 361.8 L234.5 354.3 L235.9 353.2 L224.9 345.3 L221.1 339.7 L228.4 337.5 L237.3 331.8 L243.5 330.9 L246.9 325.9 L255.2 323.3 L258.7 325.4 L267.5 324.9 L262.0 328.0 L266.4 335.5 L262.6 343.9 L264.3 353.1 L277.1 349.9 L285.7 350.4 L288.8 348.2 L299.1 325.4 L314.4 323.9 L321.0 327.8 Z"><title>UT</title></path>
+<path data-uf="ZE" d="M16.3 590.0 L6.6 587.2 L2.8 583.0 L0.6 576.6 L0.0 554.6 L27.5 544.3 L29.9 544.0 L39.8 550.6 L55.0 555.0 L63.3 561.0 L75.5 562.7 L94.5 555.5 L98.9 545.6 L105.9 547.2 L112.4 555.8 L120.4 558.6 L125.8 559.1 L129.5 554.0 L135.9 556.4 L133.8 565.9 L127.7 574.5 L120.0 580.7 L90.0 597.5 L71.6 597.7 L67.3 594.1 L66.5 585.2 L40.5 576.1 L25.7 578.5 L24.0 580.3 L23.7 588.9 L16.3 590.0 Z M145.2 556.2 L141.5 555.3 L139.6 544.6 L138.0 543.5 L132.7 546.9 L118.7 546.5 L112.4 543.5 L103.8 535.9 L94.7 534.1 L86.2 547.0 L74.5 550.6 L68.5 545.2 L59.1 540.5 L53.0 534.5 L40.6 536.8 L29.0 533.2 L22.7 522.6 L17.5 518.1 L15.2 511.2 L32.9 498.8 L78.2 494.7 L83.0 498.5 L86.7 505.3 L81.4 508.8 L81.4 510.3 L96.3 511.9 L103.9 515.0 L110.3 520.8 L117.8 536.7 L121.5 537.8 L129.6 536.6 L132.7 538.2 L142.5 537.0 L143.0 551.3 L145.2 556.2 Z M137.3 517.9 L125.3 514.0 L115.6 514.0 L99.6 499.9 L112.0 494.8 L130.0 496.7 L138.4 505.6 L139.4 511.9 L137.3 517.9 Z M130.4 493.2 L122.6 492.3 L119.8 489.7 L118.7 485.5 L121.8 482.7 L132.2 487.8 L130.4 493.2 Z M107.1 475.7 L116.6 479.6 L115.3 486.3 L110.0 489.2 L95.2 491.4 L86.1 486.8 L83.6 480.1 L71.7 472.2 L69.6 472.0 L64.8 477.6 L54.7 477.0 L52.6 473.9 L53.0 465.7 L58.7 462.0 L72.5 459.8 L92.0 461.6 L98.0 464.4 L107.1 475.7 Z"><title>ZE</title></path>
+<text class="maplabel" x="509.5" y="177.0">DR</text>
+<text class="maplabel" x="338.9" y="254.4">FL</text>
+<text class="maplabel" x="383.8" y="123.9">FR</text>
+<text class="maplabel" x="403.4" y="379.7">GE</text>
+<text class="maplabel" x="527.4" y="86.3">GR</text>
+<text class="maplabel" x="400.7" y="599.9">LI</text>
+<text class="maplabel" x="286.8" y="507.8">NB</text>
+<text class="maplabel" x="246.5" y="248.9">NH</text>
+<text class="maplabel" x="480.7" y="282.4">OV</text>
+<text class="maplabel" x="180.1" y="411.3">ZH</text>
+<text class="maplabel" x="284.0" y="369.7">UT</text>
+<text class="maplabel" x="65.2" y="570.2">ZE</text>
+</svg>
+    <div class="legenda" id="nl-legenda"></div>
+  </section>
+
+<section class="panel" aria-live="polite">
+    <h2 id="nl-detTitulo">Detalhe da província</h2>
+    <p class="sub" id="nl-detSub">Toque em uma província no mapa ou na tabela.</p>
+    <div class="grid" id="nl-detStats"></div>
+  </section>
+
+<section class="panel" aria-live="polite">
+    <h2>Todas as províncias</h2>
+    <p class="sub">Velocidade e latência médias por província. O mínimo para uma província ser considerada confiável é 10 testes.</p>
+    <div class="tw">
+      <table id="nl-tabRegioes">
+        <thead><tr><th>Província</th><th>Testes</th><th>Download</th><th>Upload</th><th>Ping</th><th>Jitter</th><th>Status</th></tr></thead>
+        <tbody id="nl-tbRegioes"></tbody>
+      </table>
+    </div>
+    <button class="btn" id="nl-verTodas" type="button" style="margin-top:12px" hidden>Ver todas as 12 províncias</button>
+    <div id="nl-tabState"></div>
+  </section>
+<section class="panel" aria-live="polite">
+    <h2>Grandes regiões dos Países Baixos</h2>
+    <p class="sub">Download médio por grande região. Regiões com menos de 10 testes aparecem como “amostra insuficiente”. O mapa por província está na seção acima.</p>
+    <div class="grid" id="nl-regioes"></div>
+  </section>
+</div>
+
+<section class="panel" id="distribuicoes" aria-live="polite">
     <h2>Medições por dia</h2>
     <p class="sub">Quantidade de testes feitos em cada dia (últimos 14 dias com medições)</p>
     <div class="evo" id="perDay"></div>
@@ -988,7 +1057,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <details class="panel method" id="metodologia">
     <summary>Metodologia do mapa</summary>
     <h3>De onde vem a região de cada teste</h3>
-    <p>A região de cada teste (só o código — UF no Brasil, por exemplo RS ou SP; estado nos Estados Unidos, por exemplo CA ou TX; província no Japão, por exemplo 13 para Tóquio; região na França, por exemplo IDF; região no Reino Unido, por exemplo UKI para Londres; cantão na Suíça, por exemplo ZH para Zurique) é identificada a partir do endereço IP do teste ou do GPS do aparelho, quando o usuário permite a localização. Testes feitos antes de 11 de dezembro de 2026 não têm região registrada e aparecem como “não identificado” — por isso os mapas nascem quase vazios e vão se preenchendo com os testes novos.</p>
+    <p>A região de cada teste (só o código — UF no Brasil, por exemplo RS ou SP; estado nos Estados Unidos, por exemplo CA ou TX; província no Japão, por exemplo 13 para Tóquio; região na França, por exemplo IDF; região no Reino Unido, por exemplo UKI para Londres; cantão na Suíça, por exemplo ZH para Zurique; província nos Países Baixos, por exemplo NH para Holanda do Norte) é identificada a partir do endereço IP do teste ou do GPS do aparelho, quando o usuário permite a localização. Testes feitos antes de 11 de dezembro de 2026 não têm região registrada e aparecem como “não identificado” — por isso os mapas nascem quase vazios e vão se preenchendo com os testes novos.</p>
     <h3>Quantidade mínima de amostras</h3>
     <p>Cada estado, província ou região precisa de pelo menos 10 testes no período para ser considerado confiável. Com menos que isso, aparece como “amostra insuficiente”: os valores são mostrados, mas não são usados para destacar o melhor estado, província, região ou cantão nem para colorir o mapa com a cor cheia. Os agrupamentos (regiões do Brasil, dos Estados Unidos e do Japão e países do Reino Unido) seguem o mesmo mínimo de 10 testes.</p>
     <h3>O que as cores significam</h3>
@@ -1007,7 +1076,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <h3>Fontes e fórmulas</h3>
     <p>Todos os números vêm do histórico público de testes, sem nenhuma estimativa: médias aritméticas simples, percentis calculados sobre os testes reais (P50, P90 e P95 do download) e contagens diretas. A nota geral das operadoras segue a fórmula do ranking de provedores. O detalhe de cada fórmula está na <a href="/sobre/#metodologia">metodologia do teste</a>.</p>
     <h3>Limites e representatividade</h3>
-    <p>A amostra é o conjunto de testes feitos neste site — pequena e concentrada no começo. Grupos com poucos testes aparecem como “amostra insuficiente” e nunca são apresentados como conclusões. A região (UF no Brasil, estado nos Estados Unidos, província no Japão, região na França e no Reino Unido e cantão na Suíça) só passou a ser registrada em 11 de dezembro de 2026, então os mapas nascem vazios e se preenchem com os testes novos. Nenhum dado pessoal é exibido: só estatísticas agregadas, sem IP, sem coordenadas, sem cidade e sem informações que permitam identificar quem fez cada teste.</p>
+    <p>A amostra é o conjunto de testes feitos neste site — pequena e concentrada no começo. Grupos com poucos testes aparecem como “amostra insuficiente” e nunca são apresentados como conclusões. A região (UF no Brasil, estado nos Estados Unidos, província no Japão, região na França e no Reino Unido, cantão na Suíça e província nos Países Baixos) só passou a ser registrada em 11 de dezembro de 2026, então os mapas nascem vazios e se preenchem com os testes novos. Nenhum dado pessoal é exibido: só estatísticas agregadas, sem IP, sem coordenadas, sem cidade e sem informações que permitam identificar quem fez cada teste.</p>
   </details>
 
   <p class="note">Todos os valores são calculados a partir das medições reais guardadas no banco de dados. Nenhum dado pessoal é exibido.</p>
@@ -1066,14 +1135,14 @@ function shortName(name){
 }
 function normHist(list){
   if(!Array.isArray(list))return[];
-  return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp),dev:safeTxt(r.dev),uf:safeUF(r.uf),us:safeUF(r.us),jp:safeReg(r.jp),fr:safeReg(r.fr),gb:safeReg(r.gb),ch:safeUF(r.ch)})).filter(r=>r.at>0).slice(0,200);
+  return list.filter(r=>r&&isFinite(+r.d)&&isFinite(+r.u)&&isFinite(+r.p)).map(r=>({at:+r.at||0,d:+r.d,u:+r.u,p:+r.p,jit:isFinite(+r.jit)?+r.jit:0,cc:safeCC(r.cc),brw:safeTxt(r.brw),isp:safeTxt(r.isp),dev:safeTxt(r.dev),uf:safeUF(r.uf),us:safeUF(r.us),jp:safeReg(r.jp),fr:safeReg(r.fr),gb:safeReg(r.gb),ch:safeUF(r.ch),nl:safeUF(r.nl)})).filter(r=>r.at>0).slice(0,200);
 }
 let hist=[], fbReady=false, histState="loading";
 let periodDays=0, paisSel="BR";
-const PAIS_NOME={BR:"Brasil",US:"Estados Unidos",JP:"Japão",FR:"França",GB:"Reino Unido",CH:"Suíça"};
-const PAIS_DE={BR:"do Brasil",US:"dos Estados Unidos",JP:"do Japão",FR:"da França",GB:"do Reino Unido",CH:"da Suíça"};
-const PAIS_CAMPO={BR:"uf",US:"us",JP:"jp",FR:"fr",GB:"gb",CH:"ch"};
-const PAIS_REG_TXT={BR:"com UF registrada",US:"com estado registrado",JP:"com província registrada",FR:"com região registrada",GB:"com região registrada",CH:"com cantão registrado"};
+const PAIS_NOME={BR:"Brasil",US:"Estados Unidos",JP:"Japão",FR:"França",GB:"Reino Unido",CH:"Suíça",NL:"Países Baixos"};
+const PAIS_DE={BR:"do Brasil",US:"dos Estados Unidos",JP:"do Japão",FR:"da França",GB:"do Reino Unido",CH:"da Suíça",NL:"dos Países Baixos"};
+const PAIS_CAMPO={BR:"uf",US:"us",JP:"jp",FR:"fr",GB:"gb",CH:"ch",NL:"nl"};
+const PAIS_REG_TXT={BR:"com UF registrada",US:"com estado registrado",JP:"com província registrada",FR:"com região registrada",GB:"com região registrada",CH:"com cantão registrado",NL:"com província registrada"};
 function paisNome(){return PAIS_NOME[paisSel];}
 function semTestesPais(){return "Nenhuma medição "+PAIS_DE[paisSel]+" neste período.";}
 function atualizarAvisoPais(){var a=$("avisoPais");if(a)a.innerHTML="<b>O que este painel representa.</b> Os números abaixo são as medições feitas por quem usou o teste de velocidade neste site, só do país selecionado ("+paisNome()+"). Eles descrevem os testes coletados aqui — não são uma amostra representativa "+PAIS_DE[paisSel]+" nem de toda a base de clientes de nenhuma operadora.";}
@@ -1599,7 +1668,7 @@ function usRefresh(fh){
   usRenderRegioes(fh);
 }
 /* mapas do Japão, da França, do Reino Unido e da Suíça (renderizador genérico, mesmo padrão do Brasil/EUA) */
-const MAPAS_NOVOS=[{"prefix":"jp","campo":"jp","nomes":{"01":"Hokkaido","02":"Aomori","03":"Iwate","04":"Miyagi","05":"Akita","06":"Yamagata","07":"Fukushima","08":"Ibaraki","09":"Tochigi","10":"Gunma","11":"Saitama","12":"Chiba","13":"Tóquio","14":"Kanagawa","15":"Niigata","16":"Toyama","17":"Ishikawa","18":"Fukui","19":"Yamanashi","20":"Nagano","21":"Gifu","22":"Shizuoka","23":"Aichi","24":"Mie","25":"Shiga","26":"Quioto","27":"Osaka","28":"Hyogo","29":"Nara","30":"Wakayama","31":"Tottori","32":"Shimane","33":"Okayama","34":"Hiroshima","35":"Yamaguchi","36":"Tokushima","37":"Kagawa","38":"Ehime","39":"Kochi","40":"Fukuoka","41":"Saga","42":"Nagasaki","43":"Kumamoto","44":"Oita","45":"Miyazaki","46":"Kagoshima","47":"Okinawa"},"detTitulo":"Detalhe da província","detSub":"Toque em uma província no mapa ou na tabela.","coluna":"Província","neste":"nesta província","statsCom":"Províncias com dados","statsDe":"de 47 províncias","statsTestes":"Testes com província","semMapa":"Nenhum teste do Japão com província registrada neste período — os testes novos passam a alimentar o mapa. Volte em alguns dias.","verTodas":"Ver todas as 47 províncias","grupos":{"Hokkaido":["01"],"Tohoku":["02","03","04","05","06","07"],"Kanto":["08","09","10","11","12","13","14"],"Chubu":["15","16","17","18","19","20","21","22","23"],"Kansai":["24","25","26","27","28","29","30"],"Chugoku":["31","32","33","34","35"],"Shikoku":["36","37","38","39"],"Kyushu e Okinawa":["40","41","42","43","44","45","46","47"]},"grupoSem":"A província só passou a ser registrada em 11 de dezembro de 2026."},{"prefix":"fr","campo":"fr","nomes":{"ARA":"Auvérnia-Ródano-Alpes","BFC":"Borgonha-Franco-Condado","BRE":"Bretanha","CVL":"Centro-Vale do Loire","COR":"Córsega","GES":"Grande Leste","HDF":"Altos da França","IDF":"Ilha de França","NOR":"Normandia","NAQ":"Nova Aquitânia","OCC":"Occitânia","PDL":"País do Loire","PAC":"Provença-Alpes-Costa Azul"},"detTitulo":"Detalhe da região","detSub":"Toque em uma região no mapa ou na tabela.","coluna":"Região","neste":"nesta região","statsCom":"Regiões com dados","statsDe":"de 13 regiões","statsTestes":"Testes com região","semMapa":"Nenhum teste da França com região registrada neste período — os testes novos passam a alimentar o mapa. Volte em alguns dias.","verTodas":"Ver todas as 13 regiões"},{"prefix":"gb","campo":"gb","nomes":{"UKC":"Nordeste","UKD":"Noroeste","UKE":"Yorkshire e Humber","UKF":"Midlands Orientais","UKG":"Midlands Ocidentais","UKH":"Leste da Inglaterra","UKI":"Londres","UKJ":"Sudeste","UKK":"Sudoeste","UKL":"País de Gales","UKM":"Escócia","UKN":"Irlanda do Norte"},"detTitulo":"Detalhe da região","detSub":"Toque em uma região no mapa ou na tabela.","coluna":"Região","neste":"nesta região","statsCom":"Regiões com dados","statsDe":"de 12 regiões","statsTestes":"Testes com região","semMapa":"Nenhum teste do Reino Unido com região registrada neste período — os testes novos passam a alimentar o mapa. Volte em alguns dias.","verTodas":"Ver todas as 12 regiões","grupos":{"Inglaterra":["UKC","UKD","UKE","UKF","UKG","UKH","UKI","UKJ","UKK"],"Escócia":["UKM"],"País de Gales":["UKL"],"Irlanda do Norte":["UKN"]},"grupoSem":"A região só passou a ser registrada em 11 de dezembro de 2026."},{"prefix":"ch","campo":"ch","nomes":{"ZH":"Zurique","BE":"Berna","LU":"Lucerna","UR":"Uri","SZ":"Schwyz","OW":"Obwalden","NW":"Nidwalden","GL":"Glarus","ZG":"Zug","FR":"Friburgo","SO":"Solothurn","BS":"Basileia-Cidade","BL":"Basileia-Campo","SH":"Schaffhausen","AR":"Appenzell Exterior","AI":"Appenzell Interior","SG":"São Galo","GR":"Grisões","AG":"Argóvia","TG":"Turgóvia","TI":"Ticino","VD":"Vaud","VS":"Valais","NE":"Neuchâtel","GE":"Genebra","JU":"Jura"},"detTitulo":"Detalhe do cantão","detSub":"Toque em um cantão no mapa ou na tabela.","coluna":"Cantão","neste":"neste cantão","statsCom":"Cantões com dados","statsDe":"de 26 cantões","statsTestes":"Testes com cantão","semMapa":"Nenhum teste da Suíça com cantão registrado neste período — os testes novos passam a alimentar o mapa. Volte em alguns dias.","verTodas":"Ver todos os 26 cantões","grupos":{"Região do Lago de Genebra":["VD","VS","GE"],"Espaço Mittelland":["BE","FR","SO","NE","JU"],"Noroeste da Suíça":["BS","BL","AG"],"Zurique":["ZH"],"Suíça Oriental":["GL","SH","AR","AI","SG","GR","TG"],"Suíça Central":["LU","UR","SZ","OW","NW","ZG"],"Ticino":["TI"]},"grupoSem":"O cantão só passou a ser registrado em 11 de dezembro de 2026."}];
+const MAPAS_NOVOS=[{"prefix":"jp","campo":"jp","nomes":{"01":"Hokkaido","02":"Aomori","03":"Iwate","04":"Miyagi","05":"Akita","06":"Yamagata","07":"Fukushima","08":"Ibaraki","09":"Tochigi","10":"Gunma","11":"Saitama","12":"Chiba","13":"Tóquio","14":"Kanagawa","15":"Niigata","16":"Toyama","17":"Ishikawa","18":"Fukui","19":"Yamanashi","20":"Nagano","21":"Gifu","22":"Shizuoka","23":"Aichi","24":"Mie","25":"Shiga","26":"Quioto","27":"Osaka","28":"Hyogo","29":"Nara","30":"Wakayama","31":"Tottori","32":"Shimane","33":"Okayama","34":"Hiroshima","35":"Yamaguchi","36":"Tokushima","37":"Kagawa","38":"Ehime","39":"Kochi","40":"Fukuoka","41":"Saga","42":"Nagasaki","43":"Kumamoto","44":"Oita","45":"Miyazaki","46":"Kagoshima","47":"Okinawa"},"detTitulo":"Detalhe da província","detSub":"Toque em uma província no mapa ou na tabela.","coluna":"Província","neste":"nesta província","statsCom":"Províncias com dados","statsDe":"de 47 províncias","statsTestes":"Testes com província","semMapa":"Nenhum teste do Japão com província registrada neste período — os testes novos passam a alimentar o mapa. Volte em alguns dias.","verTodas":"Ver todas as 47 províncias","grupos":{"Hokkaido":["01"],"Tohoku":["02","03","04","05","06","07"],"Kanto":["08","09","10","11","12","13","14"],"Chubu":["15","16","17","18","19","20","21","22","23"],"Kansai":["24","25","26","27","28","29","30"],"Chugoku":["31","32","33","34","35"],"Shikoku":["36","37","38","39"],"Kyushu e Okinawa":["40","41","42","43","44","45","46","47"]},"grupoSem":"A província só passou a ser registrada em 11 de dezembro de 2026."},{"prefix":"fr","campo":"fr","nomes":{"ARA":"Auvérnia-Ródano-Alpes","BFC":"Borgonha-Franco-Condado","BRE":"Bretanha","CVL":"Centro-Vale do Loire","COR":"Córsega","GES":"Grande Leste","HDF":"Altos da França","IDF":"Ilha de França","NOR":"Normandia","NAQ":"Nova Aquitânia","OCC":"Occitânia","PDL":"País do Loire","PAC":"Provença-Alpes-Costa Azul"},"detTitulo":"Detalhe da região","detSub":"Toque em uma região no mapa ou na tabela.","coluna":"Região","neste":"nesta região","statsCom":"Regiões com dados","statsDe":"de 13 regiões","statsTestes":"Testes com região","semMapa":"Nenhum teste da França com região registrada neste período — os testes novos passam a alimentar o mapa. Volte em alguns dias.","verTodas":"Ver todas as 13 regiões"},{"prefix":"gb","campo":"gb","nomes":{"UKC":"Nordeste","UKD":"Noroeste","UKE":"Yorkshire e Humber","UKF":"Midlands Orientais","UKG":"Midlands Ocidentais","UKH":"Leste da Inglaterra","UKI":"Londres","UKJ":"Sudeste","UKK":"Sudoeste","UKL":"País de Gales","UKM":"Escócia","UKN":"Irlanda do Norte"},"detTitulo":"Detalhe da região","detSub":"Toque em uma região no mapa ou na tabela.","coluna":"Região","neste":"nesta região","statsCom":"Regiões com dados","statsDe":"de 12 regiões","statsTestes":"Testes com região","semMapa":"Nenhum teste do Reino Unido com região registrada neste período — os testes novos passam a alimentar o mapa. Volte em alguns dias.","verTodas":"Ver todas as 12 regiões","grupos":{"Inglaterra":["UKC","UKD","UKE","UKF","UKG","UKH","UKI","UKJ","UKK"],"Escócia":["UKM"],"País de Gales":["UKL"],"Irlanda do Norte":["UKN"]},"grupoSem":"A região só passou a ser registrada em 11 de dezembro de 2026."},{"prefix":"ch","campo":"ch","nomes":{"ZH":"Zurique","BE":"Berna","LU":"Lucerna","UR":"Uri","SZ":"Schwyz","OW":"Obwalden","NW":"Nidwalden","GL":"Glarus","ZG":"Zug","FR":"Friburgo","SO":"Solothurn","BS":"Basileia-Cidade","BL":"Basileia-Campo","SH":"Schaffhausen","AR":"Appenzell Exterior","AI":"Appenzell Interior","SG":"São Galo","GR":"Grisões","AG":"Argóvia","TG":"Turgóvia","TI":"Ticino","VD":"Vaud","VS":"Valais","NE":"Neuchâtel","GE":"Genebra","JU":"Jura"},"detTitulo":"Detalhe do cantão","detSub":"Toque em um cantão no mapa ou na tabela.","coluna":"Cantão","neste":"neste cantão","statsCom":"Cantões com dados","statsDe":"de 26 cantões","statsTestes":"Testes com cantão","semMapa":"Nenhum teste da Suíça com cantão registrado neste período — os testes novos passam a alimentar o mapa. Volte em alguns dias.","verTodas":"Ver todos os 26 cantões","grupos":{"Região do Lago de Genebra":["VD","VS","GE"],"Espaço Mittelland":["BE","FR","SO","NE","JU"],"Noroeste da Suíça":["BS","BL","AG"],"Zurique":["ZH"],"Suíça Oriental":["GL","SH","AR","AI","SG","GR","TG"],"Suíça Central":["LU","UR","SZ","OW","NW","ZG"],"Ticino":["TI"]},"grupoSem":"O cantão só passou a ser registrado em 11 de dezembro de 2026."},{"prefix":"nl","campo":"nl","nomes":{"DR":"Drenthe","FL":"Flevoland","FR":"Frísia","GE":"Guéldria","GR":"Groninga","LI":"Limburgo","NB":"Brabante do Norte","NH":"Holanda do Norte","OV":"Overijssel","ZH":"Holanda do Sul","UT":"Utreque","ZE":"Zelândia"},"detTitulo":"Detalhe da província","detSub":"Toque em uma província no mapa ou na tabela.","coluna":"Província","neste":"nesta província","statsCom":"Províncias com dados","statsDe":"de 12 províncias","statsTestes":"Testes com província","semMapa":"Nenhum teste dos Países Baixos com província registrada neste período — os testes novos passam a alimentar o mapa. Volte em alguns dias.","verTodas":"Ver todas as 12 províncias","grupos":{"Norte dos Países Baixos":["GR","FR","DR"],"Leste dos Países Baixos":["OV","GE","FL"],"Oeste dos Países Baixos":["UT","NH","ZH","ZE"],"Sul dos Países Baixos":["NB","LI"]},"grupoSem":"A província só passou a ser registrada em 11 de dezembro de 2026."}];
 MAPAS_NOVOS.forEach(function(cfg){cfg.by={};cfg.sel=null;cfg.cur="d";});
 function novoRenderStats(cfg,fh){
   if(!fh.length){
@@ -1769,7 +1838,7 @@ MAPAS_NOVOS.forEach(function(cfg){
     var det=$(cfg.prefix+"-detTitulo");if(det)det.scrollIntoView({behavior:"smooth",block:"nearest"});
   });
 });
-const PAISES_SUPORTADOS=["BR","US","JP","FR","GB","CH"];
+const PAISES_SUPORTADOS=["BR","US","JP","FR","GB","CH","NL"];
 const PAIS_PREF_KEY="estatisticas-pais";
 let paisTrocaSeq=0,paisTrocaTimer=null,paisDetectado=null,paisDeteccaoPromise=null,paisControleManual=false;
 function paisValido(c){return PAISES_SUPORTADOS.indexOf(c)>=0;}
@@ -1782,7 +1851,7 @@ function aplicarPais(c){
   $("paisMenu").value=c;
 }
 function todosElementosPais(){
-  return Array.prototype.slice.call(document.querySelectorAll('#avisoPais,#stats,#periodLine,main>section.panel[aria-live="polite"],#mapaBR,#mapaUS,#mapaJP,#mapaFR,#mapaGB,#mapaCH'));
+  return Array.prototype.slice.call(document.querySelectorAll('#avisoPais,#stats,#periodLine,main>section.panel[aria-live="polite"],#mapaBR,#mapaUS,#mapaJP,#mapaFR,#mapaGB,#mapaCH,#mapaNL'));
 }
 function elementosPais(){
   return todosElementosPais().filter(function(el){return !el.hidden&&el.getClientRects().length;});
