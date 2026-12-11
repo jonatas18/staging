@@ -284,10 +284,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 /* tablet (768–1024px): o histórico vira cartões (como no celular), porque a grade de 8 colunas fica apertada na coluna estreita do layout de 2 colunas */
 @media (min-width:760px) and (max-width:1024px){.hist .h{display:none}.hist li[data-i],.hist li.skrow{grid-template-columns:1fr 1fr;gap:6px 14px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}.hist li span{display:block}.hist li span::before{content:attr(data-label);display:block;color:var(--muted);font-size:.75rem}}
 </style>
-<link rel="stylesheet" href="/staging.css">
 </head>
 <body>
-<div class="staging-banner" role="note">AMBIENTE DE TESTE (staging)</div>
 <button class="minibar" id="minibar" type="button" hidden aria-label="Voltar ao medidor de velocidade">
   <span class="mb-phase" id="mb-phase">Preparando…</span>
   <span class="mb-num"><b id="mb-num">0</b><small>Mbps</small></span>
