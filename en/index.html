@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-lLMPpFB3vhEQXbQX9UPenVtZ7nGPK+OB4qSSxPj0Ozc=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-dgIJM2P/IOof7iXhXNevpUeEXaCQWSeSw0LIE8z4y/U=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <title>Internet Speed Test</title>
 <meta name="description" content="Free internet speed test. Measure ping, download and upload and check your connection quality in seconds.">
@@ -829,6 +829,78 @@ function usDoTeste(cc){
     return usFromEstado(g.region);
   }catch(e){return "";}
 }
+// província japonesa do teste (código JIS de 2 dígitos, "01" a "47", só
+// quando o país é o Japão): mesmo padrão da UF — o ipapi devolve o número
+// em region_code e o nome em inglês em region; o ip-api, em region e
+// regionName; o GPS (Nominatim, sem idioma fixo no código) devolve só o
+// nome no idioma do navegador, que pode vir em kanji (東京都) ou romaji
+// (Tokyo, Tokyo-to), convertidos pelas tabelas abaixo. O kanji é conferido
+// no nome bruto, porque normEstado() apaga caracteres não latinos.
+var JP_NOMES={"hokkaido":"01","aomori":"02","iwate":"03","miyagi":"04","akita":"05","yamagata":"06","fukushima":"07","ibaraki":"08","tochigi":"09","gunma":"10","saitama":"11","chiba":"12","tokyo":"13","kanagawa":"14","niigata":"15","toyama":"16","ishikawa":"17","fukui":"18","yamanashi":"19","nagano":"20","gifu":"21","shizuoka":"22","aichi":"23","mie":"24","shiga":"25","kyoto":"26","osaka":"27","hyogo":"28","nara":"29","wakayama":"30","tottori":"31","shimane":"32","okayama":"33","hiroshima":"34","yamaguchi":"35","tokushima":"36","kagawa":"37","ehime":"38","kochi":"39","fukuoka":"40","saga":"41","nagasaki":"42","kumamoto":"43","oita":"44","miyazaki":"45","kagoshima":"46","okinawa":"47","toquio":"13","quioto":"26"};
+var JP_KANJI={"北海道":"01","青森県":"02","青森":"02","岩手県":"03","岩手":"03","宮城県":"04","宮城":"04","秋田県":"05","秋田":"05","山形県":"06","山形":"06","福島県":"07","福島":"07","茨城県":"08","茨城":"08","栃木県":"09","栃木":"09","群馬県":"10","群馬":"10","埼玉県":"11","埼玉":"11","千葉県":"12","千葉":"12","東京都":"13","東京":"13","神奈川県":"14","神奈川":"14","新潟県":"15","新潟":"15","富山県":"16","富山":"16","石川県":"17","石川":"17","福井県":"18","福井":"18","山梨県":"19","山梨":"19","長野県":"20","長野":"20","岐阜県":"21","岐阜":"21","静岡県":"22","静岡":"22","愛知県":"23","愛知":"23","三重県":"24","三重":"24","滋賀県":"25","滋賀":"25","京都府":"26","京都":"26","大阪府":"27","大阪":"27","兵庫県":"28","兵庫":"28","奈良県":"29","奈良":"29","和歌山県":"30","和歌山":"30","鳥取県":"31","鳥取":"31","島根県":"32","島根":"32","岡山県":"33","岡山":"33","広島県":"34","広島":"34","山口県":"35","山口":"35","徳島県":"36","徳島":"36","香川県":"37","香川":"37","愛媛県":"38","愛媛":"38","高知県":"39","高知":"39","福岡県":"40","福岡":"40","佐賀県":"41","佐賀":"41","長崎県":"42","長崎":"42","熊本県":"43","熊本":"43","大分県":"44","大分":"44","宮崎県":"45","宮崎":"45","鹿児島県":"46","鹿児島":"46","沖縄県":"47","沖縄":"47"};
+function jpFromEstado(s){if(!s)return "";var raw=String(s).trim();if(JP_KANJI[raw])return JP_KANJI[raw];var c=raw.toUpperCase().replace(/[^A-Z0-9]/g,"");if(/^JP\d{1,2}$/.test(c))c=c.slice(2);if(/^\d{1,2}$/.test(c)){var n=parseInt(c,10);return n>=1&&n<=47?(n<10?"0":"")+n:"";}var m=normEstado(s);if(JP_NOMES[m])return JP_NOMES[m];m=m.replace(/ (ken|fu|to|do|prefecture)$/,"");if(JP_NOMES[m])return JP_NOMES[m];return JP_NOMES[m.replace(/(ken|fu|to|do)$/,"")]||"";}
+function jpDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="JP")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=jpFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=jpFromEstado(g.regionCode);
+    if(u)return u;
+    return jpFromEstado(g.region);
+  }catch(e){return "";}
+}
+// região francesa do teste (código ISO de 3 letras das 13 regiões
+// metropolitanas, só quando o país é a França): mesmo padrão — o ipapi
+// devolve o código em region_code (ex. IDF) e o nome em region; o ip-api,
+// em region e regionName; o GPS (Nominatim) devolve só o nome da região,
+// em francês ou no idioma do navegador, convertido pela tabela abaixo.
+var FR_NOMES={"auvergne rhone alpes":"ARA","auvernia rodano alpes":"ARA","bourgogne franche comte":"BFC","burgundy franche comte":"BFC","borgonha franco condado":"BFC","bretagne":"BRE","brittany":"BRE","bretanha":"BRE","centre val de loire":"CVL","centro vale do loire":"CVL","corse":"COR","corsica":"COR","corsega":"COR","grand est":"GES","grande leste":"GES","hauts de france":"HDF","upper france":"HDF","altos de franca":"HDF","ile de france":"IDF","ilha de franca":"IDF","normandie":"NOR","normandy":"NOR","normandia":"NOR","nouvelle aquitaine":"NAQ","new aquitaine":"NAQ","nova aquitania":"NAQ","occitanie":"OCC","occitania":"OCC","pays de la loire":"PDL","pais do loire":"PDL","provence alpes cote d azur":"PAC","provenca alpes costa azul":"PAC","paca":"PAC"};
+var FR_VALIDAS={ARA:1,BFC:1,BRE:1,CVL:1,COR:1,GES:1,HDF:1,IDF:1,NOR:1,NAQ:1,OCC:1,PDL:1,PAC:1};
+function frFromEstado(s){if(!s)return "";var c=String(s).toUpperCase().replace(/[^A-Z]/g,"");if(/^FR[A-Z]{3}$/.test(c))c=c.slice(2);if(FR_VALIDAS[c])return c;return FR_NOMES[normEstado(s)]||"";}
+function frDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="FR")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=frFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=frFromEstado(g.regionCode);
+    if(u)return u;
+    return frFromEstado(g.region);
+  }catch(e){return "";}
+}
+// região britânica do teste (código ITL1, só quando o país é o Reino
+// Unido): as fontes por IP devolvem só o país constituinte (region
+// "England"/"Scotland"/"Wales"/"Northern Ireland", region_code ENG/SCT/
+// WLS/NIR) — Escócia, País de Gales e Irlanda do Norte são regiões ITL1
+// inteiras e mapeiam direto, mas a Inglaterra tem 9 regiões ITL1, então
+// "England"/ENG sozinho não identifica nada e fica vazio. Com GPS, o
+// Nominatim devolve o constituinte em address.state e a região inglesa em
+// address.state_district (ex. "North West England", "Greater London") e o
+// condado em address.county, capturados em gpsGeo.district/county e
+// convertidos pela tabela abaixo (regiões, constituintes e condados).
+var GB_NOMES={"north east":"UKC","north east england":"UKC","nordeste da inglaterra":"UKC","north west":"UKD","north west england":"UKD","noroeste da inglaterra":"UKD","yorkshire and the humber":"UKE","yorkshire and humber":"UKE","yorkshire":"UKE","east midlands":"UKF","midlands orientais":"UKF","west midlands":"UKG","midlands ocidentais":"UKG","east of england":"UKH","east england":"UKH","eastern england":"UKH","leste da inglaterra":"UKH","london":"UKI","greater london":"UKI","londres":"UKI","south east":"UKJ","south east england":"UKJ","sudeste da inglaterra":"UKJ","south west":"UKK","south west england":"UKK","sudoeste da inglaterra":"UKK","wales":"UKL","cymru":"UKL","pais de gales":"UKL","scotland":"UKM","alba":"UKM","yr alban":"UKM","escocia":"UKM","northern ireland":"UKN","irlanda do norte":"UKN","county durham":"UKC","durham":"UKC","northumberland":"UKC","tyne and wear":"UKC","cheshire":"UKD","cumbria":"UKD","greater manchester":"UKD","lancashire":"UKD","merseyside":"UKD","east riding of yorkshire":"UKE","north yorkshire":"UKE","south yorkshire":"UKE","west yorkshire":"UKE","derbyshire":"UKF","leicestershire":"UKF","lincolnshire":"UKF","northamptonshire":"UKF","nottinghamshire":"UKF","rutland":"UKF","herefordshire":"UKG","shropshire":"UKG","staffordshire":"UKG","warwickshire":"UKG","worcestershire":"UKG","bedfordshire":"UKH","cambridgeshire":"UKH","essex":"UKH","hertfordshire":"UKH","norfolk":"UKH","suffolk":"UKH","berkshire":"UKJ","buckinghamshire":"UKJ","east sussex":"UKJ","hampshire":"UKJ","isle of wight":"UKJ","kent":"UKJ","oxfordshire":"UKJ","surrey":"UKJ","west sussex":"UKJ","bristol":"UKK","city of bristol":"UKK","cornwall":"UKK","devon":"UKK","dorset":"UKK","gloucestershire":"UKK","somerset":"UKK","wiltshire":"UKK"};
+var GB_VALIDAS={UKC:1,UKD:1,UKE:1,UKF:1,UKG:1,UKH:1,UKI:1,UKJ:1,UKK:1,UKL:1,UKM:1,UKN:1};
+var GB_CONSTITUINTES={SCT:"UKM",WLS:"UKL",NIR:"UKN"};
+function gbFromEstado(s){if(!s)return "";var c=String(s).toUpperCase().replace(/[^A-Z]/g,"");if(/^GB[A-Z]{3}$/.test(c))c=c.slice(2);if(GB_VALIDAS[c])return c;if(GB_CONSTITUINTES[c])return GB_CONSTITUINTES[c];return GB_NOMES[normEstado(s)]||"";}
+function gbDoTeste(cc){
+  if(String(cc||"").toUpperCase()!=="GB")return "";
+  try{
+    var gg=(typeof gpsGeo==="object"&&gpsGeo)||null;
+    var g=(typeof myGeo==="object"&&myGeo)||{};
+    var u=gbFromEstado(gg&&gg.region);
+    if(u)return u;
+    u=gbFromEstado(gg&&gg.district);
+    if(u)return u;
+    u=gbFromEstado(gg&&gg.county);
+    if(u)return u;
+    u=gbFromEstado(g.regionCode);
+    if(u)return u;
+    return gbFromEstado(g.region);
+  }catch(e){return "";}
+}
 const ccP=(function(){
   function tryIpapi(){return fetch("https://ipapi.co/json/").then(function(r){if(!r.ok)throw new Error("ipapi "+r.status);return r.json();}).then(geoFromIpapi);}
   function tryIpApi(){return fetch("https://ip-api.com/json/?fields=status,countryCode,country,city,region,regionName,lat,lon,query").then(function(r){if(!r.ok)throw new Error("ipapi2 "+r.status);return r.json();}).then(function(d){if(!d||d.status!=="success")throw new Error("ipapi2 fail");myCC=d.countryCode?String(d.countryCode).toUpperCase():"";myGeo=d.query?{ip:String(d.query),country:String(d.country||""),city:String(d.city||""),region:String(d.regionName||""),regionCode:String(d.region||"").toUpperCase(),lat:isFinite(+d.lat)?+d.lat:0,lon:isFinite(+d.lon)?+d.lon:0}:null;return myCC;});}
@@ -1092,6 +1164,9 @@ function pushGlobal(r){
     var pub={at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:r.srv||"",cls:r.cls||"",cc:r.cc||"",brw:r.brw||"",isp:r.isp||"",dev:r.dev||""};
     if(r.uf)pub.uf=r.uf;
     if(r.us)pub.us=r.us;
+    if(r.jp)pub.jp=r.jp;
+    if(r.fr)pub.fr=r.fr;
+    if(r.gb)pub.gb=r.gb;
     if(typeof r.loss==="number"&&isFinite(r.loss))pub.loss=Math.round(r.loss*10)/10;
     // registro privado de pesquisa (só o dono lê): IP, localização e os dados do teste.
     // localização: prefere o GPS do aparelho (quando permitido), que é o lugar real do teste;
@@ -1111,6 +1186,9 @@ function pushGlobal(r){
       rec={at:r.at,d:r.d,u:r.u,p:r.p,jit:(typeof r.jit==="number"&&isFinite(r.jit)?r.jit:0),srv:r.srv||"",cls:r.cls||"",cc:rcc,brw:r.brw||"",isp:r.isp||"",dev:r.dev||"",ip:String(g.ip||""),country:rcountry,city:rcity,region:rregion,lat:rlat,lon:rlon};
       if(r.uf)rec.uf=r.uf;
       if(r.us)rec.us=r.us;
+      if(r.jp)rec.jp=r.jp;
+      if(r.fr)rec.fr=r.fr;
+      if(r.gb)rec.gb=r.gb;
       if(typeof r.loss==="number"&&isFinite(r.loss))rec.loss=Math.round(r.loss*10)/10;
     }catch(e2){rec=null;}
     // O registro e o carimbo de throttle são gravados separadamente: se o throttle falhar, o registro já está salvo.
@@ -1293,6 +1371,9 @@ function saveHist(r){
   r.cc=myCC||(typeof gpsGeo==="object"&&gpsGeo&&gpsGeo.cc)||"";
   r.uf=ufDoTeste(r.cc);
   r.us=usDoTeste(r.cc);
+  r.jp=jpDoTeste(r.cc);
+  r.fr=frDoTeste(r.cc);
+  r.gb=gbDoTeste(r.cc);
   r.brw=detectBrowser();
   r.isp=(meta&&meta.asOrganization)||"";
   r.dev=detectDevice();
@@ -1464,7 +1545,7 @@ async function revGeo(lat,lon){
     if(!r.ok)return null;
     var j=await r.json();var a=j&&j.address||{};
     var city=a.city||a.town||a.village||a.municipality||a.county||"";
-    return {lat:lat,lon:lon,city:String(city||""),region:String(a.state||""),country:String(a.country||""),cc:String((a.country_code||"").toUpperCase())};
+    return {lat:lat,lon:lon,city:String(city||""),region:String(a.state||a.province||""),district:String(a.state_district||""),county:String(a.county||""),country:String(a.country||""),cc:String((a.country_code||"").toUpperCase())};
   }catch(e){return null;}
 }
 const LOC_BLOQ="Location is blocked for this site on your iPhone. To allow it: Settings › Privacy & Security › Location Services › Safari › 'While Using the App'. Then come back here and tap 'Use location'. The test works fine without it. If the site is on your Home Screen, look for the app name under Location Services.";
