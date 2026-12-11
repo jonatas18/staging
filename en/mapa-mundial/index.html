@@ -21,7 +21,7 @@
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/mapa-mundial/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-CCa7c4k1YqUngCEaKC/BQHiyLrf6hAg1w6i5vLAcrwg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-kLFrcHpC27gDW9TfCigEavapxI7KbjGUNwokerCZKAo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -758,11 +758,11 @@ function mundoIniciar(){
   }
   function mundoComecarPinca(){
     var p=Array.from(mundoPonteiros.values());
-    mundoPinca={dist:Math.max(1,Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)),zoom:mundoZoom,
-      meioX:(p[0].x+p[1].x)/2,meioY:(p[0].y+p[1].y)/2,lon:mundoLon,lat:mundoLat};
+    mundoPinca={dist:Math.max(1,Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)),zoom:mundoZoom};
     mundoMovido=true;
   }
   mundoCanvas.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="touch")e.preventDefault();
     mundoPonteiros.set(e.pointerId,{x:e.clientX,y:e.clientY});
     mundoArrastando=true;
     if(mundoPonteiros.size===1){
@@ -774,18 +774,17 @@ function mundoIniciar(){
   });
   mundoCanvas.addEventListener("pointermove",function(e){
     if(!mundoPonteiros.has(e.pointerId))return;
+    if(e.pointerType==="touch")e.preventDefault();
     mundoPonteiros.set(e.pointerId,{x:e.clientX,y:e.clientY});
     var tamanho=mundoCanvas.clientWidth||320;
     if(mundoPinca&&mundoPonteiros.size>=2){
-      /* Pinça: amplia/reduz o globo (touch-action:none impede o zoom da
-         página) e o movimento do meio dos dedos continua girando. */
+      /* Pinça com dois dedos: SÓ zoom. A distância entre os dedos
+         controla a ampliação e o globo não gira junto (touch-action:none
+         e o bloqueio dos gestos do Safari impedem o zoom da página).
+         Girar é só com um dedo. */
       var p=Array.from(mundoPonteiros.values());
       var dist=Math.max(1,Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y));
       mundoZoom=mundoLimitarZoom(mundoPinca.zoom*dist/mundoPinca.dist);
-      var dx=(p[0].x+p[1].x)/2-mundoPinca.meioX,dy=(p[0].y+p[1].y)/2-mundoPinca.meioY;
-      mundoLon=mundoPinca.lon-dx*105/(tamanho*mundoZoom);
-      mundoLat=Math.max(-65,Math.min(75,mundoPinca.lat+dy*82/(tamanho*mundoZoom)));
-      if(mundoLon>180)mundoLon-=360;if(mundoLon<-180)mundoLon+=360;
       mundoMovido=true;mundoPausarAuto();mundoPedirDesenho();
       return;
     }
@@ -844,7 +843,7 @@ function mundoIniciar(){
     mundoPausarAuto();mundoPedirDesenho();mundoAgendarAuto();
   },{passive:false});
   /* Safari: impede o zoom da página no gesto de pinça sobre o globo. */
-  ["gesturestart","gesturechange"].forEach(function(tipo){
+  ["gesturestart","gesturechange","gestureend"].forEach(function(tipo){
     mundoCanvas.addEventListener(tipo,function(e){e.preventDefault();},{passive:false});
   });
   mundoCanvas.addEventListener("keydown",function(e){
