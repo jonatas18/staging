@@ -14,7 +14,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-ej3Zjiq8i11iw/DAuyJacuQtRzW4/ioyWdlx32Bapoo=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c=' 'sha256-bJUCvIL6K/BV1oW6gOntuqFiWUkLmNYSHeq9DzqEErY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-jS4fhfPcTadzTUj89a8bKMctehL4Rqox1oXSqdLpMvs=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c=' 'sha256-bJUCvIL6K/BV1oW6gOntuqFiWUkLmNYSHeq9DzqEErY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com">
+<script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <title>Teste de Velocidade de Internet</title>
 <meta name="description" content="Teste de velocidade da internet gratuito. Meça ping, download e upload e veja a qualidade da sua conexão em segundos.">
@@ -1240,25 +1243,28 @@ function pushGlobal(r){
     }
   }catch(e){}
 }
+var histAssinatura=null;
 function aplicarGlobal(v){
-  if(!v){histState="empty";renderHist();return;}
+  if(!v){if(histAssinatura==="null"&&histState==="empty")return;histAssinatura="null";histState="empty";hist=[];renderHist();return;}
   var list=Object.keys(v).map(function(k){return v[k]});
   list.sort(function(a,b){return (b.at||0)-(a.at||0)});
-  hist=normHist(list);
+  var novaHist=normHist(list);var assinatura=JSON.stringify(novaHist);if(assinatura===histAssinatura&&histState!=="loading")return;histAssinatura=assinatura;hist=novaHist;
   histState=hist.length?"ok":"empty";
   renderHist();
 }
 // busca o historico direto pela API REST do Firebase (nao precisa de login nem do SDK).
 // E o caminho de reserva quando a conexao do SDK demora ou falha: a lista aparece mesmo assim.
-function loadHistRest(){
-  fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30")
-    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
-    .then(function(v){aplicarGlobal(v);})
-    .catch(function(){if(!hist.length){histState="erro";renderHist();}});
+function loadHistRest(primeira){
+  var busca;
+  if(primeira&&window.__dadosRapidos){busca=window.__dadosRapidos;window.__dadosRapidos=null;}
+  else busca=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});
+  busca.then(function(v){if(v&&v.__erro)throw new Error("sem dados");aplicarGlobal(v);})
+    .catch(function(){if(!primeira&&!hist.length){histState="erro";renderHist();}});
 }
 var restTimer=null;
 function startRestPoll(){if(restTimer)return;restTimer=setInterval(function(){if(!fbReady)loadHistRest();},10000);}
 function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null;}}
+loadHistRest(true);
 // se o SDK nao entregar o historico em 10 s, busca pelo REST e continua atualizando por ele
 setTimeout(function(){if(!hist.length&&histState==="loading"){loadHistRest();startRestPoll();}},3000);
 var globalOk=false;

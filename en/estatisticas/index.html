@@ -21,7 +21,10 @@
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/estatisticas/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-HwqbdiS/iOltIEUIFwvVSkgT0n8Xo1GSuAy2KHZLIzY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-jLBZ9uQC+dzztvAsncC8Fffb5B9Q3vDZlHzfgbgjR6M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com">
+<script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
 <link rel="stylesheet" href="/loading.css">
 <script src="/loading.js"></script>
 <style>
@@ -1716,23 +1719,26 @@ $("us-tbEstados").addEventListener("click",function(e){
   usRenderMapa();usRenderDetalhe();
   var det=$("us-detTitulo");if(det)det.scrollIntoView({behavior:"smooth",block:"nearest"});
 });
+var histAssinatura=null;
 function aplicarGlobal(v){
-  if(!v){histState="empty";hist=[];refresh();return;}
+  if(!v){if(histAssinatura==="null"&&histState==="empty")return;histAssinatura="null";histState="empty";hist=[];refresh();return;}
   var list=Object.keys(v).map(function(k){return v[k]});
   list.sort(function(a,b){return (b.at||0)-(a.at||0)});
-  hist=normHist(list);
+  var novaHist=normHist(list);var assinatura=JSON.stringify(novaHist);if(assinatura===histAssinatura&&histState!=="loading")return;histAssinatura=assinatura;hist=novaHist;
   histState=hist.length?"ok":"empty";
   refresh();
 }
-function loadHistRest(){
-  fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200")
-    .then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})
-    .then(function(v){aplicarGlobal(v);})
-    .catch(function(){if(!hist.length){histState="erro";refresh();}});
+function loadHistRest(primeira){
+  var busca;
+  if(primeira&&window.__dadosRapidos){busca=window.__dadosRapidos;window.__dadosRapidos=null;}
+  else busca=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();});
+  busca.then(function(v){if(v&&v.__erro)throw new Error("sem dados");aplicarGlobal(v);})
+    .catch(function(){if(!primeira&&!hist.length){histState="erro";refresh();}});
 }
 var restTimer=null;
 function startRestPoll(){if(restTimer)return;restTimer=setInterval(function(){if(!fbReady)loadHistRest();},10000);}
 function stopRestPoll(){if(restTimer){clearInterval(restTimer);restTimer=null;}}
+loadHistRest(true);
 setTimeout(function(){if(!hist.length&&histState==="loading"){loadHistRest();startRestPoll();}},3000);
 var globalOk=false;
 function loadGlobal(){

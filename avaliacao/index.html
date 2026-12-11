@@ -19,7 +19,10 @@
 <link rel="canonical" href="https://staging.jonatasnapivosk.com.br/avaliacao/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/avaliacao/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/avaliacao/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-AvtfTFz3ugBkOU58OHeIOISRvpbO6k9LqWDVIxzMKOo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7E1NcK5loFukV/p5eHmMHpvtHRX60yZ+abWlV2HrqYU=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-lIuo8EcTBWjhacIu23JKfdQaiSZVEwx2sEvaamhp/c0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com">
+<script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/avaliacoes.json").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
 <link rel="stylesheet" href="/loading.css">
 <script src="/loading.js"></script>
 <style>
@@ -332,20 +335,24 @@ input::placeholder{color:var(--muted);opacity:1}
     });
     document.getElementById("aspavg").innerHTML=ah;
   }
-  var aggLoaded=false;
+  var aggLoaded=false,aggAssinatura=null;
   function renderAggList(list){
+    var assinatura=JSON.stringify(list.slice().sort(function(a,b){return ((a&&a.at)||0)-((b&&b.at)||0)||String((a&&a.id)||"").localeCompare(String((b&&b.id)||""));}));
+    if(assinatura===aggAssinatura&&aggLoaded)return;
+    aggAssinatura=assinatura;
     aggLoaded=true;
     renderAgg(list);
   }
-  function restAgg(){
-    fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/avaliacoes.json").then(function(r){return r.json();}).then(function(v){
+  function restAgg(primeira){
+    (primeira&&window.__dadosRapidos?(function(){var busca=window.__dadosRapidos;window.__dadosRapidos=null;return busca;})():fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/avaliacoes.json").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();})).then(function(v){if(v&&v.__erro)throw new Error("sem dados");
       var list=v?Object.keys(v).map(function(k){return v[k];}):[];
       renderAggList(list);
     }).catch(function(){
-      if(!aggLoaded){document.getElementById("count").textContent="Não foi possível carregar as avaliações. Recarregue a página.";document.getElementById("avg").textContent="–";document.getElementById("avgstars").textContent="";document.getElementById("sum").textContent="";document.getElementById("dist").innerHTML="";document.getElementById("aspavg").innerHTML="";}
+      if(!primeira&&!aggLoaded){document.getElementById("count").textContent="Não foi possível carregar as avaliações. Recarregue a página.";document.getElementById("avg").textContent="–";document.getElementById("avgstars").textContent="";document.getElementById("sum").textContent="";document.getElementById("dist").innerHTML="";document.getElementById("aspavg").innerHTML="";}
     });
   }
   function loadAgg(){
+    restAgg(true);
     var ref=firebase.database().ref("public/avaliacoes").orderByChild("at");
     ref.once("value").then(function(snap){
       var v=snap.val()||{},list=Object.keys(v).map(function(k){return v[k];});
