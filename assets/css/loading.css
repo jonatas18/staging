@@ -8,9 +8,6 @@
 /* 1. Skeleton Loading ---------------------------------------------------- */
 .sk{display:block;border-radius:6px;background:linear-gradient(100deg,#1a2635 40%,#24344a 50%,#1a2635 60%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.sk-t{height:13px}            /* linha de texto */
-.sk-titulo{height:22px;width:60%} /* título */
-.sk-cartao{height:90px;border-radius:12px} /* cartão */
 
 /* 2. Barra de progresso no topo (indeterminada, sem % fictícia) ---------- */
 #ld-topbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;pointer-events:none;opacity:0;transition:opacity .3s ease;overflow:hidden;background:transparent}
@@ -27,9 +24,6 @@
   100%{background:currentColor;box-shadow:9px 0 color-mix(in srgb,currentColor 25%,transparent),18px 0 color-mix(in srgb,currentColor 25%,transparent)}
 }
 
-/* 4. Fade-in discreto ----------------------------------------------------- */
-.ld-fade-in{animation:ldFadeIn .5s ease both}
-@keyframes ldFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
 /* 5. Estados de carregamento ---------------------------------------------- */
 .ld-estado{display:block;padding:14px 12px;border:1px solid #1f2d3d;border-radius:12px;background:#131e2b;color:#7d91a6;font-size:.9rem;line-height:1.5;text-align:center}
@@ -52,7 +46,6 @@
   .sk{animation:none}
   #ld-topbar::before{animation:none;width:100%}
   .ld-dots::after{animation:none}
-  .ld-fade-in{animation:none}
   #ld-tela .ld-bar::before{animation:none;width:100%}
 }
 

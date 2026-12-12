@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-fD1sOA7qh3yLm3R1bO8Wc+bzHK04t8eEZd1iHvudfc0=' 'sha256-ORxHLVeT3QoOxPRpb8m1+jQerY/0P4HNbpdf1PQmvIU=' 'sha256-Mstgv0n46DmYtY3dEbQiBVaLC72h9uHq2Glzem5zGdQ=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-5frrWzpLDaNluQf/cBE9EH6tVmCdMeFvYapthA0F7JU=' 'sha256-92npJBJrN0b3BPWcCzhf3pZL8rFX/egIZjHSaKtOIpo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-fD1sOA7qh3yLm3R1bO8Wc+bzHK04t8eEZd1iHvudfc0=' 'sha256-ORxHLVeT3QoOxPRpb8m1+jQerY/0P4HNbpdf1PQmvIU=' 'sha256-Mstgv0n46DmYtY3dEbQiBVaLC72h9uHq2Glzem5zGdQ=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-5frrWzpLDaNluQf/cBE9EH6tVmCdMeFvYapthA0F7JU=' 'sha256-Zr6EzfU15T+9Go+WOZAb+o1G+QZB38b9PlQ+43HV/JI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://speed.cloudflare.com" crossorigin>
@@ -118,7 +118,6 @@ svg{display:block;width:100%;height:auto}
 .minibar.mb-out{opacity:0;transform:translate(-50%,-8px)}
 @keyframes mb-in{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes fade-in{from{opacity:0}to{opacity:1}}
-@keyframes card-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes sum-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media (prefers-reduced-motion:reduce){.minibar{animation:none;transition:none}.sum,.sum.animar,.sumwrap,.consent,.tip,.err{animation:none}}
 .minibar[hidden]{display:none}
@@ -1301,7 +1300,6 @@ function windowSeries(marks,from=0,to=Infinity){
   }
   return out;
 }
-function windowRates(marks,from=1500,to=Infinity){return windowSeries(marks,from,to).map(w=>w.rate)}
 const withinTol=(a,b)=>Math.abs(a-b)<=STABLE_TOL*Math.max(a,b);
 // marks até um instante, sem interpolar: interpolar espalharia os bytes da
 // cauda do upload para antes do corte e contaminaria a última janela
