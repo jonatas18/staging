@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
-<link rel="stylesheet" href="/loading.css">
-<script src="/loading.js"></script>
+<link rel="stylesheet" href="/assets/css/loading.css">
+<script src="/assets/js/loading.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#080d14;--panel:#0f1722;--panel2:#131e2b;--line:#1f2d3d;--ink:#e6edf5;--muted:#7d91a6;--dl:#38bdf8;--ul:#f59e0b;--png:#a78bfa;--ok:#34d399;--c:var(--dl);box-sizing:border-box}
 *{box-sizing:border-box}
@@ -242,7 +242,7 @@ td.best{font-weight:700}
   #gb-tabRegioes{min-width:560px}
   .maplabel{font-size:12px}
 }
-/* barra de rolagem: ver /loading.css (compartilhado) */
+/* barra de rolagem: ver /assets/css/loading.css (compartilhado) */
 @media (max-width:599px){.foot{padding-top:12px}.foot nav{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;text-align:left}.fgroup{display:flex;flex-direction:column;gap:2px;min-width:0;text-align:left}.fgroup span{display:block;margin-bottom:2px}.fgroup span::after{content:""}.fgroup a{display:block;padding:6px 0;white-space:nowrap}.fgroup:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}.fgroup:last-child span{grid-column:1/-1}.foot .copy{margin:10px 0 0}}
 .livetitle{display:inline-flex;align-items:center;gap:7px}
 .livedot{width:9px;height:9px;border-radius:50%;background:#ef4444;flex:0 0 auto;position:relative}
@@ -1127,6 +1127,6 @@ function loadGlobal(){
 refresh();
 window.addEventListener("fb-ready",function(){fbReady=true;stopRestPoll();loadGlobal()});
 </script>
-<script src="/footer.js"></script>
+<script src="/assets/js/footer.js"></script>
 </body>
 </html>

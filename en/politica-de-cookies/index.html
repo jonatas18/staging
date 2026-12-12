@@ -11,8 +11,8 @@
 <meta name="theme-color" content="#080d14">
 <link rel="apple-touch-icon" href="https://jonatasnapivosk.com.br/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://jonatasnapivosk.com.br/icon-192.png">
-<link rel="stylesheet" href="/loading.css">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-ziopw4RkhZofSmDoKuYeLm99Mu+xd+dwygyuIlvj3A8='; style-src 'self' 'sha256-PLND6AHSezKI93aM2ftDWC8Wxq9ZqndtvPRGlWFhycQ='; img-src 'self' data:; connect-src 'self' https://ipapi.co https://monitor-site-staging-default-rtdb.firebaseio.com wss://monitor-site-staging-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="stylesheet" href="/assets/css/loading.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-ziopw4RkhZofSmDoKuYeLm99Mu+xd+dwygyuIlvj3A8='; style-src 'self' 'sha256-pzE1xyJkYW/JNEeOJCPYft3iNCiD6OJSMqJGVcLIK+w='; img-src 'self' data:; connect-src 'self' https://ipapi.co https://monitor-site-staging-default-rtdb.firebaseio.com wss://monitor-site-staging-default-rtdb.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
@@ -66,7 +66,7 @@ th{color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.0
 
 @media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
 @media (pointer:coarse){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}}
-/* barra de rolagem: ver /loading.css (compartilhado) */
+/* barra de rolagem: ver /assets/css/loading.css (compartilhado) */
 .foot nav{align-items:flex-start}
 .fgroup{display:flex;flex-direction:column;gap:2px;min-width:150px;text-align:left}
 .fgroup span{color:var(--ink);font-size:.75rem;font-weight:600;margin-bottom:2px}
@@ -126,6 +126,6 @@ body::before{content:"";position:fixed;top:0;right:0;left:0;height:100vh;height:
 <script>
 (function(){var CFG={apiKey:"AIzaSyCAs2Y3hTpd-iopoaiCdtF3AM1YAiJXZ3w",authDomain:"monitor-site-staging.firebaseapp.com",databaseURL:"https://monitor-site-staging-default-rtdb.firebaseio.com",projectId:"monitor-site-staging",storageBucket:"monitor-site-staging.firebasestorage.app",messagingSenderId:"525096099962",appId:"1:525096099962:web:aaa8cb18ef181459a9dbc3"};try{if(!firebase.apps.length)firebase.initializeApp(CFG);}catch(e){return;}function registrar(d){if(!d||!d.ip||!/^(\d{1,3}\.){3}\d{1,3}$/.test(d.ip))return;try{var u=firebase.auth().currentUser;if(!u)return;var chave=Date.now().toString(36)+Math.random().toString(36).slice(2,8);var atualizacao={};atualizacao["private/visits/"+chave]={ip:d.ip,country:(d.country_code||"?").slice(0,2),time:new Date().toISOString()};atualizacao["internal/writers/"+u.uid+"/last"]=firebase.database.ServerValue.TIMESTAMP;firebase.database().ref().update(atualizacao).catch(function(){});}catch(e){}}function pronto(){return fetch("https://ipapi.co/json/").then(function(r){return r.json();}).then(registrar).catch(function(){});}function entrar(){return firebase.auth().signInAnonymously().then(function(c){var u=(c&&c.user)||firebase.auth().currentUser;if(!u)throw new Error("x");return u.getIdToken(true).then(function(){return u;});}).catch(function(){return firebase.auth().signOut().then(function(){return firebase.auth().signInAnonymously();}).then(function(c){return (c&&c.user)||firebase.auth().currentUser;});});}function tentar(n){entrar().then(pronto).catch(function(){if(n<3)setTimeout(function(){tentar(n+1)},5000*n);});}try{tentar(1);}catch(e){}})();
 </script>
-<script src="/footer.js"></script>
+<script src="/assets/js/footer.js"></script>
 </body>
 </html>
