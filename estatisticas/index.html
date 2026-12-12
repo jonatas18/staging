@@ -181,7 +181,7 @@ td.best{font-weight:700}
 @keyframes livepulse{0%{transform:scale(.6);opacity:.7}70%{transform:scale(1.15);opacity:0}100%{transform:scale(1.15);opacity:0}}
 @media (prefers-reduced-motion:reduce){.livedot::after{animation:none;opacity:0}}
 
-html{background:var(--bg)}
+html{background-color:var(--bg)}
 /* menu de país (topo da página) */
 .paismenu{display:flex;align-items:center;gap:10px}
 .paismenu label{color:var(--muted);font-size:.85rem;font-weight:600;flex:none}
@@ -192,7 +192,7 @@ html{background:var(--bg)}
 /* troca de país: fade/deslize curto aplicado via Web Animations API */
 .pais-animando{will-change:opacity,transform}
 @media (prefers-reduced-motion:reduce){.pais-animando{will-change:auto}}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
+body::before{content:"";position:fixed;top:0;right:0;left:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;transform:translate3d(0,0,0);backface-visibility:hidden;background:radial-gradient(1000px 520px at 50% -12%,#0d1b2a 0%,transparent 62%),radial-gradient(700px 420px at 100% 100%,#111028 0%,transparent 60%),var(--bg)}
 </style>
 </head>
 <body>
