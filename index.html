@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-bJUCvIL6K/BV1oW6gOntuqFiWUkLmNYSHeq9DzqEErY=' 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-KYVR6eyAEPdtMMdnhU98odKWG+guNZznxEFxRn3BkTY=' 'sha256-ZHTLrfiy5pdTr8IvcXl7Y0cF1ljnyHEad7g+m2Xs+Gk=' 'sha256-Cpzbcdm1V8sLAvpvoH0E4JIdBEgK1VkFukmkGXysdRw=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-bJUCvIL6K/BV1oW6gOntuqFiWUkLmNYSHeq9DzqEErY=' 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-KYVR6eyAEPdtMMdnhU98odKWG+guNZznxEFxRn3BkTY=' 'sha256-ZHTLrfiy5pdTr8IvcXl7Y0cF1ljnyHEad7g+m2Xs+Gk=' 'sha256-QMEfFgTK2pWzLIMEo5mTWfV8MY7NBmjXwzLkUgHHb/g=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://speed.cloudflare.com" crossorigin>
@@ -202,6 +202,7 @@ button.cancel{background:transparent;border:1px solid #f87171;color:#fca5a5}
 .sumgrid div{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:10px;padding:8px 10px;min-width:0}
 .sumgrid span{display:block;color:var(--muted);font-size:.74rem}
 .sumgrid b{display:block;font-size:1.1rem;margin-top:2px;font-variant-numeric:tabular-nums}
+.sumgrid i{display:block;font-style:normal;color:var(--muted);font-size:.74rem;margin-top:2px;font-variant-numeric:tabular-nums}
 .sumacts{display:flex;gap:8px;margin-top:14px}
 .sumacts button{width:auto;flex:1;padding:11px}
 .sumacts .ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
@@ -422,9 +423,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <summary>Como funciona o teste</summary>
     <div class="howbody">
       <h3>Etapas do teste</h3>
-      <p>O teste dura cerca de 20 segundos e tem três etapas: primeiro mede o ping, depois o download e por último o upload. Cada fase de velocidade — download e upload — dura 8 segundos. Antes de começar, ele escolhe automaticamente o servidor com a menor latência.</p>
+      <p>O teste dura até cerca de 20 segundos e tem três etapas: primeiro mede o ping, depois o download e por último o upload. Cada fase de velocidade — download e upload — dura de 4 a 8 segundos: ela termina antes se a velocidade já estiver estável. Antes de começar, ele escolhe automaticamente o servidor com a menor latência, sondando os dois provedores ao mesmo tempo e do mesmo jeito. Mantenha a tela visível durante o teste: se a aba ficar oculta, o resultado é invalidado.</p>
       <h3>Como a velocidade é calculada</h3>
-      <p>Download e upload são a mediana das medições feitas em janelas de meio segundo, depois da aceleração inicial: o valor do meio, que um soluço isolado não puxa para baixo nem para cima. O pico é a maior velocidade instantânea atingida durante a fase. Por isso o valor final pode ser menor que o pico.</p>
+      <p>Download e upload são a mediana das medições feitas em janelas de meio segundo, descartando a aceleração inicial — pelo menos 1,5 segundo, e mais se a velocidade ainda estiver subindo, até cerca de 3 segundos. É o valor do meio, que um soluço isolado não puxa para baixo nem para cima; junto ao resultado mostramos de quanto a quanto a velocidade variou nessas janelas. No upload pelo Cloudflare, o último meio segundo é ignorado, porque ele pode estar preso no buffer do navegador e inflar o valor. O pico é a maior velocidade instantânea atingida durante a fase. Por isso o valor final pode ser menor que o pico.</p>
       <h3>Como a latência é medida</h3>
       <p>São feitas 20 medições de ping. As duas primeiras são descartadas, porque incluem o tempo de abrir a conexão. O ping mostrado é o menor tempo; a latência é a mediana, o valor do meio. O jitter é a variação média entre as medições.</p>
       <h3>Diferença entre os servidores</h3>
@@ -454,8 +455,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     <div class="sumclass"><b id="sclass">–</b><span id="sscore"></span></div>
     <p class="qdesc" id="sdesc"></p>
     <div class="sumgrid">
-      <div style="--c:var(--dl)"><span>Download</span><b id="sdl">–</b></div>
-      <div style="--c:var(--ul)"><span>Upload</span><b id="sul">–</b></div>
+      <div style="--c:var(--dl)"><span>Download</span><b id="sdl">–</b><i id="sdlr"></i></div>
+      <div style="--c:var(--ul)"><span>Upload</span><b id="sul">–</b><i id="sulr"></i></div>
       <div style="--c:var(--png)"><span>Ping</span><b id="sping">–</b></div>
       <div style="--c:var(--png)"><span>Jitter</span><b id="sjit">–</b></div>
       <div style="--c:var(--line)"><span>Perda de pacotes</span><b id="sloss">–</b></div>
@@ -594,6 +595,9 @@ function drawBars(t){
 }
 
 const PING_N=20, PING_WARM=2, PING_TIMEOUT=3000, LOAD_TIMEOUT=1500, REQ_TIMEOUT=15000, RAMP=1000;
+// fases adaptativas: mínimo de 4 s, máximo de 8 s (DUR); descarte da aceleração
+// de pelo menos 1,5 s e no máximo ~3 s; cauda do upload ignorada: 500 ms
+const PHASE_MIN=4000, RAMP_MIN=1500, RAMP_MAX=3000, UL_TAIL=500, STABLE_TOL=.15;
 // faixas da barra de progresso: ping 0–15 %, download 15–57,5 %, upload 57,5–100 %
 const PR={ping:[0,.15],dl:[.15,.425],ul:[.575,.425]};
 
@@ -675,7 +679,10 @@ const PROV={
     pingUrl:()=>`${BASE}/__down?bytes=0&r=${Date.now()}${rnd()}`,
     pingInit:{cache:"no-store"},
     async dlStart(h){
+      let flows=0, ended=false, finishAll;
+      const allDone=new Promise(r=>finishAll=r);
       const worker=async()=>{
+        flows++;
         let fails=0;
         while(!h.signal.aborted){
           try{
@@ -691,15 +698,35 @@ const PROV={
             await sleep(300);
           }
         }
+        if(--flows===0){ended=true;finishAll()}
       };
-      await Promise.all([worker(),worker(),worker(),worker()]);
+      // paralelismo adaptativo: começa com 4 fluxos; se a taxa total ficar
+      // alta (fluxos saturando), abre mais 2 de cada vez, até 8
+      h.moreFlows=rate=>{
+        if(ended||h.signal.aborted)return flows;
+        const want=rate>500?8:rate>250?6:4;
+        while(flows<want)worker();
+        return flows;
+      };
+      for(let i=0;i<4;i++)worker();
+      await allDone;
     },
     ulStart(h){
-      const blob=new Blob([new Uint8Array(4e6)]);
+      const blobs={};
+      const blobFor=size=>blobs[size]||(blobs[size]=new Blob([new Uint8Array(size)]));
+      // bloco dimensionado pela velocidade observada: ~1,5 s de dados por
+      // requisição em cada um dos 3 fluxos, entre 64 KB e 16 MB — progresso
+      // fino em conexão lenta, sem requisições minúsculas em conexão rápida
+      const blockSize=()=>{
+        const rate=h.rate?h.rate():0;   // Mbps instantâneo
+        if(!(rate>0))return 512000;
+        return Math.max(64000,Math.min(16000000,Math.round(rate*1e6/8*1.5/3)));
+      };
       let fails=0;
       const retry=()=>{if(++fails>=6)return h.finish();setTimeout(loop,300)};
       function loop(){
         if(h.done())return;
+        const blob=blobFor(blockSize());
         let last=0;const x=new XMLHttpRequest();
         h.onStop(()=>{try{x.abort()}catch(_){}});
         x.timeout=REQ_TIMEOUT;
@@ -717,7 +744,8 @@ const PROV={
   // Measurement Lab: protocolo NDT7 (WebSocket). O Locate API devolve os servidores mais próximos já com token de acesso.
   mlab:{
     id:"mlab",name:"Measurement Lab",targets:[],tcpDl:null,tcpUl:null,
-    async prepare(signal){
+    async prepare(signal,force){
+      if(!force&&this.targets.length)return;   // reaproveita o Locate já feito na escolha do servidor
       this.targets=[];this.onlyLocal=false;this.tcpDl=this.tcpUl=null;
       const c=new AbortController(), unlink=link(signal,c), to=setTimeout(()=>c.abort(),8000);
       try{
@@ -739,7 +767,8 @@ const PROV={
       }finally{clearTimeout(to);unlink()}
     },
     // sem endpoint de ping dedicado: uma requisição HTTPS leve ao servidor de teste (resposta opaca; mede ida e volta)
-    pingUrl(){return `https://${this.targets[0].host}/?r=${Date.now()}${rnd()}`},
+    pingUrlFor(t){return `https://${t.host}/?r=${Date.now()}${rnd()}`},
+    pingUrl(){return this.pingUrlFor(this.targets[0])},
     pingInit:{cache:"no-store",mode:"no-cors"},
     async dlStart(h){
       for(const tg of this.targets){
@@ -1116,27 +1145,30 @@ const ccP=(function(){
 })();
 
 // ---------- ping ----------
-// usa o Resource Timing (tempo real de resposta, sem abrir conexão) e desconta o tempo de processamento do servidor
-async function pingOnce(signal,timeout=PING_TIMEOUT,prov=P()){
-  const url=prov.pingUrl();
+// usa o Resource Timing (tempo real de resposta, sem abrir conexão), sem
+// descontar o processamento do servidor. Com opts.fair (escolha do servidor),
+// o método é idêntico para os dois provedores: tempo total até a resposta.
+async function pingOnce(signal,timeout=PING_TIMEOUT,prov=P(),opts={}){
+  const url=opts.url||prov.pingUrl();
   const c=new AbortController(), unlink=link(signal,c), to=setTimeout(()=>c.abort(),timeout);
   try{
     const s=performance.now();
     const r=await fetch(url,{...prov.pingInit,signal:c.signal});
+    const wall=performance.now()-s;
+    if(opts.fair){
+      if(r.type!=="opaque"&&!r.ok)throw new TestError(`HTTP ${r.status}`);
+      try{const p=r.body&&r.body.cancel();if(p&&p.catch)p.catch(()=>{})}catch(_){}
+      return Math.max(wall,.1);
+    }
     if(r.type!=="opaque"){                 // resposta opaca (no-cors) chega ao receber os cabeçalhos; o status não importa
       if(!r.ok)throw new TestError(`HTTP ${r.status}`);
       await r.arrayBuffer();
     }
-    const wall=performance.now()-s;
     let v=wall;
     const e=performance.getEntriesByName(url).pop();
     if(e){
       const ttfb=e.responseStart-e.requestStart;
-      if(ttfb>0&&ttfb<=wall+1){
-        v=ttfb;
-        const st=(e.serverTiming||[]).find(x=>x.name==="cfRequestDuration");
-        if(st&&st.duration>0&&st.duration<v)v-=st.duration;
-      }
+      if(ttfb>0&&ttfb<=wall+1)v=ttfb;
     }
     try{performance.clearResourceTimings()}catch(_){}
     return Math.max(v,.1);
@@ -1190,19 +1222,45 @@ async function latency(signal){
   return {min:s[0],max:s[s.length-1],med:median(t),jit,fails,attempts:t.length+fails};
 }
 
-// taxas por janelas de ~500 ms (descartando a aceleração inicial) para medir a estabilidade
-function windowRates(marks,from=1500){
-  if(wasmCalc){
-    const times=marks.map(m=>m.ms), bytes=marks.map(m=>m.b);
-    return Array.from(wasmCalc.window_rates(times,bytes,from));
-  }
+// taxas por janelas de ~500 ms sobre os marks (bytes acumulados x tempo)
+function windowSeries(marks,from=0,to=Infinity){
   const out=[];let a=null;
   for(const m of marks){
     if(m.ms<from)continue;
+    if(m.ms>to)break;
     if(!a){a=m;continue}
-    if(m.ms-a.ms>=500){out.push((m.b-a.b)*8/((m.ms-a.ms)/1000)/1e6);a=m}
+    if(m.ms-a.ms>=500){out.push({start:a.ms,end:m.ms,rate:(m.b-a.b)*8/((m.ms-a.ms)/1000)/1e6});a=m}
   }
   return out;
+}
+function windowRates(marks,from=1500,to=Infinity){return windowSeries(marks,from,to).map(w=>w.rate)}
+const withinTol=(a,b)=>Math.abs(a-b)<=STABLE_TOL*Math.max(a,b);
+// marks até um instante, sem interpolar: interpolar espalharia os bytes da
+// cauda do upload para antes do corte e contaminaria a última janela
+function marksUntil(marks,to){
+  return isFinite(to)?marks.filter(m=>m.ms<=to):marks;
+}
+// descarte adaptativo da aceleração: descarta janelas até a taxa estabilizar
+// (janelas consecutivas dentro de ~15%), no mínimo 1,5 s e no máximo ~3 s;
+// a mediana e a faixa usam as janelas restantes. "to" corta a cauda (upload).
+function adaptiveRates(marks,to=Infinity){
+  const all=windowSeries(marksUntil(marks,to),0,to);
+  let idx=all.findIndex((w,i)=>w.start>=RAMP_MIN&&w.start<=RAMP_MAX&&all[i+1]&&all[i+2]&&withinTol(w.rate,all[i+1].rate)&&withinTol(all[i+1].rate,all[i+2].rate)&&withinTol(w.rate,all[i+2].rate));
+  if(idx<0)idx=all.findIndex(w=>w.start>=RAMP_MAX);
+  if(idx<0||all.length-idx<2)idx=all.findIndex(w=>w.start>=RAMP_MIN);
+  if(idx<0)idx=0;
+  const kept=all.slice(idx);
+  return {rates:kept.map(w=>w.rate),discardMs:kept.length?kept[0].start:0};
+}
+function rangeOf(rates){return rates&&rates.length?{lo:Math.min(...rates),hi:Math.max(...rates)}:null}
+// taxa estável o bastante para encerrar a fase antes dos 8 s: pelo menos
+// 4 s de fase, janelas aproveitadas suficientes e as últimas dentro de ~10%
+function phaseStable(marks,ms,tail=0){
+  if(ms<PHASE_MIN)return false;
+  const rates=adaptiveRates(marks,ms-tail).rates;
+  if(rates.length<(tail?2:3))return false;   // a cauda do upload come a terceira janela
+  const l=rates.slice(-3), hi=Math.max(...l), lo=Math.min(...l);
+  return hi>0&&(hi-lo)<=.10*hi;   // dispersão total das 3 últimas janelas, não só degraus
 }
 
 // velocidade instantânea: janela móvel de ~1 s sobre os marks (não a média acumulada)
@@ -1214,10 +1272,11 @@ function instantRate(marks,ms,bytes){
 }
 
 // se a fase falhar (0 bytes) ou truncar (fluxos morreram antes do fim),
-// tenta o outro provedor uma vez antes de declarar falha
+// tenta o outro provedor uma vez antes de declarar falha. Fase encerrada
+// por estabilidade (stableEnd) não é truncamento e não dispara o failover.
 async function phaseWithFailover(kind,signal){
   const run=prov=>kind==="dl"?download(signal,prov):upload(signal,prov);
-  const ok=r=>r.bytes>0&&r.elapsed>=DUR*.75;
+  const ok=r=>r.bytes>0&&(r.stableEnd||r.elapsed>=DUR*.75);
   const first=P();
   const r=await run(first);
   if(ok(r)||signal.aborted)return r;
@@ -1225,7 +1284,7 @@ async function phaseWithFailover(kind,signal){
   if(kind==="dl")dlPts=[];else ulPts=[];
   drawChart();
   try{
-    if(other.id==="mlab")await other.prepare(signal);
+    if(other.id==="mlab"&&!other.targets.length)await other.prepare(signal);
     const r2=await run(other);
     if(signal.aborted)throw abortErr();
     if(ok(r2)||(r2.bytes>0&&(r.bytes===0||r2.elapsed>r.elapsed))){
@@ -1239,26 +1298,31 @@ async function phaseWithFailover(kind,signal){
 
 async function download(signal,prov=P()){
   const ctrl=new AbortController(), unlink=link(signal,ctrl), start=performance.now();
-  let bytes=0, peak=0, lastErr=null; const marks=[{ms:0,b:0}];
+  let bytes=0, peak=0, lastErr=null, stableEnd=false, finished=false; const marks=[{ms:0,b:0}];
   const probe=startProbe(ctrl.signal,prov);
+  const h={signal:ctrl.signal,add:n=>{bytes+=n},bytes:()=>bytes,err:e=>{lastErr=e}};
   const timer=setInterval(()=>{
+    if(finished)return;
     const ms=performance.now()-start;
-    marks.push({ms,b:bytes});const v=instantRate(marks,ms,bytes);prog(PR.dl,ms/DUR);
+    marks.push({ms,b:bytes});const v=instantRate(marks,ms,bytes);prog(PR.dl,Math.min(ms,DUR)/DUR);
     if(ms>400){gauge(v,"var(--dl)");peak=Math.max(peak,v);dlPts.push({t:Math.min(ms,DUR),v});drawChart()}
+    if(ms>=RAMP_MIN&&h.moreFlows)h.moreFlows(v);   // saturando os fluxos? abre mais (Cloudflare)
+    if(phaseStable(marks,ms)){stableEnd=true;ctrl.abort()}   // estável: encerra antes dos 8 s
   },200);
   const stop=setTimeout(()=>ctrl.abort(),DUR);
-  const h={signal:ctrl.signal,add:n=>{bytes+=n},bytes:()=>bytes,err:e=>{lastErr=e}};
   try{
     await prov.dlStart(h);
-    const sec=Math.max((performance.now()-start)/1000,.001);
-    marks.push({ms:sec*1000,b:bytes});
+    finished=true;
+    const elapsed=performance.now()-start, sec=Math.max(elapsed/1000,.001);
+    marks.push({ms:elapsed,b:bytes});
     await probe.stop();
     if(signal.aborted)throw abortErr();
     prog(PR.dl,1);
-    const rates=windowRates(marks);
+    const {rates,discardMs}=adaptiveRates(marks);
     const avg=rates.length?median(rates):bytes*8/sec/1e6;
-    return {avg,peak,rates,load:probe,bytes,elapsed:sec*1000};
+    return {avg,peak,rates,range:rangeOf(rates),discardMs,stableEnd,load:probe,bytes,elapsed};
   }finally{
+    finished=true;
     clearInterval(timer);clearTimeout(stop);unlink();ctrl.abort();probe.stop();usedBytes+=bytes;
   }
 }
@@ -1267,12 +1331,14 @@ function upload(signal,prov=P()){
   return new Promise((resolve,reject)=>{
     if(signal.aborted)return reject(abortErr());
     const start=performance.now(), stops=[], marks=[{ms:0,b:0}], uc=new AbortController();
-    let bytes=0, peak=0, done=false;
+    let bytes=0, peak=0, done=false, stableEnd=false, lastRate=0;
+    const tail=prov.id==="cf"?UL_TAIL:0;   // cauda presa no buffer do navegador (só Cloudflare/XHR)
     const probe=startProbe(signal,prov);
     const timer=setInterval(()=>{
       const ms=performance.now()-start;
-      marks.push({ms,b:bytes});const v=instantRate(marks,ms,bytes);prog(PR.ul,ms/DUR);
+      marks.push({ms,b:bytes});const v=instantRate(marks,ms,bytes);lastRate=v;prog(PR.ul,Math.min(ms,DUR)/DUR);
       if(ms>400){gauge(v,"var(--ul)");peak=Math.max(peak,v);ulPts.push({t:Math.min(ms,DUR),v});drawChart()}
+      if(phaseStable(marks,ms,tail)){stableEnd=true;finish()}   // estável: encerra antes dos 8 s
     },200);
     const onAbort=()=>finish(abortErr());
     const stopT=setTimeout(()=>finish(),DUR);
@@ -1281,20 +1347,24 @@ function upload(signal,prov=P()){
       clearInterval(timer);clearTimeout(stopT);signal.removeEventListener("abort",onAbort);
       uc.abort();stops.splice(0).forEach(f=>{try{f()}catch(_){}});
       usedBytes+=bytes;
-      const sec=Math.max(Math.min(performance.now()-start,DUR*1.05)/1000,.001);
-      marks.push({ms:sec*1000,b:bytes});
+      const elapsed=performance.now()-start;
+      const sec=Math.max(Math.min(elapsed,DUR*1.05)/1000,.001);
+      marks.push({ms:elapsed,b:bytes});
       probe.stop().then(()=>{
         if(err)return reject(err);
         prog(PR.ul,1);
-        const rates=windowRates(marks);
+        // upload honesto: ignora os últimos ~500 ms de progresso do XHR, que
+        // podem estar presos no buffer do navegador e inflar o resultado
+        const {rates,discardMs}=adaptiveRates(marks,tail?Math.max(0,elapsed-tail):Infinity);
         const avg=rates.length?median(rates):bytes*8/sec/1e6;
-        resolve({avg,peak,rates,load:probe,bytes,elapsed:performance.now()-start});
+        resolve({avg,peak,rates,range:rangeOf(rates),discardMs,stableEnd,load:probe,bytes,elapsed});
       });
     }
     signal.addEventListener("abort",onAbort,{once:true});
     prov.ulStart({
       abortSignal:uc.signal,
       add:n=>{if(!done)bytes+=n},bytes:()=>bytes,done:()=>done,finish,err:()=>{},
+      rate:()=>lastRate,
       onStop:f=>{done?f():stops.push(f)}
     });
   });
@@ -1895,7 +1965,7 @@ let lastSummary=null, sumOpener=null;
 function summaryText(r){
   return ["Resumo do teste de velocidade ("+r.when+")",
     `Classificação: ${r.cls.name} (${r.cls.score}/100)`,
-    `Download: ${r.dl} · Upload: ${r.ul}`,
+    `Download: ${r.dl}${r.dlr?" ("+r.dlr+")":""} · Upload: ${r.ul}${r.ulr?" ("+r.ulr+")":""}`,
     `Ping: ${r.ping} · Jitter: ${r.jit}`,
     `Perda de pacotes: ${r.loss} · Bufferbloat: ${r.bloat} · Estabilidade: ${r.stab}`,
     `Duração: ${r.dur} · ${r.data}`,`Servidor: ${r.srv}`].join("\n");
@@ -1907,6 +1977,8 @@ function openSummary(r,force){
   $("sscore").textContent=`${r.cls.score}/100`;
   $("sdesc").textContent=r.desc;
   [["sdl",r.dl],["sul",r.ul],["sping",r.ping],["sjit",r.jit],["sloss",r.loss],["sbloat",r.bloat],["sstab",r.stab],["sdur",r.dur]].forEach(([id,v])=>$(id).textContent=v);
+  if($("sdlr"))$("sdlr").textContent=r.dlr||"";
+  if($("sulr"))$("sulr").textContent=r.ulr||"";
   $("suses").innerHTML=$("uses").innerHTML;
   $("smeta").textContent=`${r.srv} · ${r.data} · ${r.when}`;
   $("scopy").textContent="Copiar resumo";
@@ -1948,7 +2020,22 @@ $("scopy").onclick=async()=>{
 };
 
 // ---------- controle do teste: um por vez, com cancelar e reinício limpo ----------
-let running=false, current=null, userCancel=false, netDrop=false;
+let running=false, current=null, userCancel=false, netDrop=false, hiddenInvalid=false, measuring=false, wakeLock=null;
+// tela acesa durante o teste (onde o navegador oferece; sem ele, o teste roda igual)
+async function acquireWakeLock(){
+  try{
+    if(navigator.wakeLock&&navigator.wakeLock.request){
+      wakeLock=await navigator.wakeLock.request("screen");
+      if(wakeLock&&wakeLock.addEventListener)wakeLock.addEventListener("release",()=>{wakeLock=null});
+    }
+  }catch(e){wakeLock=null}
+}
+function releaseWakeLock(){const w=wakeLock;wakeLock=null;try{if(w)w.release()}catch(e){}}
+// aba oculta no meio do teste distorce a medição: invalida em vez de entregar
+// um resultado errado (nunca simula teste em segundo plano)
+document.addEventListener("visibilitychange",()=>{
+  if(measuring&&document.hidden&&current){hiddenInvalid=true;current.abort()}
+});
 function setButton(mode){
   const b=$("go");b.classList.toggle("cancel",mode==="cancel");
   b.disabled=mode==="busy";
@@ -1969,13 +2056,35 @@ function resetUI(){
   setProg(0);$("pbar").style.background="var(--png)";$("clock").textContent="00:00.0";
   resetQuality();hideSummary();
 }
-// modo automático: escolhe o provedor com a menor latência (3 sondas em cada)
+// modo automático: escolhe o provedor com a menor latência. As sondas dos
+// dois provedores rodam em paralelo e com o mesmo método (tempo total até a
+// resposta, sem desconto); no M-Lab, compara os 3 primeiros alvos do Locate
+// (já filtrados pelo país do usuário, quando há) e fica com o melhor. O
+// Locate feito aqui é reaproveitado no teste — não roda de novo.
 async function pickBest(signal){
-  const res={};
-  try{const t=[];for(let i=0;i<3;i++){if(signal.aborted)throw abortErr();t.push(await pingOnce(signal,3000,PROV.cf))}res.cf=median(t)}catch(e){if(signal.aborted)throw e}
-  try{await PROV.mlab.prepare(signal);const t=[];for(let i=0;i<3;i++){if(signal.aborted)throw abortErr();t.push(await pingOnce(signal,3000,PROV.mlab))}res.mlab=median(t)}catch(e){if(signal.aborted)throw e}
-  if(res.cf==null&&res.mlab==null)throw new TestError("sem servidor","Não foi possível alcançar nenhum servidor de teste. Verifique sua conexão e tente de novo.");
-  return res.mlab!=null&&(res.cf==null||res.mlab<res.cf)?PROV.mlab:PROV.cf;
+  const probeCf=async()=>{
+    const t=[];for(let i=0;i<3;i++){if(signal.aborted)throw abortErr();t.push(await pingOnce(signal,3000,PROV.cf,{fair:true}))}
+    return median(t);
+  };
+  const probeMlab=async()=>{
+    await PROV.mlab.prepare(signal,true);
+    const cands=PROV.mlab.targets.slice(0,3);
+    const scores=await Promise.all(cands.map(async tg=>{
+      const t=[];
+      for(let i=0;i<3;i++){if(signal.aborted)throw abortErr();t.push(await pingOnce(signal,3000,PROV.mlab,{fair:true,url:PROV.mlab.pingUrlFor(tg)}))}
+      return median(t);
+    }).map(p=>p.catch(e=>{if(signal.aborted)throw e;return Infinity})));
+    let best=0;scores.forEach((s,i)=>{if(s<scores[best])best=i});
+    if(!isFinite(scores[best]))throw new Error("mlab sem resposta");
+    if(best>0){const tg=PROV.mlab.targets.splice(best,1)[0];PROV.mlab.targets.unshift(tg)}
+    return scores[best];
+  };
+  const [cf,mlab]=await Promise.all([
+    probeCf().catch(e=>{if(signal.aborted)throw e;return null}),
+    probeMlab().catch(e=>{if(signal.aborted)throw e;return null})
+  ]);
+  if(cf==null&&mlab==null)throw new TestError("sem servidor","Não foi possível alcançar nenhum servidor de teste. Verifique sua conexão e tente de novo.");
+  return mlab!=null&&(cf==null||mlab<cf)?PROV.mlab:PROV.cf;
 }
 
 // ---------- minibar compacta: mantém o teste visível ao rolar durante o teste ----------
@@ -2058,6 +2167,7 @@ $("minibar").addEventListener("click",()=>{
   if(!termsOK()){showTerms();return;}
   runTest();
 });
+const rangeTxt=r=>r?`variou de ${fmt(r.lo)} a ${fmt(r.hi)} Mbps`:"";
 async function runTest(){
   if(running)return;                       // bloqueia testes simultâneos
   const err=$("err");
@@ -2065,17 +2175,8 @@ async function runTest(){
     err.textContent="Você está sem conexão com a internet. Conecte-se e tente de novo.";err.style.display="block";
     $("phase").textContent="Sem conexão";return;
   }
-  try{
-    const c=new AbortController(), to=setTimeout(()=>c.abort(),4000);
-    const urls=[BASE+"/meta",LOCATE];
-    await Promise.any(urls.map(u=>fetch(u,{cache:"no-store",signal:c.signal}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status)})));
-    clearTimeout(to);
-  }catch(e){
-    err.innerHTML='Sem conexão com a internet. Verifique sua rede e tente de novo. <a href="/erros/offline/" style="color:#93c5fd">Ver a página sem conexão</a>.';
-    err.style.display="block";
-    $("phase").textContent="Sem conexão";return;
-  }
-  running=true;userCancel=false;netDrop=false;updateMinibar();
+  // sem pré-checagem separada: a escolha do servidor (pickBest) já testa o alcance dos dois provedores
+  running=true;userCancel=false;netDrop=false;hiddenInvalid=false;updateMinibar();
   try{document.body.classList.add("medindo");}catch(e){}
   try{pausarAoVivo();}catch(e){}
   try{window.dispatchEvent(new CustomEvent("teste-estado",{detail:"testando"}));}catch(e){}
@@ -2083,11 +2184,10 @@ async function runTest(){
   setButton("cancel");
   await waitLocDecision();
   resetUI();setButton("cancel");startClock();
+  measuring=true;await acquireWakeLock();
   let phase="ping";
   try{
     $("phase").textContent="Escolhendo o melhor servidor…";active=await pickBest(sig);$("provnote").hidden=P().id!=="mlab";renderSrv();showSrvUse();
-    const prov=P();
-    if(prov.id==="mlab"){$("phase").textContent="Localizando servidor…";await prov.prepare(sig);renderSrv();showSrvUse()}
     step(0);const l=await latency(sig);
     $("ping").innerHTML=`${fmtMs(l.min)}<small> ms</small>`;
     $("lat").innerHTML=`${fmtMs(l.med)}<small> ms</small>`;
@@ -2097,11 +2197,11 @@ async function runTest(){
 
     phase="download";step(1);$("phase").textContent="Medindo download…";$("pbar").style.background="var(--dl)";gauge(0,"var(--dl)");
     const d=await phaseWithFailover("dl",sig);gauge(d.avg,"var(--dl)");
-    $("down").innerHTML=`${fmt(d.avg)}<small> Mbps</small>`;$("dpk").textContent=`pico ${fmt(d.peak)} Mbps`;
+    $("down").innerHTML=`${fmt(d.avg)}<small> Mbps</small>`;$("dpk").textContent=`pico ${fmt(d.peak)} Mbps`+(d.range?" · "+rangeTxt(d.range):"");
 
     phase="upload";step(2);$("phase").textContent="Medindo upload…";$("pbar").style.background="var(--ul)";gauge(0,"var(--ul)");
     const u=await phaseWithFailover("ul",sig);gauge(u.avg,"var(--ul)");
-    $("up").innerHTML=`${fmt(u.avg)}<small> Mbps</small>`;$("upk").textContent=`pico ${fmt(u.peak)} Mbps`;
+    $("up").innerHTML=`${fmt(u.avg)}<small> Mbps</small>`;$("upk").textContent=`pico ${fmt(u.peak)} Mbps`+(u.range?" · "+rangeTxt(u.range):"");
 
     phase="qualidade";$("phase").textContent="Analisando qualidade…";
     const att=l.attempts+d.load.attempts+u.load.attempts, fl=l.fails+d.load.fails+u.load.fails;
@@ -2119,6 +2219,7 @@ async function runTest(){
     openSummary({
       cls,desc:$("qdesc").textContent,
       dl:`${fmt(d.avg)} Mbps`,ul:`${fmt(u.avg)} Mbps`,
+      dlr:rangeTxt(d.range),ulr:rangeTxt(u.range),
       ping:`${fmtMs(l.min)} ms`,jit:`${fmtMs(l.jit)} ms`,
       loss:lossTxt,bloat:bl?`${bl.grade} (+${fmtMs(bl.worst)} ms)`:"–",stab:`${stab}%`,
       dur:fmtClock(performance.now()-clockStart).replace(/^00:/,"")+" s",
@@ -2130,7 +2231,11 @@ async function runTest(){
     document.querySelectorAll(".step.on").forEach(s=>s.classList.remove("on"));
     gaugeToZero();progToZero();
     if(aborted){
-      $("phase").textContent=netDrop?"Conexão perdida":"Teste cancelado";
+      $("phase").textContent=hiddenInvalid?"Teste invalidado":netDrop?"Conexão perdida":"Teste cancelado";
+      if(hiddenInvalid){
+        err.textContent="A aba ficou oculta durante o teste, então o resultado foi invalidado para não mostrar um valor distorcido. Mantenha a tela visível e tente de novo.";
+        err.style.display="block";
+      }
     }else{
       $("phase").textContent="Falha no teste";
       err.textContent=((e instanceof TestError&&e.user)||`Não foi possível medir o ${phase}. Verifique sua conexão e tente de novo.`)+" Se o problema continuar, tente de novo mais tarde.";
@@ -2138,6 +2243,7 @@ async function runTest(){
       console.warn("[teste de velocidade]",phase,e);
     }
   }finally{
+    measuring=false;releaseWakeLock();
     stopClock();
     $("data").textContent=usedBytes?`${(usedBytes/1e6).toFixed(0)} MB usados`:"";
     running=false;current=null;updateMinibar();
