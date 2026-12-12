@@ -19,7 +19,7 @@
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/sobre/">
 <link rel="alternate" hreflang="x-default" href="https://staging.jonatasnapivosk.com.br/sobre/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/sobre/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bRqmVs/n74Cvs+wHzaW6KXL1g9hw4gt+ecQk8GZT0Tw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-mMHEGYerW3z6fwHlwXXe2LeDqgBcMWkR+VlIwb7vuXQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bRqmVs/n74Cvs+wHzaW6KXL1g9hw4gt+ecQk8GZT0Tw=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-Q0rWzvSfXqjodasMIVm/7SCfgP6BOh8ArXZIlH8w1/s='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=1000").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -306,6 +306,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   }
   function shortName(name){
     if(!name)return name;
+    if(name==="TIM")return"TIM";
     var n=name.replace(/\s*\b(LTDA\.?|ME|EPP|S\.?A\.?|TECNOLOGIA|TELECOM|TELECOMUNICACOES|TELECOMUNICAÇÕES|SERVICOS|SERVIÇOS|INTERNET)\b/gi,"").replace(/\s+/g," ").trim();
     if(!n)n=name;
     if(n===n.toUpperCase())n=n.toLowerCase().replace(/\b\w/g,function(c){return c.toUpperCase();});

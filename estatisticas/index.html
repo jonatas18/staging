@@ -18,7 +18,7 @@
 <link rel="canonical" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/estatisticas/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/estatisticas/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-0yafwfyym57sqz8a2aFEW1uoZevUFih3ZCfsAVKWKFI=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co https://ip-api.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOwLbevrONx1RJmTZ7NsBvYggzp/SgwZfEVCpYKlKjw=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-0FXvSNh4qdOjU5dmdSJxqEYHeiMhAhg+zoAUme80z3E=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co https://ip-api.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=200").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -1752,6 +1752,7 @@ function friendlyISP(o){
 }
 function shortName(name){
   if(!name) return name;
+  if(name==="TIM")return"TIM";
   var n = name.replace(/\s*\b(LTDA\.?|ME|EPP|S\.?A\.?|TECNOLOGIA|TELECOM|TELECOMUNICACOES|TELECOMUNICAÇÕES|SERVICOS|SERVIÇOS|INTERNET)\b/gi, "").replace(/\s+/g, " ").trim();
   if(!n) n = name;
   if(n === n.toUpperCase()) n = n.toLowerCase().replace(/\b\w/g, function(c){ return c.toUpperCase(); });
