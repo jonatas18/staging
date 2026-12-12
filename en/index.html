@@ -108,7 +108,7 @@ h1{font-size:1.25rem;margin:0;letter-spacing:-.01em}
 .step.done::after{content:" ✓";color:var(--ok)}
 svg{display:block;width:100%;height:auto}
 .gauge{padding:16px 10px 12px;text-align:center}
-.readout{margin-top:-17px;position:relative}
+.readout{margin-top:-17px;position:relative;display:flex;align-items:baseline;justify-content:center;gap:7px}
 .num{font-size:3.3rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .unit{color:var(--muted);font-size:.85rem}
 .phase{color:var(--muted);font-size:.9rem;margin-top:8px;min-height:1.3em}
@@ -222,7 +222,7 @@ h1{background:linear-gradient(90deg,#fff,#9fd8ff);-webkit-background-clip:text;b
 .gauge{background:linear-gradient(180deg,#111c29,#0b131d) padding-box,linear-gradient(160deg,#38bdf84d,#1c2b3d 45%,#6366f14d) border-box;box-shadow:0 0 36px -16px var(--glow),0 14px 32px -16px #000d}
 .gauge svg path#arc{filter:drop-shadow(0 0 5px #38bdf866)}
 .num{text-shadow:0 0 28px #38bdf833;font-weight:600;letter-spacing:-.02em}
-.unit{letter-spacing:.08em;font-size:.85rem;margin-top:2px}
+.unit{letter-spacing:.08em;font-size:.85rem}
 .gauge svg path#arc{filter:drop-shadow(0 0 6px #38bdf855)}
 @media (prefers-reduced-motion:reduce){#needle,#arc{transition:none!important}}
 /* textos auxiliares do medidor ocultos visualmente (continuam disponíveis para leitores de tela) */
