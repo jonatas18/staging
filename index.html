@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-bJUCvIL6K/BV1oW6gOntuqFiWUkLmNYSHeq9DzqEErY=' 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-KYVR6eyAEPdtMMdnhU98odKWG+guNZznxEFxRn3BkTY=' 'sha256-ZHTLrfiy5pdTr8IvcXl7Y0cF1ljnyHEad7g+m2Xs+Gk=' 'sha256-m/g4GH6PBv9Rga0Xb2z6tuI1HvCRxNquFjBUmghseBc=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-bJUCvIL6K/BV1oW6gOntuqFiWUkLmNYSHeq9DzqEErY=' 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-KYVR6eyAEPdtMMdnhU98odKWG+guNZznxEFxRn3BkTY=' 'sha256-ZHTLrfiy5pdTr8IvcXl7Y0cF1ljnyHEad7g+m2Xs+Gk=' 'sha256-hdvfI0Ean7euAGvUqiaNeqw+ioxnlNp1Z/Mo0M995LU=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -584,7 +584,7 @@ function drawChart(){
   const line=(pts,off)=>pts.map(p=>`${(p.t/DUR)*300},${88-(p.v/max)*84}`).join(" ");
   $("ldl").setAttribute("points",line(dlPts));
   $("lul").setAttribute("points",line(ulPts));
-  $("legend").innerHTML=`<span style="color:var(--dl)">● download</span> &nbsp; <span style="color:var(--ul)">● upload</span> &nbsp; máx ${fmt(max/1.1)}`;
+  $("legend").innerHTML=`<span style="color:var(--dl)">● download</span> &nbsp; <span style="color:var(--ul)">● upload</span> &nbsp; máx ${fmt(max/1.1)} Mbps`;
 }
 function drawBars(t){
   const max=Math.max(...t);

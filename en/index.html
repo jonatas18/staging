@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-fD1sOA7qh3yLm3R1bO8Wc+bzHK04t8eEZd1iHvudfc0=' 'sha256-96Pjat2bG7p8RNEnohLtjdyf9Fu+8gJm8pLSSmZ3vGM=' 'sha256-8EYHPS4/P1piqtPDbwfAssy/JpMutEgQHUKq+55y0MY=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-fD1sOA7qh3yLm3R1bO8Wc+bzHK04t8eEZd1iHvudfc0=' 'sha256-96Pjat2bG7p8RNEnohLtjdyf9Fu+8gJm8pLSSmZ3vGM=' 'sha256-F3Uxy24d6LeddZ7uB0o+hiBHOXDNHs/zCH/CLbae+0g=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -584,7 +584,7 @@ function drawChart(){
   const line=(pts,off)=>pts.map(p=>`${(p.t/DUR)*300},${88-(p.v/max)*84}`).join(" ");
   $("ldl").setAttribute("points",line(dlPts));
   $("lul").setAttribute("points",line(ulPts));
-  $("legend").innerHTML=`<span style="color:var(--dl)">● download</span> &nbsp; <span style="color:var(--ul)">● upload</span> &nbsp; max ${fmt(max/1.1)}`;
+  $("legend").innerHTML=`<span style="color:var(--dl)">● download</span> &nbsp; <span style="color:var(--ul)">● upload</span> &nbsp; max ${fmt(max/1.1)} Mbps`;
 }
 function drawBars(t){
   const max=Math.max(...t);
