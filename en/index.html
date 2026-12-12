@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-fD1sOA7qh3yLm3R1bO8Wc+bzHK04t8eEZd1iHvudfc0=' 'sha256-96Pjat2bG7p8RNEnohLtjdyf9Fu+8gJm8pLSSmZ3vGM=' 'sha256-F3Uxy24d6LeddZ7uB0o+hiBHOXDNHs/zCH/CLbae+0g=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-fD1sOA7qh3yLm3R1bO8Wc+bzHK04t8eEZd1iHvudfc0=' 'sha256-96Pjat2bG7p8RNEnohLtjdyf9Fu+8gJm8pLSSmZ3vGM=' 'sha256-8EYHPS4/P1piqtPDbwfAssy/JpMutEgQHUKq+55y0MY=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -108,7 +108,7 @@ h1{font-size:1.25rem;margin:0;letter-spacing:-.01em}
 .step.done::after{content:" ✓";color:var(--ok)}
 svg{display:block;width:100%;height:auto}
 .gauge{padding:16px 10px 12px;text-align:center}
-.readout{margin-top:-17px;position:relative;display:flex;align-items:baseline;justify-content:center;gap:7px}
+.readout{margin-top:-17px;position:relative}
 .num{font-size:3.3rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
 .unit{color:var(--muted);font-size:.85rem}
 .phase{color:var(--muted);font-size:.9rem;margin-top:8px;min-height:1.3em}
@@ -222,11 +222,11 @@ h1{background:linear-gradient(90deg,#fff,#9fd8ff);-webkit-background-clip:text;b
 .gauge{background:linear-gradient(180deg,#111c29,#0b131d) padding-box,linear-gradient(160deg,#38bdf84d,#1c2b3d 45%,#6366f14d) border-box;box-shadow:0 0 36px -16px var(--glow),0 14px 32px -16px #000d}
 .gauge svg path#arc{filter:drop-shadow(0 0 5px #38bdf866)}
 .num{text-shadow:0 0 28px #38bdf833;font-weight:600;letter-spacing:-.02em}
-.unit{letter-spacing:.08em;font-size:.85rem}
+.unit{text-transform:uppercase;letter-spacing:.18em;font-size:.7rem;margin-top:4px}
 .gauge svg path#arc{filter:drop-shadow(0 0 6px #38bdf855)}
 @media (prefers-reduced-motion:reduce){#needle,#arc{transition:none!important}}
 /* textos auxiliares do medidor ocultos visualmente (continuam disponíveis para leitores de tela) */
-.gauge .phase,.gauge .pmeta{position:absolute!important;width:1px;height:1px;margin:0!important;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;min-height:0!important}
+.gauge .unit,.gauge .phase,.gauge .pmeta{position:absolute!important;width:1px;height:1px;margin:0!important;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;min-height:0!important}
 .gauge .prog{margin-top:14px}
 .steps{padding:5px;border:1px solid var(--edge);border-radius:14px;background:#0b121b;gap:5px}
 .step{border-radius:10px;border:1px solid transparent;background:transparent;font-weight:500}
@@ -584,7 +584,7 @@ function drawChart(){
   const line=(pts,off)=>pts.map(p=>`${(p.t/DUR)*300},${88-(p.v/max)*84}`).join(" ");
   $("ldl").setAttribute("points",line(dlPts));
   $("lul").setAttribute("points",line(ulPts));
-  $("legend").innerHTML=`<span style="color:var(--dl)">● download</span> &nbsp; <span style="color:var(--ul)">● upload</span> &nbsp; max ${fmt(max/1.1)} Mbps`;
+  $("legend").innerHTML=`<span style="color:var(--dl)">● download</span> &nbsp; <span style="color:var(--ul)">● upload</span> &nbsp; max ${fmt(max/1.1)}`;
 }
 function drawBars(t){
   const max=Math.max(...t);
