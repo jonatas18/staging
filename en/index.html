@@ -13,9 +13,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-fD1sOA7qh3yLm3R1bO8Wc+bzHK04t8eEZd1iHvudfc0=' 'sha256-96Pjat2bG7p8RNEnohLtjdyf9Fu+8gJm8pLSSmZ3vGM=' 'sha256-8EYHPS4/P1piqtPDbwfAssy/JpMutEgQHUKq+55y0MY=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-fD1sOA7qh3yLm3R1bO8Wc+bzHK04t8eEZd1iHvudfc0=' 'sha256-96Pjat2bG7p8RNEnohLtjdyf9Fu+8gJm8pLSSmZ3vGM=' 'sha256-wUuSjGVrF0WUWlxhHLd+a43pZyneVWssQN/qt9Klf6w=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
+<link rel="preconnect" href="https://speed.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://locate.measurementlab.net" crossorigin>
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1722'/%3E%3Cpath d='M12 42a20 20 0 0 1 40 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42 42 26' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <title>Ambiente de teste — Internet Speed Test</title>
@@ -422,7 +424,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <h3>Test steps</h3>
       <p>The test takes about 20 seconds and has three steps: it measures ping first, then download, and finally upload. Each speed phase — download and upload — lasts 8 seconds. Before starting, it automatically picks the server with the lowest latency.</p>
       <h3>How speed is calculated</h3>
-      <p>Download and upload are the average of measurements taken in half-second windows, after the initial ramp-up. The peak is the highest speed reached in any single window. That is why the average can be lower than the peak.</p>
+      <p>Download and upload are the median of measurements taken in half-second windows, after the initial ramp-up: the middle value, which a single hiccup cannot pull down or up. The peak is the highest instantaneous speed reached during the phase. That is why the final value can be lower than the peak.</p>
       <h3>How latency is measured</h3>
       <p>We take 20 ping measurements. The first two are discarded, because they include the time to open the connection. The ping shown is the best time; latency is the median, the middle value. Jitter is the average variation between measurements.</p>
       <h3>Difference between the servers</h3>
@@ -591,7 +593,7 @@ function drawBars(t){
   $("bars").innerHTML=t.map(v=>`<div style="height:${Math.max(3,(v/max)*100)}%" title="${fmtMs(v)} ms"></div>`).join("");
 }
 
-const PING_N=20, PING_WARM=2, PING_TIMEOUT=3000, LOAD_TIMEOUT=5000, REQ_TIMEOUT=15000, RAMP=1000;
+const PING_N=20, PING_WARM=2, PING_TIMEOUT=3000, LOAD_TIMEOUT=1500, REQ_TIMEOUT=15000, RAMP=1000;
 // faixas da barra de progresso: ping 0–15 %, download 15–57,5 %, upload 57,5–100 %
 const PR={ping:[0,.15],dl:[.15,.425],ul:[.575,.425]};
 
@@ -1142,23 +1144,25 @@ async function pingOnce(signal,timeout=PING_TIMEOUT,prov=P()){
 }
 
 // sonda de latência sob carga (bufferbloat): pings em sequência enquanto download/upload saturam o link
-function startProbe(signal){
+function startProbe(signal,prov=P()){
   const ctrl=new AbortController(), unlink=link(signal,ctrl), t0=performance.now();
   const p={samples:[],fails:0,attempts:0};
-  const loop=(async()=>{
-    while(!ctrl.signal.aborted){
-      try{
-        const v=await pingOnce(ctrl.signal,LOAD_TIMEOUT);
-        p.attempts++;
-        if(performance.now()-t0>RAMP)p.samples.push(v);   // ignora a fase de aceleração
-      }catch(e){
-        if(ctrl.signal.aborted)break;                      // interrompida pelo fim da etapa: não é perda
-        p.attempts++;p.fails++;
-      }
-      await sleep(100);
-    }
-  })();
-  p.stop=async()=>{ctrl.abort();unlink();await loop;return p};
+  const pending=new Set();
+  const launch=()=>{
+    if(ctrl.signal.aborted)return;
+    const q=pingOnce(ctrl.signal,LOAD_TIMEOUT,prov).then(v=>{
+      if(ctrl.signal.aborted)return;
+      p.attempts++;
+      if(performance.now()-t0>RAMP)p.samples.push(v);   // ignora a fase de aceleração
+    },()=>{
+      if(ctrl.signal.aborted)return;                      // interrompida pelo fim da etapa: não é perda
+      p.attempts++;p.fails++;
+    }).finally(()=>pending.delete(q));
+    pending.add(q);
+  };
+  launch();
+  const timer=setInterval(launch,250);   // ritmo fixo: mais amostras p/ perda e bufferbloat
+  p.stop=async()=>{clearInterval(timer);ctrl.abort();unlink();await Promise.allSettled([...pending]);return p};
   return p;
 }
 
@@ -1201,42 +1205,73 @@ function windowRates(marks,from=1500){
   return out;
 }
 
-async function download(signal){
+// velocidade instantânea: janela móvel de ~1 s sobre os marks (não a média acumulada)
+function instantRate(marks,ms,bytes){
+  let a=marks[0];
+  for(const m of marks){if(m.ms<=ms-1000)a=m;else break}
+  const dt=ms-a.ms;
+  return dt>0?(bytes-a.b)*8/(dt/1000)/1e6:0;
+}
+
+// se a fase falhar (0 bytes) ou truncar (fluxos morreram antes do fim),
+// tenta o outro provedor uma vez antes de declarar falha
+async function phaseWithFailover(kind,signal){
+  const run=prov=>kind==="dl"?download(signal,prov):upload(signal,prov);
+  const ok=r=>r.bytes>0&&r.elapsed>=DUR*.75;
+  const first=P();
+  const r=await run(first);
+  if(ok(r)||signal.aborted)return r;
+  const other=first.id==="cf"?PROV.mlab:PROV.cf;
+  if(kind==="dl")dlPts=[];else ulPts=[];
+  drawChart();
+  try{
+    if(other.id==="mlab")await other.prepare(signal);
+    const r2=await run(other);
+    if(signal.aborted)throw abortErr();
+    if(ok(r2)||(r2.bytes>0&&(r.bytes===0||r2.elapsed>r.elapsed))){
+      active=other;$("provnote").hidden=other.id!=="mlab";renderSrv();showSrvUse();
+      return r2;
+    }
+  }catch(e){if(signal.aborted)throw e}
+  if(r.bytes>0)return r;
+  throw new TestError("sem dados",kind==="dl"?"We could not measure download speed. Check your connection and try again.":"We could not measure upload speed. Check your connection and try again.");
+}
+
+async function download(signal,prov=P()){
   const ctrl=new AbortController(), unlink=link(signal,ctrl), start=performance.now();
   let bytes=0, peak=0, lastErr=null; const marks=[{ms:0,b:0}];
-  const probe=startProbe(ctrl.signal);
+  const probe=startProbe(ctrl.signal,prov);
   const timer=setInterval(()=>{
-    const ms=performance.now()-start, v=bytes*8/(ms/1000)/1e6;
-    marks.push({ms,b:bytes});prog(PR.dl,ms/DUR);
+    const ms=performance.now()-start;
+    marks.push({ms,b:bytes});const v=instantRate(marks,ms,bytes);prog(PR.dl,ms/DUR);
     if(ms>400){gauge(v,"var(--dl)");peak=Math.max(peak,v);dlPts.push({t:Math.min(ms,DUR),v});drawChart()}
   },200);
   const stop=setTimeout(()=>ctrl.abort(),DUR);
   const h={signal:ctrl.signal,add:n=>{bytes+=n},bytes:()=>bytes,err:e=>{lastErr=e}};
   try{
-    await P().dlStart(h);
+    await prov.dlStart(h);
     const sec=Math.max((performance.now()-start)/1000,.001);
     marks.push({ms:sec*1000,b:bytes});
     await probe.stop();
     if(signal.aborted)throw abortErr();
-    if(bytes===0)throw new TestError(lastErr?lastErr.message:"no data","We could not measure download speed. Check your connection and try again.");
     prog(PR.dl,1);
     const rates=windowRates(marks);
-    const avg=rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:bytes*8/sec/1e6;
-    return {avg,peak,rates,load:probe};
+    const avg=rates.length?median(rates):bytes*8/sec/1e6;
+    return {avg,peak,rates,load:probe,bytes,elapsed:sec*1000};
   }finally{
     clearInterval(timer);clearTimeout(stop);unlink();ctrl.abort();probe.stop();usedBytes+=bytes;
   }
 }
 
-function upload(signal){
+function upload(signal,prov=P()){
   return new Promise((resolve,reject)=>{
     if(signal.aborted)return reject(abortErr());
     const start=performance.now(), stops=[], marks=[{ms:0,b:0}], uc=new AbortController();
     let bytes=0, peak=0, done=false;
-    const probe=startProbe(signal);
+    const probe=startProbe(signal,prov);
     const timer=setInterval(()=>{
-      const ms=performance.now()-start, v=bytes*8/(ms/1000)/1e6;
-      marks.push({ms,b:bytes});prog(PR.ul,ms/DUR);
+      const ms=performance.now()-start;
+      marks.push({ms,b:bytes});const v=instantRate(marks,ms,bytes);prog(PR.ul,ms/DUR);
       if(ms>400){gauge(v,"var(--ul)");peak=Math.max(peak,v);ulPts.push({t:Math.min(ms,DUR),v});drawChart()}
     },200);
     const onAbort=()=>finish(abortErr());
@@ -1250,15 +1285,14 @@ function upload(signal){
       marks.push({ms:sec*1000,b:bytes});
       probe.stop().then(()=>{
         if(err)return reject(err);
-        if(bytes===0)return reject(new TestError("no data","We could not measure upload speed. Check your connection and try again."));
         prog(PR.ul,1);
         const rates=windowRates(marks);
-        const avg=rates.length?rates.reduce((a,b)=>a+b,0)/rates.length:bytes*8/sec/1e6;
-        resolve({avg,peak,rates,load:probe});
+        const avg=rates.length?median(rates):bytes*8/sec/1e6;
+        resolve({avg,peak,rates,load:probe,bytes,elapsed:performance.now()-start});
       });
     }
     signal.addEventListener("abort",onAbort,{once:true});
-    P().ulStart({
+    prov.ulStart({
       abortSignal:uc.signal,
       add:n=>{if(!done)bytes+=n},bytes:()=>bytes,done:()=>done,finish,err:()=>{},
       onStop:f=>{done?f():stops.push(f)}
@@ -2065,16 +2099,16 @@ async function runTest(){
     showLoss(l.fails,l.attempts);
 
     phase="download";step(1);$("phase").textContent="Measuring download…";$("pbar").style.background="var(--dl)";gauge(0,"var(--dl)");
-    const d=await download(sig);gauge(d.avg,"var(--dl)");
+    const d=await phaseWithFailover("dl",sig);gauge(d.avg,"var(--dl)");
     $("down").innerHTML=`${fmt(d.avg)}<small> Mbps</small>`;$("dpk").textContent=`peak ${fmt(d.peak)} Mbps`;
 
     phase="upload";step(2);$("phase").textContent="Measuring upload…";$("pbar").style.background="var(--ul)";gauge(0,"var(--ul)");
-    const u=await upload(sig);gauge(u.avg,"var(--ul)");
+    const u=await phaseWithFailover("ul",sig);gauge(u.avg,"var(--ul)");
     $("up").innerHTML=`${fmt(u.avg)}<small> Mbps</small>`;$("upk").textContent=`peak ${fmt(u.peak)} Mbps`;
 
     phase="connection quality";$("phase").textContent="Analyzing quality…";
     const att=l.attempts+d.load.attempts+u.load.attempts, fl=l.fails+d.load.fails+u.load.fails;
-    const tcp=prov.id==="mlab"?mlabTcpLoss():null;
+    const tcp=P().id==="mlab"?mlabTcpLoss():null;
     const loss=tcp?showLoss(tcp.retrans,tcp.sent,true):showLoss(fl,att);
     const bl=bloatOf(l.med,d.load.samples,u.load.samples);showBloat(bl);
     const cvs=[cvOf(d.rates),cvOf(u.rates)].filter(Number.isFinite);
@@ -2084,14 +2118,14 @@ async function runTest(){
 
     step(3);setProg(1);$("phase").textContent="Test complete";
     const cls=classify(m), lossTxt=$("loss").textContent;
-    saveHist({at:Date.now(),d:d.avg,u:u.avg,p:l.min,jit:l.jit,srv:prov.name,cls:CLS_PT[cls.name]||cls.name,loss:loss});
+    saveHist({at:Date.now(),d:d.avg,u:u.avg,p:l.min,jit:l.jit,srv:P().name,cls:CLS_PT[cls.name]||cls.name,loss:loss});
     openSummary({
       cls,desc:$("qdesc").textContent,
       dl:`${fmt(d.avg)} Mbps`,ul:`${fmt(u.avg)} Mbps`,
       ping:`${fmtMs(l.min)} ms`,jit:`${fmtMs(l.jit)} ms`,
       loss:lossTxt,bloat:bl?`${bl.grade} (+${fmtMs(bl.worst)} ms)`:"–",stab:`${stab}%`,
       dur:fmtClock(performance.now()-clockStart).replace(/^00:/,"")+" s",
-      data:`${(usedBytes/1e6).toFixed(0)} MB used`,srv:prov.name,
+      data:`${(usedBytes/1e6).toFixed(0)} MB used`,srv:P().name,
       when:new Date().toLocaleString("en-US",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})
     });
   }catch(e){
