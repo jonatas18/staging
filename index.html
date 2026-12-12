@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-bJUCvIL6K/BV1oW6gOntuqFiWUkLmNYSHeq9DzqEErY=' 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-KYVR6eyAEPdtMMdnhU98odKWG+guNZznxEFxRn3BkTY=' 'sha256-ZHTLrfiy5pdTr8IvcXl7Y0cF1ljnyHEad7g+m2Xs+Gk=' 'sha256-QMEfFgTK2pWzLIMEo5mTWfV8MY7NBmjXwzLkUgHHb/g=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src https://apis.google.com https://*.firebaseio.com 'self' 'wasm-unsafe-eval' https://www.gstatic.com 'sha256-bJUCvIL6K/BV1oW6gOntuqFiWUkLmNYSHeq9DzqEErY=' 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' 'sha256-KYVR6eyAEPdtMMdnhU98odKWG+guNZznxEFxRn3BkTY=' 'sha256-ZHTLrfiy5pdTr8IvcXl7Y0cF1ljnyHEad7g+m2Xs+Gk=' 'sha256-ciOTUO3rkYNvVgu9rIxukWsNJnbNtFMfhQqQ8lT6vQ8=' 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-L0GOQ88fp+6uo/Kz9aHfBgsyMcZkiVRo5cIRDqo6A+c=' 'sha256-DLOUNqln7FXh/FvQKWQTyOAzV1Qlg2P9cx1CEaqrK6w=' 'sha256-uzZxoNh5P9iUSDjb6u+BTRZVU2jHuj/0nho2pON69GE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://speed.cloudflare.com https://locate.measurementlab.net https://*.measurement-lab.org wss://*.measurement-lab.org https://ipapi.co https://ip-api.com https://nominatim.openstreetmap.org https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <link rel="preconnect" href="https://speed.cloudflare.com" crossorigin>
@@ -425,7 +425,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <h3>Etapas do teste</h3>
       <p>O teste dura até cerca de 20 segundos e tem três etapas: primeiro mede o ping, depois o download e por último o upload. Cada fase de velocidade — download e upload — dura de 4 a 8 segundos: ela termina antes se a velocidade já estiver estável. Antes de começar, ele escolhe automaticamente o servidor com a menor latência, sondando os dois provedores ao mesmo tempo e do mesmo jeito. Mantenha a tela visível durante o teste: se a aba ficar oculta, o resultado é invalidado.</p>
       <h3>Como a velocidade é calculada</h3>
-      <p>Download e upload são a mediana das medições feitas em janelas de meio segundo, descartando a aceleração inicial — pelo menos 1,5 segundo, e mais se a velocidade ainda estiver subindo, até cerca de 3 segundos. É o valor do meio, que um soluço isolado não puxa para baixo nem para cima; junto ao resultado mostramos de quanto a quanto a velocidade variou nessas janelas. No upload pelo Cloudflare, o último meio segundo é ignorado, porque ele pode estar preso no buffer do navegador e inflar o valor. O pico é a maior velocidade instantânea atingida durante a fase. Por isso o valor final pode ser menor que o pico.</p>
+      <p>Download e upload são a mediana das medições feitas em janelas de meio segundo, descartando a aceleração inicial — pelo menos 1,5 segundo, e mais se a velocidade ainda estiver subindo, até cerca de 3 segundos. É o valor do meio, que um soluço isolado não puxa para baixo nem para cima; junto ao resultado mostramos de quanto a quanto a velocidade variou nessas janelas. No upload pelo Cloudflare, o último meio segundo é ignorado, porque ele pode estar preso no buffer do navegador e inflar o valor. Em conexão lenta, quando o progresso chega em rajadas, usamos a média das janelas aproveitadas para o resultado não zerar. O pico é a maior velocidade instantânea atingida durante a fase. Por isso o valor final pode ser menor que o pico.</p>
       <h3>Como a latência é medida</h3>
       <p>São feitas 20 medições de ping. As duas primeiras são descartadas, porque incluem o tempo de abrir a conexão. O ping mostrado é o menor tempo; a latência é a mediana, o valor do meio. O jitter é a variação média entre as medições.</p>
       <h3>Diferença entre os servidores</h3>
@@ -719,8 +719,9 @@ const PROV={
       // fino em conexão lenta, sem requisições minúsculas em conexão rápida
       const blockSize=()=>{
         const rate=h.rate?h.rate():0;   // Mbps instantâneo
-        if(!(rate>0))return 512000;
-        return Math.max(64000,Math.min(16000000,Math.round(rate*1e6/8*1.5/3)));
+        if(!(rate>0))return 64000;   // começo pequeno: em upload lento, bloco grande fica preso no buffer e o progresso vem em rajadas
+        const sized=Math.max(64000,Math.min(16000000,Math.round(rate*1e6/8*1.5/3)));
+        return Math.min(sized,Math.max(64000,h.bytes()));   // não cresce além do que já fluíu (o pico inicial é buffer, não velocidade)
       };
       let fails=0;
       const retry=()=>{if(++fails>=6)return h.finish();setTimeout(loop,300)};
@@ -1245,12 +1246,40 @@ function marksUntil(marks,to){
 // a mediana e a faixa usam as janelas restantes. "to" corta a cauda (upload).
 function adaptiveRates(marks,to=Infinity){
   const all=windowSeries(marksUntil(marks,to),0,to);
-  let idx=all.findIndex((w,i)=>w.start>=RAMP_MIN&&w.start<=RAMP_MAX&&all[i+1]&&all[i+2]&&withinTol(w.rate,all[i+1].rate)&&withinTol(all[i+1].rate,all[i+2].rate)&&withinTol(w.rate,all[i+2].rate));
+  let idx=all.findIndex((w,i)=>w.start>=RAMP_MIN&&w.start<=RAMP_MAX&&w.rate>0&&all[i+1]&&all[i+2]&&withinTol(w.rate,all[i+1].rate)&&withinTol(all[i+1].rate,all[i+2].rate)&&withinTol(w.rate,all[i+2].rate));
   if(idx<0)idx=all.findIndex(w=>w.start>=RAMP_MAX);
   if(idx<0||all.length-idx<2)idx=all.findIndex(w=>w.start>=RAMP_MIN);
   if(idx<0)idx=0;
   const kept=all.slice(idx);
-  return {rates:kept.map(w=>w.rate),discardMs:kept.length?kept[0].start:0};
+  return {rates:kept.map(w=>w.rate),windows:kept,discardMs:kept.length?kept[0].start:0};
+}
+// resultado da fase: mediana das janelas aproveitadas. Se muitas janelas
+// vierem zeradas, o progresso chegou em rajadas (buffer do navegador em
+// conexão lenta) e a mediana cairia numa janela zerada — nesse caso vale a
+// média ponderada das janelas aproveitadas. Com bytes fluindo, nunca zero.
+function phaseResult(marks,to,bytes,sec){
+  const {rates,windows,discardMs}=adaptiveRates(marks,to);
+  let avg=rates.length?median(rates):NaN;
+  const zeros=rates.filter(r=>!(r>0)).length;
+  const bursty=rates.length>0&&zeros/rates.length>=1/3;
+  if(bursty){
+    let num=0,den=0;
+    for(const w of windows){num+=w.rate*(w.end-w.start);den+=w.end-w.start}
+    if(den>0)avg=num/den;
+  }
+  if(!(avg>0)&&bytes>0)avg=bytes*8/sec/1e6;
+  if(!(avg>0))avg=0;
+  let range=rangeOf(rates);
+  if(bursty){   // faixa sobre janelas agrupadas (~1,5 s): a rajada não vira "variação"
+    const merged=[];
+    for(let i=0;i<windows.length;i+=3){
+      let num=0,den=0;
+      for(const w of windows.slice(i,i+3)){num+=w.rate*(w.end-w.start);den+=w.end-w.start}
+      if(den>0)merged.push(num/den);
+    }
+    range=rangeOf(merged.filter(r=>r>0));
+  }
+  return {avg,rates,range,discardMs};
 }
 function rangeOf(rates){return rates&&rates.length?{lo:Math.min(...rates),hi:Math.max(...rates)}:null}
 // taxa estável o bastante para encerrar a fase antes dos 8 s: pelo menos
@@ -1260,7 +1289,8 @@ function phaseStable(marks,ms,tail=0){
   const rates=adaptiveRates(marks,ms-tail).rates;
   if(rates.length<(tail?2:3))return false;   // a cauda do upload come a terceira janela
   const l=rates.slice(-3), hi=Math.max(...l), lo=Math.min(...l);
-  return hi>0&&(hi-lo)<=.10*hi;   // dispersão total das 3 últimas janelas, não só degraus
+  if(hi<5&&rates.length<6)return false;   // conexão lenta: mais janelas antes de encerrar (mediana confiável)
+  return lo>0&&(hi-lo)<=.10*hi;   // dispersão total das 3 últimas janelas, não só degraus; janela zerada não é estabilidade
 }
 
 // velocidade instantânea: janela móvel de ~1 s sobre os marks (não a média acumulada)
@@ -1276,7 +1306,7 @@ function instantRate(marks,ms,bytes){
 // por estabilidade (stableEnd) não é truncamento e não dispara o failover.
 async function phaseWithFailover(kind,signal){
   const run=prov=>kind==="dl"?download(signal,prov):upload(signal,prov);
-  const ok=r=>r.bytes>0&&(r.stableEnd||r.elapsed>=DUR*.75);
+  const ok=r=>r.bytes>0&&r.avg>0&&(r.stableEnd||r.elapsed>=DUR*.75);
   const first=P();
   const r=await run(first);
   if(ok(r)||signal.aborted)return r;
@@ -1318,9 +1348,8 @@ async function download(signal,prov=P()){
     await probe.stop();
     if(signal.aborted)throw abortErr();
     prog(PR.dl,1);
-    const {rates,discardMs}=adaptiveRates(marks);
-    const avg=rates.length?median(rates):bytes*8/sec/1e6;
-    return {avg,peak,rates,range:rangeOf(rates),discardMs,stableEnd,load:probe,bytes,elapsed};
+    const {avg,rates,range,discardMs}=phaseResult(marks,Infinity,bytes,sec);
+    return {avg,peak,rates,range,discardMs,stableEnd,load:probe,bytes,elapsed};
   }finally{
     finished=true;
     clearInterval(timer);clearTimeout(stop);unlink();ctrl.abort();probe.stop();usedBytes+=bytes;
@@ -1355,9 +1384,8 @@ function upload(signal,prov=P()){
         prog(PR.ul,1);
         // upload honesto: ignora os últimos ~500 ms de progresso do XHR, que
         // podem estar presos no buffer do navegador e inflar o resultado
-        const {rates,discardMs}=adaptiveRates(marks,tail?Math.max(0,elapsed-tail):Infinity);
-        const avg=rates.length?median(rates):bytes*8/sec/1e6;
-        resolve({avg,peak,rates,range:rangeOf(rates),discardMs,stableEnd,load:probe,bytes,elapsed});
+        const {avg,rates,range,discardMs}=phaseResult(marks,tail?Math.max(0,elapsed-tail):Infinity,bytes,sec);
+        resolve({avg,peak,rates,range,discardMs,stableEnd,load:probe,bytes,elapsed});
       });
     }
     signal.addEventListener("abort",onAbort,{once:true});
