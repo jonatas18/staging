@@ -21,7 +21,7 @@
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/medicoes/">
 <link rel="alternate" hreflang="pt-BR" href="https://staging.jonatasnapivosk.com.br/medicoes/">
 <link rel="alternate" hreflang="en" href="https://staging.jonatasnapivosk.com.br/en/medicoes/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-XYWTdPIv9S2m9mReafXWmapDGlYHFixCLbIxKcnUzx0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LAxpje9Q60M6+YHDeDAB1oYPfkSjTsWNfKwb91kN0wA=' https://apis.google.com https://*.firebaseio.com 'self' https://www.gstatic.com 'sha256-PpYk0o5p4c89YaROxx3ff1evg5GSA5vy/hNLAcJnspM=' 'sha256-4gB0AAbNe+KnuySE2nVzENaVPeq+diJXfx91OfwLdDM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://www.gstatic.com 'self' https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://ipapi.co; frame-src https://*.firebaseio.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <link rel="preconnect" href="https://monitor-site-staging-default-rtdb.firebaseio.com" crossorigin>
 <link rel="preconnect" href="https://www.gstatic.com">
 <script>window.__dadosRapidos=fetch("https://monitor-site-staging-default-rtdb.firebaseio.com/public/history.json?orderBy=%22at%22&limitToLast=30").then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json();}).catch(function(){return {__erro:true};});</script>
@@ -157,24 +157,30 @@ const safeCC=s=>String(s||"").replace(/[^A-Z]/g,"").slice(0,2);
 const dispVal=v=>({"Excelente":"Excellent","Boa":"Good","Regular":"Fair","Ruim":"Poor","Outro":"Other"}[v]||v); /* display-only translation of values stored in Portuguese */
 function friendlyISP(o){
   if(!o)return o;
-  var u=String(o).toUpperCase();
-  if(u.indexOf("TELEF")>=0||u.indexOf("VIVO")>=0)return"Vivo";
-  if(u.indexOf("BRISANET")>=0)return"Brisanet";
-  if(u.indexOf("UNIFIQUE")>=0)return"Unifique";
-  if(u.indexOf("COPEL")>=0)return"Copel";
-  if(u.indexOf("DESKTOP")>=0)return"Desktop";
-  if(u.indexOf("VERO")>=0)return"Vero";
-  if(u.indexOf("SKY")>=0)return"Sky";
-  if(u.indexOf("SURF")>=0)return"Surf";
-  if(u.indexOf("DATORA")>=0)return"Datora";
-  if(u.indexOf("AMERICANET")>=0)return"Americanet";
-  if(u.indexOf("MHNET")>=0)return"Mhnet";
-  if(u.indexOf("ALGAR")>=0)return"Algar";
-  if(u.indexOf("CLARO")>=0||u.indexOf("NEXTEL")>=0||u.indexOf("EMBRATEL")>=0||u.indexOf("NET SERV")>=0)return"Claro";
-  if(u.indexOf("TIM")>=0)return"TIM";
-  if(/(^|[^A-Z])V[ .\-]*TAL([^A-Z]|$)/.test(u))return"Oi";
-  if(u.indexOf("OI S.A")>=0||u.indexOf("OI MOVEL")>=0||u.indexOf("OI MÓVEL")>=0||u.indexOf("BRASIL TELECOM")>=0||u.indexOf("TELEMAR")>=0)return"Oi";
-  if(u.indexOf("CLOUDFLARE")>=0)return"Cloudflare";
+  var u=String(o).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(/TELEFONICA BRASIL|(^|[^A-Z])VIVO([^A-Z]|$)|(^|[^A-Z])GVT([^A-Z]|$)/.test(u))return"Vivo";
+  if(/AMERICA MOVIL|CLARO|NEXTEL|EMBRATEL|^NET SERV/.test(u))return"Claro";
+  if(/(^|[^A-Z])TIM([^A-Z]|$)|INTELIG([^A-Z]|$)/.test(u))return"TIM";
+  if(/(^|[^A-Z])V[ .\-]*TAL([^A-Z]|$)|(^|[^A-Z])OI([^A-Z]|$)|BRASIL TELECOM|TELEMAR/.test(u))return"Oi";
+  if(/ALGAR|(^|[^A-Z])CTBC([^A-Z]|$)/.test(u))return"Algar";
+  if(/(^|[^A-Z])SURF([^A-Z]|$)/.test(u))return"Surf";
+  if(/DATORA/.test(u))return"Datora";
+  if(/CORREIOS/.test(u))return"Correios Celular";
+  if(/PORTO SEGURO/.test(u))return"Porto Seguro Conecta";
+  if(/(^|[^A-Z])VEEK([^A-Z]|$)/.test(u))return"Veek";
+  if(/(^|[^A-Z])FLUKE([^A-Z]|$)/.test(u))return"Fluke";
+  if(/NU CELULAR|(^|[^A-Z])NUCEL([^A-Z]|$)/.test(u))return"NuCel";
+  if(/INTER CEL/.test(u))return"Inter Cel";
+  if(/C6 ?(CHIP|CEL)/.test(u))return"C6 Chip";
+  if(/BRISANET/.test(u))return"Brisanet";
+  if(/UNIFIQUE/.test(u))return"Unifique";
+  if(/COPEL/.test(u))return"Copel";
+  if(/DESKTOP/.test(u))return"Desktop";
+  if(/(^|[^A-Z])VERO([^A-Z]|$)/.test(u))return"Vero";
+  if(/(^|[^A-Z])SKY([^A-Z]|$)/.test(u))return"Sky";
+  if(/AMERICANET/.test(u))return"Americanet";
+  if(/MHNET/.test(u))return"Mhnet";
+  if(/CLOUDFLARE/.test(u))return"Cloudflare";
   return o;
 }
 function shortName(name){
